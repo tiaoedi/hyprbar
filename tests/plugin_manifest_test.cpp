@@ -27,7 +27,7 @@ namespace {
   }
 
   std::filesystem::path makeTempDir() {
-    std::string pattern = (std::filesystem::temp_directory_path() / "noctalia-plugin-manifest-XXXXXX").string();
+    std::string pattern = (std::filesystem::temp_directory_path() / "hyprbar-plugin-manifest-XXXXXX").string();
     std::vector<char> buffer(pattern.begin(), pattern.end());
     buffer.push_back('\0');
     char* result = ::mkdtemp(buffer.data());
@@ -1353,7 +1353,7 @@ int main() {
   }
   TEST_CHECK(problems.size() == 15);
 
-  // `noctalia plugins lint` adds the checks that need the plugin directory or the bar's grammar.
+  // `hyprbar plugins lint` adds the checks that need the plugin directory or the bar's grammar.
   const auto lintDir = root / "lint-dir";
   TEST_CHECK(writeManifest(
       lintDir / "plugin.toml",

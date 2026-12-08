@@ -46,19 +46,19 @@ namespace {
 } // namespace
 
 int main() {
-  gRoot = std::filesystem::temp_directory_path() / ("noctalia-reminder-monitor-test-" + std::to_string(::getpid()));
+  gRoot = std::filesystem::temp_directory_path() / ("hyprbar-reminder-monitor-test-" + std::to_string(::getpid()));
   const auto configHome = gRoot / "config";
   const auto stateHome = gRoot / "state";
   const auto cacheHome = gRoot / "cache";
-  const auto configDir = configHome / "noctalia";
+  const auto configDir = configHome / "hyprbar";
 
   std::filesystem::remove_all(gRoot);
   std::atexit(removeRoot);
   std::filesystem::create_directories(configDir);
   std::filesystem::create_directories(stateHome);
   std::filesystem::create_directories(cacheHome);
-  ::setenv("NOCTALIA_CONFIG_HOME", configHome.c_str(), 1);
-  ::setenv("NOCTALIA_STATE_HOME", stateHome.c_str(), 1);
+  ::setenv("HYPRBAR_CONFIG_HOME", configHome.c_str(), 1);
+  ::setenv("HYPRBAR_STATE_HOME", stateHome.c_str(), 1);
   ::setenv("XDG_CACHE_HOME", cacheHome.c_str(), 1);
 
   {

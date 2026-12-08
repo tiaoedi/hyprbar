@@ -67,7 +67,7 @@ namespace {
   }
 
   void testUserTemplateRequiresPath(const std::filesystem::path& root) {
-    const auto configDir = root / "config" / "noctalia";
+    const auto configDir = root / "config" / "hyprbar";
     const auto input = configDir / "input.tmpl";
     const auto gate = configDir / "installed";
     const auto gatedOutput = configDir / "app" / "theme.out";
@@ -125,7 +125,7 @@ namespace {
     const auto output = fixture / "theme.out";
     writeFile(input, "held theme\n");
     writeFile(
-        root / "config" / "noctalia" / "config.toml",
+        root / "config" / "hyprbar" / "config.toml",
         "[theme.templates]\n"
         "enable_builtin_templates = false\n"
         "enable_community_templates = false\n"
@@ -191,7 +191,7 @@ namespace {
     );
     writeFile(root / "input.tmpl", "generated theme\n");
     writeFile(
-        root / "config" / "noctalia" / "config.toml",
+        root / "config" / "hyprbar" / "config.toml",
         "[theme.templates.user.warning]\n"
         "enabled = true\n"
         "input_path = \""
@@ -301,14 +301,14 @@ namespace {
 
 int main() {
   const std::filesystem::path root =
-      std::filesystem::temp_directory_path() / ("noctalia-template-notify-" + std::to_string(::getpid()));
+      std::filesystem::temp_directory_path() / ("hyprbar-template-notify-" + std::to_string(::getpid()));
   std::filesystem::remove_all(root);
-  std::filesystem::create_directories(root / "config" / "noctalia");
+  std::filesystem::create_directories(root / "config" / "hyprbar");
   std::filesystem::create_directories(root / "state");
   std::filesystem::create_directories(root / "data");
-  ::setenv("NOCTALIA_CONFIG_HOME", (root / "config").c_str(), 1);
-  ::setenv("NOCTALIA_STATE_HOME", (root / "state").c_str(), 1);
-  ::setenv("NOCTALIA_DATA_HOME", (root / "data").c_str(), 1);
+  ::setenv("HYPRBAR_CONFIG_HOME", (root / "config").c_str(), 1);
+  ::setenv("HYPRBAR_STATE_HOME", (root / "state").c_str(), 1);
+  ::setenv("HYPRBAR_DATA_HOME", (root / "data").c_str(), 1);
 
   int applications = 0;
   int paletteChanges = 0;
@@ -373,9 +373,9 @@ int main() {
   testUserTemplateRequiresPath(root);
   testHoldDefersApplication(root);
 
-  ::unsetenv("NOCTALIA_CONFIG_HOME");
-  ::unsetenv("NOCTALIA_STATE_HOME");
-  ::unsetenv("NOCTALIA_DATA_HOME");
+  ::unsetenv("HYPRBAR_CONFIG_HOME");
+  ::unsetenv("HYPRBAR_STATE_HOME");
+  ::unsetenv("HYPRBAR_DATA_HOME");
   std::filesystem::remove_all(root);
   return 0;
 }

@@ -22,7 +22,7 @@ namespace {
   };
 
   TempDir makeTempDir() {
-    std::string pattern = (std::filesystem::temp_directory_path() / "noctalia-kde-colors-XXXXXX").string();
+    std::string pattern = (std::filesystem::temp_directory_path() / "hyprbar-kde-colors-XXXXXX").string();
     std::vector<char> writable(pattern.begin(), pattern.end());
     writable.push_back('\0');
     char* result = ::mkdtemp(writable.data());
@@ -95,8 +95,8 @@ namespace {
       wroteScheme = writeFile(
           scheme,
           "[General]\n"
-          "ColorScheme=noctalia\n"
-          "Name=noctalia\n"
+          "ColorScheme=hyprbar\n"
+          "Name=hyprbar\n"
           "\n"
           "[Colors:Button]\n"
           "ForegroundNormal=9,8,7\n"
@@ -137,7 +137,7 @@ namespace {
     TEST_CHECK(setPermissions);
     TEST_CHECK(merged);
     TEST_CHECK(existingKey == "keep");
-    TEST_CHECK(colorScheme == "noctalia");
+    TEST_CHECK(colorScheme == "hyprbar");
     TEST_CHECK(buttonForeground == "9,8,7");
     TEST_CHECK(buttonBackground == "4,5,6");
     TEST_CHECK(mixedCase == "Yes");

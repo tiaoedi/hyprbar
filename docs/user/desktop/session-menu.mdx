@@ -17,10 +17,10 @@ grid_columns = 3
 ## Default actions
 
 - The menu lists **Lock**, **Log out**, **Lock & Suspend**, **Reboot** and **Shut down** by default.
-- The launcher shows the same enabled entries under `/session`, and `noctalia msg session <action>` uses them too, including per-row `command` overrides and disabled actions.
+- The launcher shows the same enabled entries under `/session`, and `hyprbar msg session <action>` uses them too, including per-row `command` overrides and disabled actions.
 - Log out uses compositor-native exits where available, such as LabWC's `labwc --exit`, unless the row sets a `command`.
 - You can change which buttons appear, their order and whether each is enabled, or replace one with a shell command.
-- A custom command for `logout`, `reboot`, `reboot_uefi` or `shutdown` still runs after the `logging_out`, `rebooting` or `shutting_down` [hooks](/noctalia/automation/hooks/).
+- A custom command for `logout`, `reboot`, `reboot_uefi` or `shutdown` still runs after the `logging_out`, `rebooting` or `shutting_down` [hooks](/hyprbar/automation/hooks/).
 
 ## Power commands
 
@@ -34,10 +34,10 @@ reboot   = "sudo -n reboot"
 shutdown = "sudo -n poweroff"
 ```
 
-The overrides apply everywhere: session menu, launcher, IPC and idle actions. A row's own `command` still overrides a single button, including logout via `noctalia msg session logout`.
+The overrides apply everywhere: session menu, launcher, IPC and idle actions. A row's own `command` still overrides a single button, including logout via `hyprbar msg session logout`.
 
 :::note
-The opt-in `reboot_uefi` action always runs `systemctl reboot --firmware-setup` and has no override. It needs systemd and a UEFI boot; otherwise Noctalia logs an error and skips the `rebooting` hook. It is not synced to the greeter, which has its own firmware-setup button.
+The opt-in `reboot_uefi` action always runs `systemctl reboot --firmware-setup` and has no override. It needs systemd and a UEFI boot; otherwise Hyprbar logs an error and skips the `rebooting` hook. It is not synced to the greeter, which has its own firmware-setup button.
 :::
 
 ## Layout

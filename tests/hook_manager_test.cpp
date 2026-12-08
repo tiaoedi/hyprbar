@@ -13,8 +13,8 @@ std::string_view hookKindKey(HookKind kind) {
 }
 
 int main() {
-  constexpr const char* kPathName = "NOCTALIA_WALLPAPER_PATH";
-  constexpr const char* kConnectorName = "NOCTALIA_WALLPAPER_CONNECTOR";
+  constexpr const char* kPathName = "HYPRBAR_WALLPAPER_PATH";
+  constexpr const char* kConnectorName = "HYPRBAR_WALLPAPER_CONNECTOR";
 
   HookManager hooks;
   HooksConfig config;
@@ -29,12 +29,12 @@ int main() {
     return true;
   });
 
-  hooks.fire(HookKind::WallpaperChanged, {{kPathName, "/tmp/noctalia test/wallpaper.png"}, {kConnectorName, "DP-1"}});
+  hooks.fire(HookKind::WallpaperChanged, {{kPathName, "/tmp/hyprbar test/wallpaper.png"}, {kConnectorName, "DP-1"}});
 
   TEST_CHECK(commands.size() == 1);
   TEST_CHECK(commands[0] == "record-wallpaper-hook");
   TEST_CHECK(envSeen.size() == 2);
-  TEST_CHECK(envSeen[0].name == kPathName && envSeen[0].value == "/tmp/noctalia test/wallpaper.png");
+  TEST_CHECK(envSeen[0].name == kPathName && envSeen[0].value == "/tmp/hyprbar test/wallpaper.png");
   TEST_CHECK(envSeen[1].name == kConnectorName && envSeen[1].value == "DP-1");
 
   return 0;

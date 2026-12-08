@@ -11,7 +11,7 @@
 
 namespace noctalia::theme {
 
-  // Palette JSON (community, custom, and `noctalia theme --theme-json` files) states its format in a top-level
+  // Palette JSON (community, custom, and `hyprbar theme --theme-json` files) states its format in a top-level
   // integer "version"; a file without one is version 1. Version 2 names every key after the color role it feeds
   // (`on_primary`, `surface_container`, terminal `selection_fg`) where version 1 used `mOnPrimary`,
   // `mSurfaceVariant`, `selectionFg`. Older versions are upgraded on read.

@@ -11,7 +11,7 @@ Set `[notification].colorize_icons = true` (default: `false`) to tint identified
 
 ## History privacy
 
-Notification history and its image previews are encrypted at rest using a purpose-specific key derived from the [storage master key](/noctalia/configuration/general/#encrypted-storage-master-key). The encrypted history is stored in `notification_history.enc`; encrypted previews are stored in `notification_history_assets/`. Files are private to the owner (0600), and the image directory uses 0700 permissions.
+Notification history and its image previews are encrypted at rest using a purpose-specific key derived from the [storage master key](/hyprbar/configuration/general/#encrypted-storage-master-key). The encrypted history is stored in `notification_history.enc`; encrypted previews are stored in `notification_history_assets/`. Files are private to the owner (0600), and the image directory uses 0700 permissions.
 
 When the keyring is locked or unavailable, notifications continue to work in memory, without plaintext disk writes. History reopens when the key becomes available, preserving notifications received during the current session. Use **Settings > Notifications > Notification History Storage > Retry** after restoring a configured key file. Existing `notification_history.json` and plaintext previews are migrated automatically; plaintext is removed only after the encrypted replacement has been saved and authenticated. A damaged history file, or one that cannot be opened with the current key, is preserved instead of being overwritten. A damaged or missing image preview only removes that preview from its entry; the rest of the history still loads. Restore the original key before using **Recover Private Storage** in Settings, which permanently deletes saved private data.
 
@@ -59,11 +59,11 @@ play_sound      = true
 - `monitors = []` shows notifications on all monitors (default).
 - `follow_focused_output = true` shows each new notification toast on the currently focused output. Visible toasts stay on the output where they appeared, so changing focus does not move them; each output keeps an independent stack. If that output disconnects, its toasts move to the current focused output. This option takes precedence over `monitors`; the saved monitor list is used again when it is disabled.
 - When `monitors` is non-empty, toasts are only created on matching monitors.
-- If none of the configured monitors are currently connected (e.g. an external display was undocked), Noctalia falls back to showing toasts on all available monitors so notifications never disappear silently. Targeting is restored automatically when a configured monitor reconnects.
+- If none of the configured monitors are currently connected (e.g. an external display was undocked), Hyprbar falls back to showing toasts on all available monitors so notifications never disappear silently. Targeting is restored automatically when a configured monitor reconnects.
 - Selector matching follows monitor override rules: exact connector name (`eDP-1`) or a word-boundary token in the monitor description.
-- Internal Noctalia notifications (shell and plugins) are toast-only and are not stored in notification history, except [calendar reminders](/noctalia/services/calendar/#reminders).
-- Notification summaries are always plain text. Noctalia does not advertise body-markup support, so it strips the standard notification body tags (`b`, `i`, `u`, `a`, `img`, `br`) while preserving malformed or unsupported angle-bracket text literally. A `br` tag becomes a line break.
-- By default, dismissing a toast (right-click, close button, or `noctalia msg notification-clear-active`) only hides it. The entry stays in control-center history and still counts as unread until the notifications tab is opened. Set `keep_dismissed_in_history = false` to remove the history entry when its toast is dismissed. Timed-out notifications remain in history.
+- Internal Hyprbar notifications (shell and plugins) are toast-only and are not stored in notification history, except [calendar reminders](/hyprbar/services/calendar/#reminders).
+- Notification summaries are always plain text. Hyprbar does not advertise body-markup support, so it strips the standard notification body tags (`b`, `i`, `u`, `a`, `img`, `br`) while preserving malformed or unsupported angle-bracket text literally. A `br` tag becomes a line break.
+- By default, dismissing a toast (right-click, close button, or `hyprbar msg notification-clear-active`) only hides it. The entry stays in control-center history and still counts as unread until the notifications tab is opened. Set `keep_dismissed_in_history = false` to remove the history entry when its toast is dismissed. Timed-out notifications remain in history.
 - When the sending app withdraws a notification itself (for example a chat app once the message has been read there), its history entry is kept but no longer counts as unread.
 - `history_retention_hours` removes stored notifications older than the configured number of hours. The default `0` retains history indefinitely; accepted values are `0`–`8760`. Active on-screen toasts are never removed. Configure in **Settings → Notifications → History**.
 - `newest_on_edge = false` (default) appends each new toast at the far end of the stack: the oldest toast stays against the anchored screen edge and new ones grow away from it (down for `top_*` positions, up for `bottom_*`). Set to `true` to instead place the newest toast against the anchored edge and push older toasts away from it. Configure in **Settings → Notifications → Toasts**.
@@ -102,7 +102,7 @@ show_toast    = false
 play_sound    = false
 ```
 
-Configure filtering in **Settings → Notifications → Filtering**, or in the Noctalia TOML config stack.
+Configure filtering in **Settings → Notifications → Filtering**, or in the Hyprbar TOML config stack.
 
 ### Disable notification history
 
@@ -122,10 +122,10 @@ play_sound    = true
 
 The empty app match and `.*` content regex match every notification for toast/sound purposes. Because the first matching enabled filter wins, keep `no_history` first in `filter_order` if you add other filters. In Settings, leave **App** empty, enter `.*` for **Content Regex**, and disable **Save to history**. Note that a catch-all with `show_toast = false` would also hide internal shell/plugin toasts.
 
-This affects new notifications only. Use `noctalia msg notification-clear-history` to remove entries already stored in history.
+This affects new notifications only. Use `hyprbar msg notification-clear-history` to remove entries already stored in history.
 
-Shell notifications are toast-only and are not kept in history, with one exception: [calendar reminders](/noctalia/services/calendar/#reminders) are retained, because a reminder missed while you were away has no other place to surface. They appear under the app name `Calendar`, so a filter matching that name controls their toast, sound, and history like any other notification.
+Shell notifications are toast-only and are not kept in history, with one exception: [calendar reminders](/hyprbar/services/calendar/#reminders) are retained, because a reminder missed while you were away has no other place to surface. They appear under the app name `Calendar`, so a filter matching that name controls their toast, sound, and history like any other notification.
 
 ## Related IPC
 
-For Do Not Disturb status/toggle commands and notification clear actions, see [Media & UI → Notifications](/noctalia/ipc/media-and-ui/#notifications).
+For Do Not Disturb status/toggle commands and notification clear actions, see [Media & UI → Notifications](/hyprbar/ipc/media-and-ui/#notifications).

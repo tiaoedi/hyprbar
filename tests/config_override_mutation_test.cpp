@@ -48,9 +48,9 @@ namespace {
   void checkCircularAvatarMigration(const std::filesystem::path& root) {
     const auto configHome = root / "config";
     const auto stateHome = root / "state";
-    const auto configPath = configHome / "noctalia" / "config.toml";
+    const auto configPath = configHome / "hyprbar" / "config.toml";
     const auto includePath = configHome / "shared" / "avatar.toml";
-    const auto settingsPath = stateHome / "noctalia" / "settings.toml";
+    const auto settingsPath = stateHome / "hyprbar" / "settings.toml";
     constexpr std::string_view configText =
         "[include]\nfiles = [\"../shared/avatar.toml\"]\nautoload = false\n[shell]\ncircular_avatar = true\n";
     constexpr std::string_view includeText = "[control_center]\ncircular_avatar = true\n";
@@ -59,7 +59,7 @@ namespace {
     writeFile(
         settingsPath, "config_version = 19\n[control_center]\ncircular_avatar = false\nshow_avatar_border = false\n"
     );
-    TEST_CHECK(::setenv("NOCTALIA_CONFIG_HOME", configHome.c_str(), 1) == 0);
+    TEST_CHECK(::setenv("HYPRBAR_CONFIG_HOME", configHome.c_str(), 1) == 0);
     TEST_CHECK(::setenv("XDG_STATE_HOME", stateHome.c_str(), 1) == 0);
     {
       ConfigService config;
@@ -90,7 +90,7 @@ namespace {
 
 int main() {
   static const std::filesystem::path root =
-      std::filesystem::temp_directory_path() / ("noctalia-override-mutation-" + std::to_string(::getpid()));
+      std::filesystem::temp_directory_path() / ("hyprbar-override-mutation-" + std::to_string(::getpid()));
   std::filesystem::remove_all(root);
   // TEST_CHECK exits through std::exit, which runs this, so a failed check does not leave the
   // fixture tree behind.
@@ -98,9 +98,9 @@ int main() {
     std::error_code ec;
     std::filesystem::remove_all(root, ec);
   });
-  writeFile(root / "config" / "noctalia" / "config.toml", "[dock]\nenabled = true\nmonitors = [\"legacy\"]\n");
+  writeFile(root / "config" / "hyprbar" / "config.toml", "[dock]\nenabled = true\nmonitors = [\"legacy\"]\n");
 
-  ::setenv("NOCTALIA_CONFIG_HOME", (root / "config").c_str(), 1);
+  ::setenv("HYPRBAR_CONFIG_HOME", (root / "config").c_str(), 1);
   ::setenv("XDG_STATE_HOME", (root / "state").c_str(), 1);
 
   const std::vector<std::string> typePath{"calendar", "account", "feed", "type"};
@@ -130,7 +130,7 @@ int main() {
     // `path` is required, so both edits belong to the same commit.
     std::vector<std::pair<std::vector<std::string>, ConfigOverrideValue>> switchToVdir;
     switchToVdir.emplace_back(typePath, std::string("vdir"));
-    switchToVdir.emplace_back(vdirPath, std::string("/tmp/noctalia-vdir-mutation-test"));
+    switchToVdir.emplace_back(vdirPath, std::string("/tmp/hyprbar-vdir-mutation-test"));
     TEST_CHECK(config.mutateOverrides(switchToVdir, {serverUrlPath}, nullptr));
 
     // provider switch reaches the config exactly once
@@ -142,7 +142,7 @@ int main() {
     const CalendarConfig::Account* account = findAccount(config.config(), "feed");
     TEST_CHECK(account != nullptr);
     TEST_CHECK(account->type == "vdir");
-    TEST_CHECK(account->path == "/tmp/noctalia-vdir-mutation-test");
+    TEST_CHECK(account->path == "/tmp/hyprbar-vdir-mutation-test");
     TEST_CHECK(account->serverUrl.empty());
 
     // A mutation that changes nothing must not commit, so consumers are not woken for a no-op.
@@ -172,11 +172,11 @@ int main() {
   }
 
   const std::filesystem::path overlayRoot = root / "overlay-case";
-  writeFile(overlayRoot / "config" / "noctalia" / "config.toml", "[dock]\nenabled = true\n");
+  writeFile(overlayRoot / "config" / "hyprbar" / "config.toml", "[dock]\nenabled = true\n");
   writeFile(
-      overlayRoot / "state" / "noctalia" / "settings.toml", "config_version = 14\n[dock]\nmonitors = [\"DP-1\"]\n"
+      overlayRoot / "state" / "hyprbar" / "settings.toml", "config_version = 14\n[dock]\nmonitors = [\"DP-1\"]\n"
   );
-  ::setenv("NOCTALIA_CONFIG_HOME", (overlayRoot / "config").c_str(), 1);
+  ::setenv("HYPRBAR_CONFIG_HOME", (overlayRoot / "config").c_str(), 1);
   ::setenv("XDG_STATE_HOME", (overlayRoot / "state").c_str(), 1);
   {
     ConfigService config;
@@ -195,11 +195,11 @@ int main() {
   // widget schema default is a real override and must survive the no-op override pruning.
   const std::filesystem::path inheritRoot = root / "bar-inherit-case";
   writeFile(
-      inheritRoot / "config" / "noctalia" / "config.toml",
+      inheritRoot / "config" / "hyprbar" / "config.toml",
       "[bar.default]\nshow_tooltip = false\n\n[widget.clock]\ntype = \"clock\"\n\n[widget.tray]\ndrawer = "
       "true\ndetached_panel = true\n"
   );
-  ::setenv("NOCTALIA_CONFIG_HOME", (inheritRoot / "config").c_str(), 1);
+  ::setenv("HYPRBAR_CONFIG_HOME", (inheritRoot / "config").c_str(), 1);
   ::setenv("XDG_STATE_HOME", (inheritRoot / "state").c_str(), 1);
   {
     ConfigService config;
@@ -224,8 +224,8 @@ int main() {
   // shell.panel_anchor_bar names a bar: renaming that bar in Settings must carry the key along, or every
   // panel open without a source bar (IPC, shortcuts) fails on the stale name. Deleting it clears the key.
   const std::filesystem::path anchorRoot = root / "anchor-bar-case";
-  writeFile(anchorRoot / "config" / "noctalia" / "config.toml", "");
-  ::setenv("NOCTALIA_CONFIG_HOME", (anchorRoot / "config").c_str(), 1);
+  writeFile(anchorRoot / "config" / "hyprbar" / "config.toml", "");
+  ::setenv("HYPRBAR_CONFIG_HOME", (anchorRoot / "config").c_str(), 1);
   ::setenv("XDG_STATE_HOME", (anchorRoot / "state").c_str(), 1);
   {
     ConfigService config;
@@ -246,10 +246,10 @@ int main() {
   // drops the key again and the legacy-config warning will be back.
   const std::filesystem::path customScheduleRoot = root / "custom-schedule-case";
   writeFile(
-      customScheduleRoot / "config" / "noctalia" / "config.toml",
+      customScheduleRoot / "config" / "hyprbar" / "config.toml",
       "[location]\nsunset = \"20:30\"\nsunrise = \"07:30\"\n"
   );
-  ::setenv("NOCTALIA_CONFIG_HOME", (customScheduleRoot / "config").c_str(), 1);
+  ::setenv("HYPRBAR_CONFIG_HOME", (customScheduleRoot / "config").c_str(), 1);
   ::setenv("XDG_STATE_HOME", (customScheduleRoot / "state").c_str(), 1);
   {
     ConfigService config;

@@ -168,7 +168,7 @@ namespace {
 } // namespace
 
 int main() {
-  const std::string pattern = (fs::temp_directory_path() / "noctalia-template-output-XXXXXX").string();
+  const std::string pattern = (fs::temp_directory_path() / "hyprbar-template-output-XXXXXX").string();
   auto buffer = pattern;
   const char* directory = ::mkdtemp(buffer.data());
   TEST_CHECK(directory != nullptr);

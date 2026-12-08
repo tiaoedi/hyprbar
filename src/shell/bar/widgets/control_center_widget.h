@@ -13,8 +13,10 @@ struct wl_output;
 class ControlCenterWidget : public Widget {
 public:
   struct Options {
-    std::string glyph = "noctalia";
-    std::string customImage;
+    [[nodiscard]] static std::string defaultCustomImage();
+
+    std::string glyph = "hyprbar";
+    std::string customImage = defaultCustomImage();
     bool customImageColorize = false;
   };
 

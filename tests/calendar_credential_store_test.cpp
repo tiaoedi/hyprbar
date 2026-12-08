@@ -32,7 +32,7 @@ namespace {
   public:
     explicit TempCredentialFile(std::span<const std::uint8_t> contents) {
       std::array<char, 64> pattern{};
-      const std::string templatePath = "/tmp/noctalia-calendar-credential-XXXXXX";
+      const std::string templatePath = "/tmp/hyprbar-calendar-credential-XXXXXX";
       std::ranges::copy(templatePath, pattern.begin());
       const int fd = ::mkstemp(pattern.data());
       if (fd < 0) {
@@ -449,7 +449,7 @@ namespace {
     TEST_CHECK(embeddedNulStatus == calendar::CredentialFileStatus::Invalid);
     TEST_CHECK(emptyAfterTrimStatus == calendar::CredentialFileStatus::Invalid);
     TEST_CHECK(
-        calendar::readCredentialFile("/tmp/noctalia-calendar-credential-definitely-missing").status
+        calendar::readCredentialFile("/tmp/hyprbar-calendar-credential-definitely-missing").status
         == calendar::CredentialFileStatus::NotFound
     );
   }

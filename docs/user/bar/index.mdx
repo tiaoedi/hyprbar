@@ -1,6 +1,6 @@
 ---
 title: Bar
-description: Add and customize Noctalia bars, choose their widgets, and adjust them per monitor.
+description: Add and customize Hyprbar bars, choose their widgets, and adjust them per monitor.
 sidebar:
   order: 2
 ---
@@ -119,7 +119,7 @@ end    = ["media", "tray", "notifications", "clipboard", "network", "bluetooth",
 | `scale`       | number | `1.0`   | Content scale for icons, spacing and base text size.                                                                                                                                        |
 | `font_scale`  | number | `1.0`   | Text-only multiplier, `0.2` to `2.5`. Combined with the widget's normal scale and its own `font_scale`. Settings → Bar → Widgets → Font Scale.                                              |
 | `font_weight` | int    | `500`   | CSS weight `100` to `1000` (400 regular, 700 bold) for widget labels.                                                                                                                       |
-| `font_family` | string | `""`    | Typeface for this bar's widgets. Empty inherits the global [`font_family`](/noctalia/configuration/appearance/#font); `[widget.<name>] font_family` overrides it. Settings → Bar → Widgets. |
+| `font_family` | string | `""`    | Typeface for this bar's widgets. Empty inherits the global [`font_family`](/hyprbar/configuration/appearance/#font); `[widget.<name>] font_family` overrides it. Settings → Bar → Widgets. |
 
 ### Edges and corners
 
@@ -151,7 +151,7 @@ back = "media previous"
 forward = "media next"
 ```
 
-- All nine gestures are available. An action is an IPC command, `exec <command line>`, or `none`; see [Widget Actions](/noctalia/bar/actions/).
+- All nine gestures are available. An action is an IPC command, `exec <command line>`, or `none`; see [Widget Actions](/hyprbar/bar/actions/).
 - Panel actions anchor at the pointer.
 - Right-click opens Control Center unless you bind `right`. While an attached panel is open, right-click on the bar still toggles Control Center, unless the click lands in a dead zone with `right` bound.
 - Per-monitor `[bar.<name>.monitor.<match>.dead_zone.actions]` replaces the bar's table rather than merging with it.
@@ -258,8 +258,8 @@ Set auto-hide to **Smart** in bar settings, or `smart_auto_hide = true` with `au
 ```kdl
 // niri: peek the bar above a fullscreen window
 binds {
-    Mod+B { spawn-sh "noctalia msg bar-layer-set overlay"; }
-    Mod+Shift+B { spawn-sh "noctalia msg bar-layer-set top"; }
+    Mod+B { spawn-sh "hyprbar msg bar-layer-set overlay"; }
+    Mod+Shift+B { spawn-sh "hyprbar msg bar-layer-set top"; }
 }
 ```
 

@@ -21,7 +21,7 @@ namespace {
     TEST_CHECK(disk->usagePercent >= 0.0F && disk->usagePercent <= 100.0F);
     monitor.releaseDiskPath(path);
 
-    const std::string missingPath = path + "/definitely-not-a-noctalia-filesystem";
+    const std::string missingPath = path + "/definitely-not-a-hyprbar-filesystem";
     monitor.retainDiskPath(missingPath);
     // an unavailable path should not produce a zero snapshot
     TEST_CHECK(!monitor.diskStats(missingPath).has_value());

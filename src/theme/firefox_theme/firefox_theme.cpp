@@ -37,7 +37,7 @@ namespace noctalia::theme {
     namespace settings = firefox_theme::settings;
 
     // Wire names required by the Pywalfox Firefox/Thunderbird extension.
-    constexpr std::string_view kHostVersion = "noctalia-2.9.0-compat";
+    constexpr std::string_view kHostVersion = "hyprbar-2.9.0-compat";
 
     constexpr std::string_view kActionVersion = "debug:version";
     constexpr std::string_view kActionColors = "action:colors";
@@ -107,9 +107,9 @@ namespace noctalia::theme {
     // reach all Firefox profiles, not only the process that owns the Unix socket.
     std::filesystem::path commandNotifyDir() {
       if (const char* runtime = std::getenv("XDG_RUNTIME_DIR"); runtime != nullptr && runtime[0] != '\0') {
-        return std::filesystem::path(runtime) / "noctalia" / "firefox-theme";
+        return std::filesystem::path(runtime) / "hyprbar" / "firefox-theme";
       }
-      return std::filesystem::temp_directory_path() / ("noctalia-firefox-theme-" + std::to_string(::getuid()));
+      return std::filesystem::temp_directory_path() / ("hyprbar-firefox-theme-" + std::to_string(::getuid()));
     }
 
     std::filesystem::path commandNotifyPath() { return commandNotifyDir() / "command"; }
@@ -190,13 +190,13 @@ namespace noctalia::theme {
       return home / ".mozilla" / "native-messaging-hosts" / "pywalfox.json";
     }
 
-    std::filesystem::path resolveNoctaliaExecutable() {
+    std::filesystem::path resolveHyprbarExecutable() {
       std::string self = selfExePath();
       if (!self.empty()) {
         return self;
       }
-#ifdef NOCTALIA_INSTALL_PREFIX
-      auto installed = std::filesystem::path(NOCTALIA_INSTALL_PREFIX) / "bin" / "noctalia";
+#ifdef HYPRBAR_INSTALL_PREFIX
+      auto installed = std::filesystem::path(HYPRBAR_INSTALL_PREFIX) / "bin" / "hyprbar";
       std::error_code ec;
       if (std::filesystem::is_regular_file(installed, ec)) {
         return installed;
@@ -237,12 +237,12 @@ namespace noctalia::theme {
       return true;
     }
 
-    // Install only when absent or already owned by noctalia — never clobber a foreign host.
-    bool ensureManifestOwnedByNoctalia(std::string* error, std::string* warning) {
-      const auto host = resolveNoctaliaExecutable();
+    // Install only when absent or already owned by hyprbar — never clobber a foreign host.
+    bool ensureManifestOwnedByHyprbar(std::string* error, std::string* warning) {
+      const auto host = resolveHyprbarExecutable();
       if (host.empty()) {
         if (error != nullptr) {
-          *error = "noctalia executable not found";
+          *error = "hyprbar executable not found";
         }
         return false;
       }
@@ -571,7 +571,7 @@ namespace noctalia::theme {
 
     std::string ensureError;
     std::string ensureWarning;
-    if (!ensureManifestOwnedByNoctalia(&ensureError, &ensureWarning)) {
+    if (!ensureManifestOwnedByHyprbar(&ensureError, &ensureWarning)) {
       result.error = ensureError;
       return result;
     }
@@ -705,7 +705,7 @@ namespace noctalia::theme {
 
   int runFirefoxThemeCli(int argc, char* argv[]) {
     auto parsed = cli::parseOrReport(
-        cli::kFirefoxThemeCmd, "noctalia firefox-theme",
+        cli::kFirefoxThemeCmd, "hyprbar firefox-theme",
         std::span<char* const>{argv + 2, static_cast<std::size_t>(argc - 2)}
     );
     if (!parsed) {
@@ -716,14 +716,14 @@ namespace noctalia::theme {
     }
     const std::string_view action = parsed->positionals.front();
     if (action == "help") {
-      std::print("{}", cli::renderHelp(cli::kFirefoxThemeCmd, "noctalia firefox-theme"));
+      std::print("{}", cli::renderHelp(cli::kFirefoxThemeCmd, "hyprbar firefox-theme"));
       return 0;
     }
     if (action == "host" || action == "start") {
       return runFirefoxNativeMessagingHost();
     }
     if (action == "install") {
-      const auto host = resolveNoctaliaExecutable();
+      const auto host = resolveHyprbarExecutable();
       std::string err;
       if (!installManifest(host, &err)) {
         std::println(stderr, "install failed: {}", err);

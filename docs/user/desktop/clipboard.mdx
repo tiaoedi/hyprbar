@@ -5,7 +5,7 @@ sidebar:
   order: 10
 ---
 
-Noctalia keeps a clipboard history you open from the clipboard panel, bar widget or Control Center. Its keys live under `[shell]`, in **Settings → Shell → Clipboard**.
+Hyprbar keeps a clipboard history you open from the clipboard panel, bar widget or Control Center. Its keys live under `[shell]`, in **Settings → Shell → Clipboard**.
 
 ```toml
 # Clipboard defaults
@@ -41,5 +41,5 @@ clipboard_image_action_command  = ""   # e.g. "gimp {path}" or "satty -f -"
 ## Privacy and encryption
 
 - Copies marked sensitive by a password manager with `x-kde-passwordManagerHint` (1Password does this) never enter history and are not kept after the manager closes.
-- History is encrypted at rest; see [Encrypted storage master key](/noctalia/configuration/general/#encrypted-storage-master-key).
-- If the key provider is unavailable or locked, history works for the session but is not saved. Unlock it and use **Settings → Shell → Clipboard → Retry**, or wait: Noctalia reopens storage once the keyring unlocks. See [Secret Service & keyrings](/noctalia/configuration/secret-service/).
+- History is encrypted at rest; see [Encrypted storage master key](/hyprbar/configuration/general/#encrypted-storage-master-key).
+- If the key provider is unavailable or locked, history works for the session but is not saved. Unlock it and use **Settings → Shell → Clipboard → Retry**, or wait: Hyprbar reopens storage once the keyring unlocks. See [Secret Service & keyrings](/hyprbar/configuration/secret-service/).

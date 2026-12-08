@@ -40,7 +40,7 @@ namespace {
 } // namespace
 
 int main() {
-  char tempDir[] = "/tmp/noctalia-app-icon-path-test-XXXXXX";
+  char tempDir[] = "/tmp/hyprbar-app-icon-path-test-XXXXXX";
   if (mkdtemp(tempDir) == nullptr) {
     std::perror("mkdtemp");
     return 1;
@@ -55,14 +55,14 @@ int main() {
   // Shaped like com.microsoft.VSCode / com.microsoft.VSCodeInsiders (issue #5250), with made-up names
   // because the scan always appends /usr/share and host entries or themed icons must not interfere.
   writeDesktopEntry(
-      applications, "org.example.NoctaliaSample", "Noctalia Sample", "noctaliasample", "org.example.NoctaliaSample"
+      applications, "org.example.HyprbarSample", "Hyprbar Sample", "hyprbarsample", "org.example.HyprbarSample"
   );
   writeDesktopEntry(
-      applications, "org.example.NoctaliaSampleInsiders", "Noctalia Sample - Insiders", "noctaliasample-insiders",
-      "org.example.NoctaliaSampleInsiders"
+      applications, "org.example.HyprbarSampleInsiders", "Hyprbar Sample - Insiders", "hyprbarsample-insiders",
+      "org.example.HyprbarSampleInsiders"
   );
-  writeDesktopEntry(applications, "org.example.noctaliawrapped", "Wrapped Sample", "org.example.noctaliawrapped", "");
-  for (const char* icon : {"noctaliasample.png", "noctaliasample-insiders.png", "org.example.noctaliawrapped.png"}) {
+  writeDesktopEntry(applications, "org.example.hyprbarwrapped", "Wrapped Sample", "org.example.hyprbarwrapped", "");
+  for (const char* icon : {"hyprbarsample.png", "hyprbarsample-insiders.png", "org.example.hyprbarwrapped.png"}) {
     std::ofstream(pixmaps / icon) << "png";
   }
 
@@ -85,18 +85,18 @@ int main() {
       std::format(
           R"(
     local px = "{}"
-    -- Raw icon name: must not be token-matched to org.example.NoctaliaSample.
-    assert(noctalia.appIconPath("noctaliasample-insiders") == px .. "noctaliasample-insiders.png")
+    -- Raw icon name: must not be token-matched to org.example.HyprbarSample.
+    assert(noctalia.appIconPath("hyprbarsample-insiders") == px .. "hyprbarsample-insiders.png")
     -- Absolute paths are returned as-is when they exist, nil otherwise.
-    assert(noctalia.appIconPath(px .. "noctaliasample-insiders.png") == px .. "noctaliasample-insiders.png")
-    assert(noctalia.appIconPath(px .. "missing-noctaliasample.png") == nil)
+    assert(noctalia.appIconPath(px .. "hyprbarsample-insiders.png") == px .. "hyprbarsample-insiders.png")
+    assert(noctalia.appIconPath(px .. "missing-hyprbarsample.png") == nil)
     -- Exact desktop-entry ids and raw names keep working.
-    assert(noctalia.appIconPath("org.example.NoctaliaSampleInsiders") == px .. "noctaliasample-insiders.png")
-    assert(noctalia.appIconPath("noctaliasample") == px .. "noctaliasample.png")
+    assert(noctalia.appIconPath("org.example.HyprbarSampleInsiders") == px .. "hyprbarsample-insiders.png")
+    assert(noctalia.appIconPath("hyprbarsample") == px .. "hyprbarsample.png")
     -- Window app ids still reach the taskbar heuristics (#4571).
-    assert(noctalia.appIconPath(".noctaliawrapped-gui-wrapped") == px .. "org.example.noctaliawrapped.png")
-    -- No bare "noctalia" token: an installed dev.noctalia.Noctalia entry would token-match it.
-    assert(noctalia.appIconPath("noctaliamissing-app") == nil)
+    assert(noctalia.appIconPath(".hyprbarwrapped-gui-wrapped") == px .. "org.example.hyprbarwrapped.png")
+    -- No bare "hyprbar" token: an installed dev.hyprbar.Hyprbar entry would token-match it.
+    assert(noctalia.appIconPath("hyprbarmissing-app") == nil)
   )",
           px
       )

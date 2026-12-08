@@ -8,7 +8,7 @@
 
 namespace noctalia::config {
 
-  // How `noctalia config export` writes values that are credentials.
+  // How `hyprbar config export` writes values that are credentials.
   enum class CredentialExportMode : std::uint8_t {
     Keep,  // verbatim
     Omit,  // key removed

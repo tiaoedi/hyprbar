@@ -134,7 +134,7 @@ def approved_signer(status: str, fingerprints: set[str]) -> str:
 def verify_tag(repository: Path, policy: Path, tag: str, expected_commit: str) -> VerifiedTag:
     if not OBJECT_ID.fullmatch(expected_commit):
         raise VerificationError("expected commit must be a full Git object ID")
-    with tempfile.TemporaryDirectory(prefix="noctalia-release-verify-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="hyprbar-release-verify-") as temporary:
         home = Path(temporary)
         env = verification_environment(home)
         git = ["git", "-C", str(repository)]
@@ -180,7 +180,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "check-policy":
-            with tempfile.TemporaryDirectory(prefix="noctalia-release-policy-") as temporary:
+            with tempfile.TemporaryDirectory(prefix="hyprbar-release-policy-") as temporary:
                 home = Path(temporary)
                 fingerprints = import_policy(args.policy, home, verification_environment(home))
             print(f"Validated {len(fingerprints)} maintainer public keys")

@@ -61,7 +61,7 @@
 namespace {
 
   constexpr Logger kLog("screenshot");
-  constexpr const char* kScreenshotPathEnv = "NOCTALIA_SCREENSHOT_PATH";
+  constexpr const char* kScreenshotPathEnv = "HYPRBAR_SCREENSHOT_PATH";
   constexpr const char* kStateOwner = "screenshot";
   constexpr const char* kLastRegionKey = "last_region";
   constexpr const char* kAnnotateStateOwner = "annotate";
@@ -776,7 +776,7 @@ std::expected<ScreenshotIpcRequest, std::string> parseScreenshotIpcRequest(
     return std::unexpected(parsed.error() + "\n");
   }
   if (parsed->helpRequested) {
-    return std::unexpected(noctalia::cli::renderHelp(command, "noctalia msg " + std::string(command.name)));
+    return std::unexpected(noctalia::cli::renderHelp(command, "hyprbar msg " + std::string(command.name)));
   }
 
   for (const ScreenshotBoolFlag& flag : kScreenshotBoolFlags) {
@@ -1824,13 +1824,13 @@ void ScreenshotService::deliverPickedColor(const capture::PickedColor& color) {
     kLog.warn("color pick clipboard copy failed");
     // The body still carries the value so the pick is not lost.
     m_notifications.addInternal(
-        "Noctalia", i18n::tr("bar.color-picker.copy-failed"), std::move(hex), Urgency::Critical,
+        "Hyprbar", i18n::tr("bar.color-picker.copy-failed"), std::move(hex), Urgency::Critical,
         kDefaultNotificationTimeout, std::nullopt, colorDiscImage(color)
     );
     return;
   }
   m_notifications.addInternal(
-      "Noctalia", i18n::tr("bar.color-picker.copied"), std::move(hex), Urgency::Low, kDefaultNotificationTimeout,
+      "Hyprbar", i18n::tr("bar.color-picker.copied"), std::move(hex), Urgency::Low, kDefaultNotificationTimeout,
       std::nullopt, colorDiscImage(color)
   );
 }
@@ -2501,7 +2501,7 @@ void ScreenshotService::notifySaved(
   }
   m_notifications.addOrReplace(
       NotificationRequest{
-          .appName = "Noctalia",
+          .appName = "Hyprbar",
           .summary = "Screenshot saved",
           .body = path.filename().string(),
           .origin = NotificationOrigin::Internal,
@@ -2569,7 +2569,7 @@ void ScreenshotService::deleteSavedScreenshot(
 }
 
 void ScreenshotService::notifyError(const std::string& message) {
-  m_notifications.addInternal("Noctalia", "Screenshot failed", message, Urgency::Critical);
+  m_notifications.addInternal("Hyprbar", "Screenshot failed", message, Urgency::Critical);
 }
 
 void ScreenshotService::setSoundPlayer(SoundPlayer* soundPlayer) { m_soundPlayer = soundPlayer; }

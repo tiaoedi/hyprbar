@@ -13,7 +13,7 @@ namespace {
 
   std::filesystem::path uniqueTestDir() {
     const auto now = std::chrono::steady_clock::now().time_since_epoch().count();
-    return std::filesystem::temp_directory_path() / ("noctalia-freedesktop-key-file-test-" + std::to_string(now));
+    return std::filesystem::temp_directory_path() / ("hyprbar-freedesktop-key-file-test-" + std::to_string(now));
   }
 
   bool hasDiagnostic(const freedesktop::ParseResult& result, std::string_view text) {

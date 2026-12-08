@@ -11,7 +11,7 @@
 namespace {
 
   std::filesystem::path makeTempDir() {
-    std::string pattern = (std::filesystem::temp_directory_path() / "noctalia-cpu-temp-XXXXXX").string();
+    std::string pattern = (std::filesystem::temp_directory_path() / "hyprbar-cpu-temp-XXXXXX").string();
     std::vector<char> writable(pattern.begin(), pattern.end());
     writable.push_back('\0');
     char* result = ::mkdtemp(writable.data());

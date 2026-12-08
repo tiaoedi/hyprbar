@@ -930,19 +930,19 @@
       "calendar-google-connect-start-failed": "Google yetkilendirmesi başlatılamadı. Ağ bağlantınızı kontrol edin ve tekrar deneyin.",
       "calendar-google-connect-start-http": "Google yetkilendirmesi başlatılamadı. OAuth aracısı HTTP {status} döndürdü.",
       "calendar-google-connect-timeout": "Google yetkilendirmesi zaman aşımına uğradı. Oturum açmaya hazır olduğunuzda bağlantıyı tekrar başlatın.",
-      "config-migration-body": "Kaynak dosyadaki {path} konumunu güncelleyin. Noctalia bu değişimi sadece geçici olarak uyguluyor. Gerekli tüm değişiklikleri listelemek için noctalia config validate komutunu çalıştırın.",
+      "config-migration-body": "Kaynak dosyadaki {path} konumunu güncelleyin. Hyprbar bu değişimi sadece geçici olarak uyguluyor. Gerekli tüm değişiklikleri listelemek için hyprbar config validate komutunu çalıştırın.",
       "config-migration-title": "Yapılandırma güncellemesi gerekiyor",
       "dbus-disabled": "DBus bildirimleri devre dışı",
       "desktop-widgets-editor": "Bileşen düzenleyici",
       "desktop-widgets-editor-enabled": "Masaüstü bileşen düzenleyicisi açık. Açık pencerelerin düzenleyiciyi kapatmaması için boş bir çalışma alanına geçin.",
-      "greeter-sync": "Noctalia Karşılama Ekranı",
+      "greeter-sync": "Karşılama Ekranı",
       "greeter-sync-pending": "Görünüm karşılama ekranıyla eşitleniyor. Yönetici istemi görünürse onayla; parolasız yetkilendirme sistem ilkesini izler.",
-      "greeter-sync-pending-console": "Görünüm karşılama ekranıyla eşitleniyor. Yetkilendirme gerekirse Noctalia'da, bir TTY'de veya bir konsolda polkit istemini onayla.",
+      "greeter-sync-pending-console": "Görünüm karşılama ekranıyla eşitleniyor. Yetkilendirme gerekirse Hyprbar'da, bir TTY'de veya bir konsolda polkit istemini onayla.",
       "greeter-sync-pending-manual": "Dosyalar kimlik doğrulamalı eski eşitleme için hazırlandı. Özel bir yol kullanıyorsan NOCTALIA_GREETER_STATE_DIR değişkenini koruyarak bir terminalde konumsal uygulama yardımcısını çalıştır veya shell.greeter_sync.privilege_command ayarını yapılandırıp tekrar eşitle.",
       "greeter-sync-success": "Görünüm senkronize edildi. Değişiklikler bir sonraki giriş ekranında uygulanacak.",
       "greeter-sync-timeout": "Karşılama ekranı eşitlemesi hâlâ yetkilendirme bekliyor. Bir polkit istemi için TTY veya konsolu kontrol et, Güvenlik ayarlarında polkit aracısını etkinleştir veya pkexec komutunu elle çalıştır.",
       "greeter-sync-timeout-manual": "Kimlik doğrulamalı eski eşitleme hâlâ yönetici onayı gerektiriyor. Bir terminalde konumsal uygulama yardımcısını çalıştır ve özel bir yol kullanıyorsan NOCTALIA_GREETER_STATE_DIR değişkenini koru.",
-      "keybind-app": "Noctalia",
+      "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Bu kısayol, değiştirici olmadan yalnızca tek bir tuş kabul eder.",
       "keybind-invalid-printable": "Yazdırılabilir tuşlar (harfler, sayılar, semboller) Ctrl veya Alt gibi bir değiştirici tuş gerektirir.",
       "keybind-invalid-super": "Super/Windows tuşu sistem tuş atamalarında kullanılamaz.",
@@ -1014,7 +1014,7 @@
     },
     "enable-failed": {
       "body-error": "{plugin}: {error}",
-      "body-incompatible": "{plugin}, {version} eklenti API'yını hedefliyor; bu Noctalia {oldest}–{current} API'larını destekliyor.",
+      "body-incompatible": "{plugin}, {version} eklenti API'yını hedefliyor; bu Hyprbar {oldest}–{current} API'larını destekliyor.",
       "body-timeout": "{plugin} yüklemesi zaman aşımına uğradı.",
       "title": "Eklenti devre dışı"
     }
@@ -1031,7 +1031,7 @@
       },
       "tooltip": {
         "device": "Pil",
-        "device-numbered": "Pil  {index}",
+        "device-numbered": "Pil {index}",
         "health": "Sağlık",
         "rate": "Oran",
         "status": "Durum",
@@ -1299,7 +1299,7 @@
       },
       "reset-page": "Bazı ayarlar sıfırlanamadı.",
       "support-report": "Destek raporu kaydedilemedi.",
-      "sync-greeter": "Görünüm, Noctalia Karşılama Ekranı ile senkronize edilemedi.",
+      "sync-greeter": "Görünüm, Karşılama Ekranı ile senkronize edilemedi.",
       "sync-greeter-timeout": "Karşılama ekranı eşitlemesi hâlâ yetkilendirme bekliyor. Bir polkit istemi için TTY veya konsolu kontrol et, Güvenlik ayarlarında polkit aracısını etkinleştir veya pkexec komutunu elle çalıştır.",
       "sync-greeter-timeout-manual": "Kimlik doğrulamalı eski eşitleme hâlâ yönetici onayı gerektiriyor. Bir terminalde konumsal uygulama yardımcısını çalıştır ve özel bir yol kullanıyorsan NOCTALIA_GREETER_STATE_DIR değişkenini koru.",
       "widget": {
@@ -1683,7 +1683,7 @@
         "deprecated": "kullanımdan kaldırıldı",
         "empty": "Etkin eklenti yok.",
         "held-back": "eski sürüm",
-        "held-back-hint": "v{version} sürümü {required} eklenti API'sine ihtiyaç duyuyor; Noctalia sürümünüz en fazla {current} destekliyor. Yüklemek için Noctalia'yı güncelleyin.",
+        "held-back-hint": "v{version} sürümü {required} eklenti API'sine ihtiyaç duyuyor; Hyprbar sürümünüz en fazla {current} destekliyor. Yüklemek için Hyprbar'yı güncelleyin.",
         "incompatible-plugin-api": "uyumsuz eklenti API'si",
         "remove": "Eklentiyi kaldır",
         "requires": "Gereksinimler: {dependencies}",
@@ -1716,8 +1716,8 @@
         },
         "kind-label": "Tür",
         "location-label": "Konum",
-        "location-placeholder-git": "https://github.com/ben/noctalia-eklentilerim",
-        "location-placeholder-path": "~/dev/noctalia-eklentilerim",
+        "location-placeholder-git": "https://github.com/ben/Hyprbar-eklentilerim",
+        "location-placeholder-path": "~/dev/Hyprbar-eklentilerim",
         "name-label": "Kaynak ID'si",
         "name-placeholder": "eklentilerim",
         "precedence-hint": "Aynı eklentiyi sunduklarında alt sıradaki kaynaklar üst sıradakileri ezer.",
@@ -1727,18 +1727,18 @@
         "update": "Kaynağı güncelle"
       },
       "store": {
-        "add": "Noctalia'ya Ekle",
+        "add": "Hyprbar'ya Ekle",
         "back-to-catalog": "Eklenti kataloğuna dön",
         "categories": "Kategoriler",
         "category-all": "Tümü",
         "empty": "Eklenti bulunamadı",
         "held-back": "Eski sürüm",
-        "held-back-hint": "Eklenti API'si {resolved} için v{version} kuruluyor. En yeni v{latest} sürümü, eklenti API'si {latestRequired} gerektirir; Noctalia sürümünüz en fazla {current} destekliyor.",
+        "held-back-hint": "Eklenti API'si {resolved} için v{version} kuruluyor. En yeni v{latest} sürümü, eklenti API'si {latestRequired} gerektirir; Hyprbar sürümünüz en fazla {current} destekliyor.",
         "incompatible": "Uyumsuz",
-        "incompatible-hint": "Eklenti API'si {required} gerektirir; Noctalia sürümünüz {oldest}–{current} arasını destekliyor.",
+        "incompatible-hint": "Eklenti API'si {required} gerektirir; Hyprbar sürümünüz {oldest}–{current} arasını destekliyor.",
         "loading": "Katalog yükleniyor...",
         "no-readme": "Açıklama mevcut değil.",
-        "open-page": "Eklentinin sayfasını noctalia.dev'de aç",
+        "open-page": "Eklentinin sayfasını the plugin catalog'de aç",
         "open-source": "Eklentinin kaynak kod deposunu aç",
         "results-count": "{count} eklenti",
         "search-placeholder": "Eklentilerde ara...",
@@ -1798,7 +1798,7 @@
           "label": "Köşe Yuvarlaklığı"
         },
         "custom-palette": {
-          "description": "~/.config/noctalia/palettes/ klasöründen özel bir palet seç",
+          "description": "~/.config/hyprbar/palettes/ klasöründen özel bir palet seç",
           "label": "Özel Palet",
           "search-placeholder": "Özel paletlerde ara..."
         },
@@ -2277,7 +2277,7 @@
             "label": "Sistem Kapanırken"
           },
           "started": {
-            "description": "Noctalia başladıktan sonra çalıştırılacak komut",
+            "description": "Hyprbar başladıktan sonra çalıştırılacak komut",
             "label": "Başlangıçta"
           },
           "theme-mode-changed": {
@@ -2285,7 +2285,7 @@
             "label": "Tema Modu Değiştiğinde"
           },
           "wallpaper-changed": {
-            "description": "Duvar kağıdı değiştiğinde çalıştırılacak komut; ortam değişkeni olarak NOCTALIA_WALLPAPER_PATH ve NOCTALIA_WALLPAPER_CONNECTOR sağlar",
+            "description": "Duvar kağıdı değiştiğinde çalıştırılacak komut; ortam değişkeni olarak HYPRBAR_WALLPAPER_PATH ve HYPRBAR_WALLPAPER_CONNECTOR sağlar",
             "label": "Duvar Kağıdı Değiştiğinde"
           },
           "wifi-disabled": {
@@ -2791,7 +2791,7 @@
           "placeholder": "Şehir, Ülke"
         },
         "location-auto-locate": {
-          "description": "noctalia.dev aracılığıyla konumu IP üzerinden otomatik olarak tespit et",
+          "description": "the plugin catalog aracılığıyla konumu IP üzerinden otomatik olarak tespit et",
           "label": "Otomatik-Konumlandır (IP)"
         },
         "longitude": {
@@ -3014,7 +3014,7 @@
           "label": "Tarih Biçimi"
         },
         "external-ip": {
-          "description": "Bağlantının genel WAN IP adresini çözümle (api.noctalia.dev üzerinden) ve Kontrol Merkezi ağ sekmesinde göster",
+          "description": "Bağlantının genel WAN IP adresini çözümle (the online service üzerinden) ve Kontrol Merkezi ağ sekmesinde göster",
           "label": "WAN IP'yi Göster"
         },
         "greeter-sync-auto": {
@@ -3030,9 +3030,9 @@
           "label": "Klavye Düzeni Etiketleri"
         },
         "launch-apps-as-systemd-services": {
-          "description": "Uygulamaları Noctalia'nın cgroup'unu paylaşmamaları için ayrı systemd servisleri olarak başlatır",
+          "description": "Uygulamaları Hyprbar'nın cgroup'unu paylaşmamaları için ayrı systemd servisleri olarak başlatır",
           "label": "Uygulamaları systemd Servisi Olarak Başlat",
-          "requires-systemd-session": "Noctalia'nın bir systemd kullanıcı servisi olarak çalışmasını gerektirir (uwsm veya systemd kullanıcı birimi)"
+          "requires-systemd-session": "Hyprbar'nın bir systemd kullanıcı servisi olarak çalışmasını gerektirir (uwsm veya systemd kullanıcı birimi)"
         },
         "launch-apps-custom-command": {
           "description": "Başlatıcıdan, rıhtımdan ve görev çubuğundan başlatılan uygulamaları sarar; $CMD'yi orijinal komutla değiştirir.",
@@ -3228,8 +3228,8 @@
         },
         "sync-greeter": {
           "button": "Şimdi Senkronize Et",
-          "description": "Mevcut görünümü ve monitör düzenini Noctalia Greeter'a kopyala; sistem ilkesi kullanıcın için parolasız eşitlemeye izin vermediği sürece yönetici onayı istenir",
-          "label": "Noctalia Karşılayıcısı"
+          "description": "Mevcut görünümü ve monitör düzenini Greeter'a kopyala; sistem ilkesi kullanıcın için parolasız eşitlemeye izin vermediği sürece yönetici onayı istenir",
+          "label": "Karşılayıcısı"
         },
         "telemetry": {
           "description": "Sürüm, işletim sistemi, görüntü sunucusu, monitör çözünürlükleri, RAM ve arayüz ölçeği bilgilerini içeren küçük bir anonim başlangıç isteği gönderir",
@@ -4122,8 +4122,8 @@
       "export-config": "Yapılandırmayı Dışa Aktar...",
       "export-config-saved": "Yapılandırma dışa aktarımı kaydedildi.",
       "filter-overridden": "Üzerine yazıldı",
-      "legacy-config-warning": "Eski ayar: {issue}. Bu kaynak girişini düzenleyin; Noctalia değişimi sadece geçici olarak uyguluyor. Gerekli tüm değişiklikleri listelemek için noctalia config validate komutunu çalıştırın.",
-      "native-title": "Noctalia Ayarları",
+      "legacy-config-warning": "Eski ayar: {issue}. Bu kaynak girişini düzenleyin; Hyprbar değişimi sadece geçici olarak uyguluyor. Gerekli tüm değişiklikleri listelemek için hyprbar config validate komutunu çalıştırın.",
+      "native-title": "Hyprbar Ayarları",
       "no-results": "Ayar bulunamadı",
       "no-results-hint": "Farklı bir ayar veya yapılandırma adı girin.",
       "offline-mode-notice": {
@@ -4158,7 +4158,7 @@
     "no-wallpaper-selected": "Duvar kağıdı seçilmedi",
     "select-wallpaper": "Duvar Kağıdı Seç",
     "subtitle": "Başlamanız için birkaç hızlı seçenek.",
-    "title": "Noctalia'ya Hoş Geldiniz",
+    "title": "Hyprbar'ya Hoş Geldiniz",
     "wallpaper": "Duvar Kağıdı",
     "wallpaper-scheme": "Duvar Kağıdı Şeması"
   },

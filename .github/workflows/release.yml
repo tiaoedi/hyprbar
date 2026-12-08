@@ -66,7 +66,7 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          mkdir -p ../noctalia-release
+          mkdir -p ../hyprbar-release
           rsync -a \
             --exclude='.git' \
             --exclude='.github' \
@@ -74,9 +74,9 @@ jobs:
             --exclude='flake.nix' \
             --exclude='flake.lock' \
             --exclude='result*' \
-            ./ ../noctalia-release/
-          tar -C .. -czf "noctalia-${RELEASE_TAG}.tar.gz" noctalia-release/
-          cp "noctalia-${RELEASE_TAG}.tar.gz" noctalia-latest.tar.gz
+            ./ ../hyprbar-release/
+          tar -C .. -czf "hyprbar-${RELEASE_TAG}.tar.gz" hyprbar-release/
+          cp "hyprbar-${RELEASE_TAG}.tar.gz" hyprbar-latest.tar.gz
 
       - name: Generate release notes
         env:
@@ -114,7 +114,7 @@ jobs:
             printf 'Release tag changed after signature verification.\n' >&2
             exit 1
           fi
-          assets=("noctalia-${RELEASE_TAG}.tar.gz" noctalia-latest.tar.gz)
+          assets=("hyprbar-${RELEASE_TAG}.tar.gz" hyprbar-latest.tar.gz)
           if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
             printf 'GitHub release %s already exists; refreshing assets only.\n' "$RELEASE_TAG"
             gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber

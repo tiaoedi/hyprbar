@@ -35,7 +35,7 @@ namespace {
 } // namespace
 
 int main() {
-  const auto root = std::filesystem::temp_directory_path() / ("noctalia-url-open-" + std::to_string(::getpid()));
+  const auto root = std::filesystem::temp_directory_path() / ("hyprbar-url-open-" + std::to_string(::getpid()));
   std::filesystem::create_directories(root / "data/applications");
   std::filesystem::create_directories(root / "config");
   ::setenv("XDG_DATA_HOME", (root / "data").c_str(), 1);
@@ -57,7 +57,7 @@ int main() {
         << "'\n";
   }
   {
-    std::ofstream file(root / "data/applications/noctalia-url-test.desktop");
+    std::ofstream file(root / "data/applications/hyprbar-url-test.desktop");
     file
         << "[Desktop Entry]\nType=Application\nName=URL test browser\nExec=/bin/sh "
         << script.string()
@@ -66,8 +66,8 @@ int main() {
   {
     std::ofstream file(root / "config/mimeapps.list");
     file
-        << "[Default Applications]\nx-scheme-handler/https=noctalia-url-test.desktop\n"
-        << "inode/directory=noctalia-url-test.desktop\n";
+        << "[Default Applications]\nx-scheme-handler/https=hyprbar-url-test.desktop\n"
+        << "inode/directory=hyprbar-url-test.desktop\n";
   }
 
   auto connection = sdbus::createSessionBusConnection(sdbus::ServiceName{"org.freedesktop.portal.Desktop"});
@@ -111,7 +111,7 @@ int main() {
   connection->enterEventLoopAsync();
 
   // An unregistered scheme exercises GIO's portal route on the private test bus.
-  const std::string portalUri = "noctalia-url-test://template/readme";
+  const std::string portalUri = "hyprbar-url-test://template/readme";
   TEST_CHECK(net::openInBrowser(portalUri, "portal-token"));
   TEST_CHECK(waitUntil([&] {
     std::scoped_lock lock(mutex);

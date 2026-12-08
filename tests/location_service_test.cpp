@@ -28,12 +28,12 @@ namespace {
 } // namespace
 
 int main() {
-  g_root = std::filesystem::temp_directory_path() / ("noctalia-location-service-test-" + std::to_string(::getpid()));
+  g_root = std::filesystem::temp_directory_path() / ("hyprbar-location-service-test-" + std::to_string(::getpid()));
   const auto& root = g_root;
   const auto configHome = root / "config";
   const auto stateHome = root / "state";
   const auto cacheHome = root / "cache";
-  const auto configDir = configHome / "noctalia";
+  const auto configDir = configHome / "hyprbar";
   const auto configPath = configDir / "config.toml";
 
   std::filesystem::remove_all(root);
@@ -41,8 +41,8 @@ int main() {
   std::atexit(removeRoot);
   std::filesystem::create_directories(stateHome);
   std::filesystem::create_directories(cacheHome);
-  ::setenv("NOCTALIA_CONFIG_HOME", configHome.c_str(), 1);
-  ::setenv("NOCTALIA_STATE_HOME", stateHome.c_str(), 1);
+  ::setenv("HYPRBAR_CONFIG_HOME", configHome.c_str(), 1);
+  ::setenv("HYPRBAR_STATE_HOME", stateHome.c_str(), 1);
   ::setenv("XDG_CACHE_HOME", cacheHome.c_str(), 1);
 
   writeConfig(configPath, "auto_locate = false\naddress = \"\"\nlatitude = 52.52\nlongitude = 13.405\n");

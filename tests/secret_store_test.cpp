@@ -197,8 +197,8 @@ namespace {
   void exactIdentityAndValidation() {
     const security::SecretId id{.scope = "calendar", .owner = "personal", .name = "refresh-token"};
     const auto attributes = security::secretStoreAttributes(id);
-    TEST_CHECK(security::SecretStoreSchemaName == "dev.noctalia.Secret");
-    TEST_CHECK(attributes.application == "noctalia");
+    TEST_CHECK(security::SecretStoreSchemaName == "dev.hyprbar.Secret");
+    TEST_CHECK(attributes.application == "hyprbar");
     TEST_CHECK(attributes.scope == "calendar");
     TEST_CHECK(attributes.owner == "personal");
     TEST_CHECK(attributes.name == "refresh-token");
@@ -231,14 +231,14 @@ namespace {
     const std::array<std::uint8_t, 4> replacement = {9, 0, 8, 7};
 
     std::optional<SecretStoreStatus> status;
-    store.store(id, security::SecureBuffer(first), "Noctalia clipboard key", [&status](SecretStoreStatus value) {
+    store.store(id, security::SecureBuffer(first), "Hyprbar clipboard key", [&status](SecretStoreStatus value) {
       status = value;
     });
     dispatchCompletion(store);
     TEST_CHECK(status == SecretStoreStatus::Success);
 
     status.reset();
-    store.store(id, security::SecureBuffer(replacement), "Noctalia clipboard key", [&status](SecretStoreStatus value) {
+    store.store(id, security::SecureBuffer(replacement), "Hyprbar clipboard key", [&status](SecretStoreStatus value) {
       status = value;
     });
     dispatchCompletion(store);

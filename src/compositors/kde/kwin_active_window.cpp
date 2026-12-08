@@ -18,10 +18,10 @@ namespace {
 
   constexpr Logger kLog("kwin_active_window");
 
-  const sdbus::ServiceName kBusName{"dev.noctalia.KWinActiveWindow"};
-  const sdbus::ObjectPath kObjectPath{"/dev/noctalia/KWinActiveWindow"};
-  constexpr auto kInterface = "dev.noctalia.KWinActiveWindow";
-  constexpr auto kScriptLabel = "noctalia-active-window";
+  const sdbus::ServiceName kBusName{"dev.hyprbar.KWinActiveWindow"};
+  const sdbus::ObjectPath kObjectPath{"/dev/hyprbar/KWinActiveWindow"};
+  constexpr auto kInterface = "dev.hyprbar.KWinActiveWindow";
+  constexpr auto kScriptLabel = "hyprbar-active-window";
 
   const sdbus::ServiceName kKwinBusName{"org.kde.KWin"};
   const sdbus::ObjectPath kKwinPath{"/KWin"};
@@ -33,9 +33,9 @@ namespace {
   constexpr char kFieldSeparator = '\x1e';
 
   constexpr std::string_view kScriptSource = R"js(
-const BUS = "dev.noctalia.KWinActiveWindow";
-const PATH = "/dev/noctalia/KWinActiveWindow";
-const IFACE = "dev.noctalia.KWinActiveWindow";
+const BUS = "dev.hyprbar.KWinActiveWindow";
+const PATH = "/dev/hyprbar/KWinActiveWindow";
+const IFACE = "dev.hyprbar.KWinActiveWindow";
 const RECORD_SEP = "\x1F";
 const FIELD_SEP = "\x1e";
 
@@ -59,17 +59,17 @@ function notify(window) {
     const resourceClass = window.resourceClass || "";
     callDBus(BUS, PATH, IFACE, "notifyActiveWindow", caption, resourceClass, windowUuid(window));
   } catch (error) {
-    print("noctalia-active-window notify failed: " + error);
+    print("hyprbar-active-window notify failed: " + error);
   }
 }
 
-function isNoctaliaShellSurface(window) {
+function isHyprbarShellSurface(window) {
   const resourceClass = (window.resourceClass || "").toLowerCase();
-  if (resourceClass === "noctalia") {
+  if (resourceClass === "hyprbar" || resourceClass === "hyprbar") {
     return true;
   }
   const caption = (window.caption || "").toLowerCase();
-  return caption === "noctalia" && resourceClass === "";
+  return (caption === "hyprbar" || caption === "hyprbar") && resourceClass === "";
 }
 
 function shouldTrack(window) {
@@ -88,7 +88,7 @@ function shouldTrack(window) {
   if (window.dialog || window.splash || window.utility || window.dropdownMenu || window.popupMenu) {
     return false;
   }
-  if (isNoctaliaShellSurface(window)) {
+  if (isHyprbarShellSurface(window)) {
     return false;
   }
   return true;
@@ -179,7 +179,7 @@ function syncWindows() {
     }
     callDBus(BUS, PATH, IFACE, "notifyWindowList", rows.join(RECORD_SEP));
   } catch (error) {
-    print("noctalia-active-window sync failed: " + error);
+    print("hyprbar-active-window sync failed: " + error);
   }
 }
 
@@ -247,12 +247,12 @@ syncWindows();
 
   std::string jsStringLiteral(const std::string& value) { return nlohmann::json(value).dump(); }
 
-  bool isNoctaliaShellSurface(const std::string& appId, const std::string& title) {
+  bool isHyprbarShellSurface(const std::string& appId, const std::string& title) {
     const std::string appLower = StringUtils::toLower(appId);
-    if (appLower == "noctalia") {
+    if (appLower == "hyprbar" || appLower == "hyprbar") {
       return true;
     }
-    if (appLower.empty() && StringUtils::toLower(title) == "noctalia") {
+    if (appLower.empty() && (StringUtils::toLower(title) == "hyprbar" || StringUtils::toLower(title) == "hyprbar")) {
       return true;
     }
     return false;
@@ -336,7 +336,7 @@ namespace compositors::kde {
         continue;
       }
       if (window.appId.empty()
-          || isNoctaliaShellSurface(window.appId, window.title)
+          || isHyprbarShellSurface(window.appId, window.title)
           || !seen.insert(window.appId).second) {
         continue;
       }
@@ -355,7 +355,7 @@ namespace compositors::kde {
       if (!outputName.empty() && !window.outputName.empty() && window.outputName != outputName) {
         continue;
       }
-      if (window.appId.empty() || isNoctaliaShellSurface(window.appId, window.title)) {
+      if (window.appId.empty() || isHyprbarShellSurface(window.appId, window.title)) {
         continue;
       }
       const std::string appLower = StringUtils::toLower(window.appId);
@@ -385,7 +385,7 @@ namespace compositors::kde {
       }
       const std::string title = StringUtils::windowTitleSingleLine(window.title);
       const std::string appId = window.appId;
-      if (appId.empty() || isNoctaliaShellSurface(appId, title)) {
+      if (appId.empty() || isHyprbarShellSurface(appId, title)) {
         continue;
       }
       if (window.desktopIds.empty()) {
@@ -502,7 +502,7 @@ for (const window of workspace.windowList()) {{
         jsStringLiteral(uuid), jsStringLiteral(appId), jsStringLiteral(title), warpPointer ? "true" : "false"
     );
 
-    const std::string label = std::format("noctalia-activate-{}", ++m_transientScriptSerial);
+    const std::string label = std::format("hyprbar-activate-{}", ++m_transientScriptSerial);
     if (!runTransientScript(script, label)) {
       kLog.warn(R"(failed to activate kde window class="{}" title="{}")", appId, title);
     }
@@ -539,7 +539,7 @@ for (const window of workspace.windowList()) {{
         jsStringLiteral(uuid), jsStringLiteral(appId), jsStringLiteral(title)
     );
 
-    const std::string label = std::format("noctalia-close-{}", ++m_transientScriptSerial);
+    const std::string label = std::format("hyprbar-close-{}", ++m_transientScriptSerial);
     if (!runTransientScript(script, label)) {
       kLog.warn(R"(failed to close kde window class="{}" title="{}")", appId, title);
     }
@@ -572,7 +572,7 @@ for (const window of workspace.windowList()) {{
 )js",
         jsStringLiteral(uuid)
     );
-    const std::string label = std::format("noctalia-minimize-{}", ++m_transientScriptSerial);
+    const std::string label = std::format("hyprbar-minimize-{}", ++m_transientScriptSerial);
     return runTransientScript(script, label);
   }
 
@@ -718,7 +718,7 @@ for (const window of workspace.windowList()) {{
     } else {
       const std::string title = StringUtils::windowTitleSingleLine(caption);
       const std::string& appId = resourceClass;
-      if (isNoctaliaShellSurface(appId, title)) {
+      if (isHyprbarShellSurface(appId, title)) {
         return;
       }
       std::string identifier;
@@ -786,7 +786,7 @@ for (const window of workspace.windowList()) {{
         kLog.warn("window-list snapshot requires a window UUID");
         continue;
       }
-      if (isNoctaliaShellSurface(window.appId, window.title)) {
+      if (isHyprbarShellSurface(window.appId, window.title)) {
         continue;
       }
       next.push_back(std::move(window));

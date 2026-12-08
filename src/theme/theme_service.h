@@ -47,7 +47,7 @@ namespace noctalia::theme {
     void toggleLightDark();
     void cycleMode();
     ThemeMode configuredMode() const noexcept;
-    // Noctalia's own resolved mode ([theme].shell_mode, or [theme].mode when it follows).
+    // Hyprbar's own resolved mode ([theme].shell_mode, or [theme].mode when it follows).
     bool isLightMode() const noexcept;
     std::string_view resolvedShellMode() const noexcept;
     // The resolved [theme].mode, which drives apps.
@@ -60,7 +60,7 @@ namespace noctalia::theme {
 
     void registerIpc(IpcService& ipc);
 
-    // Writes the current wallpaper-generated palette to ~/.config/noctalia/palettes/
+    // Writes the current wallpaper-generated palette to ~/.config/hyprbar/palettes/
     // and switches palette source to custom.
     [[nodiscard]] bool saveWallpaperPaletteAsCustom(std::string* paletteNameOut, std::string* errorOut = nullptr);
 

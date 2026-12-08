@@ -1542,7 +1542,7 @@ void SettingsWindow::openCalendarAccountEditor(std::optional<std::string> accoun
             ui::input({
                 .out = &passwordFileInput,
                 .value = draft->passwordFile,
-                .placeholder = "/run/agenix/noctalia-caldav",
+                .placeholder = "/run/agenix/hyprbar-cal-dav",
                 .invalid = draft->passwordFileInvalid,
                 .enabled = draft->creating,
                 .onChange = [draft](const std::string& value) {
@@ -2707,7 +2707,7 @@ void SettingsWindow::saveSupportReport() {
 
   FileDialogOptions options;
   options.mode = FileDialogMode::Save;
-  options.defaultFilename = "noctalia-support-report.toml";
+  options.defaultFilename = "hyprbar-support-report.toml";
   options.title = i18n::tr("settings.window.support-report-title");
   options.extensions = {".toml"};
 
@@ -2752,7 +2752,7 @@ void SettingsWindow::saveConfigExport(
 
   FileDialogOptions options;
   options.mode = FileDialogMode::Save;
-  options.defaultFilename = fullEffective ? "noctalia-full-config.toml" : "noctalia-config.toml";
+  options.defaultFilename = fullEffective ? "hyprbar-full-config.toml" : "hyprbar-config.toml";
   options.title = fullEffective ? i18n::tr("settings.export-config.full-effective-save-title")
                                 : i18n::tr("settings.export-config.merged-user-save-title");
   options.extensions = {".toml"};

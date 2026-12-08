@@ -988,9 +988,9 @@
       "dbus-disabled": "DBus oznámení jsou vypnuta",
       "desktop-widgets-editor": "Editor widgetů",
       "desktop-widgets-editor-enabled": "Editor widgetů je zapnutý. Přepněte na prázdnou pracovní plochu, aby otevřená okna editor nezakrývala.",
-      "greeter-sync": "Noctalia Greeter",
+      "greeter-sync": "Greeter",
       "greeter-sync-pending": "Synchronizuji vzhled s přihlašovací obrazovkou. Pokud se zobrazí žádost o oprávnění správce, potvrďte ji. Autorizace bez hesla se řídí systémovými zásadami.",
-      "greeter-sync-pending-console": "Synchronizuji vzhled s přihlašovací obrazovkou. Pokud je vyžadováno oprávnění, potvrďte autorizační dialog Polkit v Noctalii, na TTY nebo v konzoli.",
+      "greeter-sync-pending-console": "Synchronizuji vzhled s přihlašovací obrazovkou. Pokud je vyžadováno oprávnění, potvrďte autorizační dialog Polkit v Hyprbar, na TTY nebo v konzoli.",
       "greeter-sync-pending-legacy": "Synchronizace prostřednictvím ověřeného staršího pomocného nástroje. Je vyžadováno schválení správcem.",
       "greeter-sync-pending-manual": "Soubory jsou připraveny k ověřené synchronizaci pomocí starší metody. Spusťte v terminálu pomocný skript pro aplikaci změn s pozičními argumenty. Pokud používáte vlastní cestu, zachovejte proměnnou NOCTALIA_GREETER_STATE_DIR. Případně nastavte shell.greeter_sync.privilege_command a synchronizaci spusťte znovu.",
       "greeter-sync-pending-manual-pkexec": "Synchronizace vzhledu s přihlašovací obrazovkou. Pokud je vyžadováno ověření správce a nezobrazí se žádná výzva, spusťte v terminálu: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\".",
@@ -998,7 +998,7 @@
       "greeter-sync-timeout": "Synchronizace přihlašovací obrazovky stále čeká na autorizaci. Zkontrolujte, zda se na TTY nebo v konzoli nezobrazuje autorizační dialog Polkit, povolte agenta Polkit v nastavení zabezpečení nebo spusťte pkexec ručně.",
       "greeter-sync-timeout-manual": "Ověřená synchronizace pomocí starší metody stále vyžaduje oprávnění správce. Spusťte v terminálu pomocný skript pro aplikaci změn s pozičními argumenty. Pokud používáte vlastní cestu, zachovejte proměnnou NOCTALIA_GREETER_STATE_DIR.",
       "greeter-sync-timeout-manual-pkexec": "Synchronizace přihlašovací obrazovky stále vyžaduje ověření. Spusťte v terminálu: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
-      "keybind-app": "Noctalia",
+      "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Tato zkratka přijímá pouze jednu klávesu bez modifikátorů.",
       "keybind-invalid-printable": "Tisknutelné klávesy (písmena, čísla, symboly) vyžadují modifikátor jako Ctrl nebo Alt.",
       "keybind-invalid-super": "Klávesu Super/Windows nelze použít v klávesových zkratkách shellu.",
@@ -1388,7 +1388,7 @@
       },
       "reset-page": "Nepodařilo se resetovat některá nastavení.",
       "support-report": "Nepodařilo se uložit zprávu pro podporu.",
-      "sync-greeter": "Nepodařilo se synchronizovat vzhled s Noctalia Greeter.",
+      "sync-greeter": "Nepodařilo se synchronizovat vzhled s Greeter.",
       "sync-greeter-timeout": "Synchronizace přihlašovací obrazovky stále čeká na autorizaci. Zkontrolujte, zda se na TTY nebo v konzoli nezobrazuje výzva Polkit, povolte agenta Polkit v nastavení zabezpečení nebo spusťte pkexec ručně.",
       "sync-greeter-timeout-manual": "Ověřená synchronizace pomocí starší metody stále vyžaduje oprávnění správce. Spusťte v terminálu pomocný skript pro aplikaci změn s pozičními argumenty. Pokud používáte vlastní cestu, zachovejte proměnnou NOCTALIA_GREETER_STATE_DIR.",
       "sync-greeter-timeout-manual-pkexec": "Synchronizace přihlašovací obrazovky stále vyžaduje ověření. Spusťte v terminálu: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
@@ -1900,8 +1900,8 @@
         },
         "kind-label": "Typ",
         "location-label": "Umístění",
-        "location-placeholder-git": "https://github.com/me/noctalia-plugins",
-        "location-placeholder-path": "~/dev/noctalia-plugins",
+        "location-placeholder-git": "https://github.com/me/hyprbar-plugins",
+        "location-placeholder-path": "~/dev/hyprbar-plugins",
         "name-label": "ID zdroje",
         "name-placeholder": "moje-pluginy",
         "precedence-hint": "Zdroje níže přepisují zdroje výše, pokud nabízejí stejný plugin.",
@@ -2000,7 +2000,7 @@
           "label": "Zaoblení rohů"
         },
         "custom-palette": {
-          "description": "Vybrat paletu z ~/.config/noctalia/palettes/",
+          "description": "Vybrat paletu z ~/.config/hyprbar/palettes/",
           "label": "Vlastní paleta",
           "search-placeholder": "Hledat vlastní palety..."
         },
@@ -2547,7 +2547,7 @@
             "label": "Při změně režimu motivu"
           },
           "wallpaper-changed": {
-            "description": "Příkaz spuštěný při změně tapety; poskytuje NOCTALIA_WALLPAPER_PATH a NOCTALIA_WALLPAPER_CONNECTOR",
+            "description": "Příkaz spuštěný při změně tapety; poskytuje HYPRBAR_WALLPAPER_PATH a HYPRBAR_WALLPAPER_CONNECTOR",
             "label": "Při změně tapety"
           },
           "wifi-disabled": {
@@ -3243,7 +3243,7 @@
           "placeholder": "Město, Země"
         },
         "location-auto-locate": {
-          "description": "Automaticky zjistit vaši polohu z IP adresy přes noctalia.dev",
+          "description": "Automaticky zjistit vaši polohu z IP adresy přes the plugin catalog",
           "label": "Automatická lokalizace (IP)"
         },
         "longitude": {
@@ -3805,8 +3805,8 @@
         },
         "sync-greeter": {
           "button": "Synchronizovat nyní",
-          "description": "Zkopírovat aktuální vzhled a rozložení monitorů do přihlašovací obrazovky Noctalia. Bude vyžadováno potvrzení oprávnění správce, pokud systémová politika nepovoluje vašemu uživateli synchronizaci bez hesla.",
-          "label": "Noctalia Greeter"
+          "description": "Zkopírovat aktuální vzhled a rozložení monitorů do přihlašovací obrazovky. Bude vyžadováno potvrzení oprávnění správce, pokud systémová politika nepovoluje vašemu uživateli synchronizaci bez hesla.",
+          "label": "Greeter"
         },
         "telemetry": {
           "description": "Odešle malý anonymní ping při spuštění s verzí, OS, kompozitorem, rozlišeními monitorů, RAM a měřítkem rozhraní",
@@ -5354,8 +5354,8 @@
       "export-config": "Exportovat konfiguraci…",
       "export-config-saved": "Export konfigurace uložen.",
       "filter-overridden": "Přepsáno",
-      "legacy-config-warning": "Zastaralé nastavení: {issue}. Upravte tuto zdrojovou položku; Noctalia používá náhradu pouze dočasně. Spuštěním příkazu noctalia config validate zobrazíte seznam všech potřebných změn.",
-      "native-title": "Nastavení Noctalia",
+      "legacy-config-warning": "Zastaralé nastavení: {issue}. Upravte tuto zdrojovou položku; Hyprbar používá náhradu pouze dočasně. Spuštěním příkazu hyprbar config validate zobrazíte seznam všech potřebných změn.",
+      "native-title": "Nastavení Hyprbar",
       "no-results": "Nebyla nalezena žádná nastavení",
       "no-results-hint": "Zkuste jiný název nastavení nebo klíč konfigurace.",
       "offline-mode-notice": {

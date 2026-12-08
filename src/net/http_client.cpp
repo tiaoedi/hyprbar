@@ -16,7 +16,7 @@ namespace {
   constexpr float kSlowCurlOperationDebugMs = 50.0F;
   constexpr float kSlowCurlOperationWarnMs = 1000.0F;
   constexpr float kCurlServiceGapWarnMs = 5000.0F;
-  constexpr const char* kUserAgent = "noctalia/" NOCTALIA_VERSION;
+  constexpr const char* kUserAgent = "hyprbar/" HYPRBAR_VERSION;
 
   std::string urlForLog(std::string_view url) {
     const std::size_t redactedPos = url.find_first_of("?#");

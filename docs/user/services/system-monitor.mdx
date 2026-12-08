@@ -91,7 +91,7 @@ All widgets and the System tab share one catalog of stats. Each widget picks one
 
 ## GPU data sources
 
-Noctalia reads GPU statistics from the kernel and from the vendor's management library where one exists. It needs no elevated privileges and never runs `nvidia-smi`, `intel_gpu_top`, or `radeontop`.
+Hyprbar reads GPU statistics from the kernel and from the vendor's management library where one exists. It needs no elevated privileges and never runs `nvidia-smi`, `intel_gpu_top`, or `radeontop`.
 
 | Source                                                                                                    | Used when                                                  | Notes                                                                                                                                                                                                                                       |
 | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -119,7 +119,7 @@ Intel usage caveats:
 
 ## Value highlighting
 
-- Bar `sysmon` widgets tint their icon, label, graph line, and gauge fill from their `color` toward their `highlight_color` (see the [`sysmon` widget](/noctalia/bar/widgets/sysmon/)) as a stat rises.
+- Bar `sysmon` widgets tint their icon, label, graph line, and gauge fill from their `color` toward their `highlight_color` (see the [`sysmon` widget](/hyprbar/bar/widgets/sysmon/)) as a stat rises.
 - Below the activity threshold the value keeps its regular color. Crossing it jumps to a small tint, which ramps to the full `highlight_color` at the critical threshold.
 - Set a critical threshold to `0` to disable highlighting for that stat.
 - `ram_used` and `ram_pct` share the `ram_pct_*` thresholds.
