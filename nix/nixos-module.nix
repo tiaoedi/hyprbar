@@ -4,35 +4,35 @@
   ...
 }:
 let
-  cfg = config.programs.noctalia;
+  cfg = config.programs.hyprbar;
 in
 {
   # The module from this flake predates the module in nixpkgs.
   # To avoid conflicts, we disable the nixpkgs module.
   disabledModules = [ "programs/wayland/noctalia.nix" ];
 
-  options.programs.noctalia = {
-    enable = lib.mkEnableOption "Whether to enable noctalia, a lightweight Wayland shell and bar.";
+  options.programs.hyprbar = {
+    enable = lib.mkEnableOption "Whether to enable hyprbar, a lightweight Wayland shell and bar.";
 
     package = lib.mkOption {
       type = lib.types.nullOr lib.types.package;
       default = null;
-      description = "The noctalia package to install.";
+      description = "The hyprbar package to install.";
     };
 
     systemd = {
-      enable = lib.mkEnableOption "Enables a systemd user service for noctalia.";
+      enable = lib.mkEnableOption "Enables a systemd user service for hyprbar.";
 
       target = lib.mkOption {
         type = lib.types.str;
         default = "graphical-session.target";
         example = "hyprland-session.target";
-        description = "The systemd user target for the noctalia service.";
+        description = "The systemd user target for the hyprbar service.";
       };
     };
 
     recommendedServices.enable = lib.mkEnableOption ''
-      NixOS services used by Noctalia v5 integrations, including NetworkManager,
+      NixOS services used by Hyprbar v5 integrations, including NetworkManager,
       Bluetooth, UPower, and a power profile service.
     '';
   };
@@ -44,9 +44,9 @@ in
 
         environment.systemPackages = lib.optional (cfg.package != null) cfg.package;
 
-        systemd.user.services.noctalia = lib.mkIf cfg.systemd.enable {
-          description = "Noctalia - A lightweight Wayland shell and bar";
-          documentation = [ "https://docs.noctalia.dev/noctalia/" ];
+        systemd.user.services.hyprbar = lib.mkIf cfg.systemd.enable {
+          description = "Hyprbar - A lightweight Wayland shell and bar";
+          documentation = [ "https://docs.noctalia.dev/hyprbar/" ];
           partOf = [ cfg.systemd.target ];
           after = [ cfg.systemd.target ];
           before = lib.remove cfg.systemd.target [ "graphical-session.target" ];

@@ -24,7 +24,7 @@ int main() {
   namespace fs = std::filesystem;
 
   gTempDir = fs::temp_directory_path()
-      / ("noctalia-wallpaper-shuffle-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+      / ("hyprbar-wallpaper-shuffle-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
   std::atexit(removeTempDir);
   const fs::path statePath = gTempDir / "wallpaper_shuffle.json";
   const std::vector<std::string> candidates{"a.jpg", "b.jpg", "c.jpg"};

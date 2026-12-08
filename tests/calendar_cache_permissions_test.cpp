@@ -51,9 +51,9 @@ int main() {
   using P = fs::perms;
 
   const auto serial = std::chrono::steady_clock::now().time_since_epoch().count();
-  g_root = fs::temp_directory_path() / ("noctalia-calendar-cache-test-" + std::to_string(serial));
+  g_root = fs::temp_directory_path() / ("hyprbar-calendar-cache-test-" + std::to_string(serial));
   const fs::path& root = g_root;
-  const fs::path cacheDir = root / "noctalia/calendar";
+  const fs::path cacheDir = root / "hyprbar/calendar";
   const fs::path legacyPath = cacheDir / "events.json";
   const fs::path encryptedPath = cacheDir / "events.enc";
   constexpr std::string_view plaintext = R"({"events":[{"title":"private appointment"}]})";

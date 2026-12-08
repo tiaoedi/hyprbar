@@ -86,7 +86,7 @@ public:
   std::optional<std::string> stateString(std::string_view owner, std::string_view key) const;
   const noctalia::config::LegacyConfigIssues& legacyConfigIssues() const noexcept { return m_legacyConfigIssues; }
 
-  // The optional label is used only for opt-in reload profiling (NOCTALIA_PROFILE);
+  // The optional label is used only for opt-in reload profiling (HYPRBAR_PROFILE);
   // unlabeled subscribers are reported by registration index.
   void addReloadCallback(ReloadCallback callback, std::string_view label = {});
   void setNotificationManager(NotificationManager* manager);

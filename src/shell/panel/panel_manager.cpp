@@ -996,7 +996,7 @@ void PanelManager::openPanel(const std::string& panelId, PanelOpenRequest reques
   }
 
   auto surfaceConfig = LayerSurfaceConfig{
-      .nameSpace = "noctalia-panel",
+      .nameSpace = "hyprbar-panel",
       .layer = floatingPanelLayer,
       .anchor = standaloneAnchor,
       .width = requestedSurfaceWidth,
@@ -1297,7 +1297,7 @@ void PanelManager::openPanel(const std::string& panelId, PanelOpenRequest reques
     }
 
     auto attachedConfig = LayerSurfaceConfig{
-        .nameSpace = "noctalia-attached-panel",
+        .nameSpace = "hyprbar-attached-panel",
         .layer = panelLayer,
         .anchor = attachedAnchor,
         .width = surfaceWidth,
@@ -3340,7 +3340,7 @@ void PanelManager::registerIpc(IpcService& ipc) {
   ipc.bind(noctalia::cli::msg::settingsOpenPlugin, [this](const std::string& args) -> std::string {
     const auto parts = noctalia::ipc::splitWords(args);
     if (parts.size() != 1) {
-      return "error: settings-open-plugin takes <plugin-id> (e.g. noctalia/notes)\n";
+      return "error: settings-open-plugin takes <plugin-id> (e.g. hyprbar/notes)\n";
     }
     const std::string& pluginId = parts[0];
     if (!scripting::isValidPluginId(pluginId)) {

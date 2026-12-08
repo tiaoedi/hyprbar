@@ -201,7 +201,7 @@ namespace {
 
   void seedLegacyHistory(const std::filesystem::path& stateHome) {
     namespace fs = std::filesystem;
-    const fs::path clipboardDir = stateHome / "noctalia/clipboard";
+    const fs::path clipboardDir = stateHome / "hyprbar/clipboard";
     const fs::path entriesDir = clipboardDir / "entries";
     const fs::path manifestPath = clipboardDir / "index.json";
     const fs::path payloadPath = entriesDir / "entry.bin";
@@ -237,7 +237,7 @@ namespace {
 
   void migrationAndEncryptedReload(const std::filesystem::path& stateHome) {
     namespace fs = std::filesystem;
-    const fs::path clipboardDir = stateHome / "noctalia/clipboard";
+    const fs::path clipboardDir = stateHome / "hyprbar/clipboard";
     const fs::path entriesDir = clipboardDir / "entries";
     const fs::path encryptedManifest = clipboardDir / "index.enc";
     const fs::path encryptedPayload = entriesDir / "entry.enc";
@@ -290,8 +290,8 @@ namespace {
   void unavailableProviderPreservesPlaintext(const std::filesystem::path& stateHome) {
     namespace fs = std::filesystem;
     seedLegacyHistory(stateHome);
-    const fs::path manifest = stateHome / "noctalia/clipboard/index.json";
-    const fs::path payload = stateHome / "noctalia/clipboard/entries/entry.bin";
+    const fs::path manifest = stateHome / "hyprbar/clipboard/index.json";
+    const fs::path payload = stateHome / "hyprbar/clipboard/entries/entry.bin";
     const std::string manifestBefore = readFile(manifest);
     const std::string payloadBefore = readFile(payload);
 
@@ -309,7 +309,7 @@ namespace {
     TEST_CHECK(fake->storeCount() == 0);
     TEST_CHECK(readFile(manifest) == manifestBefore);
     TEST_CHECK(readFile(payload) == payloadBefore);
-    TEST_CHECK(!fs::exists(stateHome / "noctalia/clipboard/index.enc"));
+    TEST_CHECK(!fs::exists(stateHome / "hyprbar/clipboard/index.enc"));
 
     fake->setLookupStatus(std::nullopt);
     clipboard.retryPersistence();
@@ -320,12 +320,12 @@ namespace {
     TEST_CHECK(clipboard.persistenceState() == ClipboardPersistenceState::Ready);
     TEST_CHECK(!fs::exists(manifest));
     TEST_CHECK(!fs::exists(payload));
-    TEST_CHECK(fs::exists(stateHome / "noctalia/clipboard/index.enc"));
+    TEST_CHECK(fs::exists(stateHome / "hyprbar/clipboard/index.enc"));
   }
 
   void missingKeyPreservesEncryptedFiles(const std::filesystem::path& stateHome) {
     namespace fs = std::filesystem;
-    const fs::path clipboardDir = stateHome / "noctalia/clipboard";
+    const fs::path clipboardDir = stateHome / "hyprbar/clipboard";
     const fs::path manifest = clipboardDir / "index.enc";
     fs::create_directories(clipboardDir);
     {
@@ -350,7 +350,7 @@ namespace {
 
   void secretServiceRecoveryReset(const std::filesystem::path& stateHome) {
     namespace fs = std::filesystem;
-    const fs::path clipboardDir = stateHome / "noctalia/clipboard";
+    const fs::path clipboardDir = stateHome / "hyprbar/clipboard";
     const fs::path entriesDir = clipboardDir / "entries";
     const fs::path manifest = clipboardDir / "index.enc";
     const fs::path encryptedPayload = entriesDir / "entry.enc";
@@ -413,7 +413,7 @@ namespace {
     auto backend = std::make_unique<FakeSecretStoreBackend>();
     auto* fake = backend.get();
     security::SecretStore store(std::move(backend));
-    const fs::path encryptedManifest = stateHome / "noctalia/clipboard/index.enc";
+    const fs::path encryptedManifest = stateHome / "hyprbar/clipboard/index.enc";
 
     {
       ClipboardStorageHarness harness(store);
@@ -423,7 +423,7 @@ namespace {
       // file key source did not migrate legacy history
       TEST_CHECK(newestEntryText(clipboard) == "secret");
       TEST_CHECK(fs::exists(encryptedManifest));
-      TEST_CHECK(!fs::exists(stateHome / "noctalia/clipboard/index.json"));
+      TEST_CHECK(!fs::exists(stateHome / "hyprbar/clipboard/index.json"));
       auto clipboardKey = harness.keys().deriveKey(security::StorageKeyPurpose::ClipboardHistory);
       auto calendarKey = harness.keys().deriveKey(security::StorageKeyPurpose::CalendarEvents);
       // storage master key did not derive distinct purpose keys
@@ -510,7 +510,7 @@ int main() {
 
   const auto serial = std::chrono::steady_clock::now().time_since_epoch().count();
   static const fs::path root =
-      fs::temp_directory_path() / ("noctalia-clipboard-storage-test-" + std::to_string(serial));
+      fs::temp_directory_path() / ("hyprbar-clipboard-storage-test-" + std::to_string(serial));
   fs::remove_all(root);
   fs::create_directories(root);
   // TEST_CHECK exits through std::exit, which runs this, so a failed check does not leave the
@@ -521,25 +521,25 @@ int main() {
   });
 
   const fs::path migrationHome = root / "migration";
-  TEST_CHECK(::setenv("NOCTALIA_STATE_HOME", migrationHome.c_str(), 1) == 0);
+  TEST_CHECK(::setenv("HYPRBAR_STATE_HOME", migrationHome.c_str(), 1) == 0);
   migrationAndEncryptedReload(migrationHome);
 
   const fs::path unavailableHome = root / "unavailable";
-  TEST_CHECK(::setenv("NOCTALIA_STATE_HOME", unavailableHome.c_str(), 1) == 0);
+  TEST_CHECK(::setenv("HYPRBAR_STATE_HOME", unavailableHome.c_str(), 1) == 0);
   unavailableProviderPreservesPlaintext(unavailableHome);
 
   const fs::path missingKeyHome = root / "missing-key";
-  TEST_CHECK(::setenv("NOCTALIA_STATE_HOME", missingKeyHome.c_str(), 1) == 0);
+  TEST_CHECK(::setenv("HYPRBAR_STATE_HOME", missingKeyHome.c_str(), 1) == 0);
   missingKeyPreservesEncryptedFiles(missingKeyHome);
 
   const fs::path recoveryHome = root / "recovery";
-  TEST_CHECK(::setenv("NOCTALIA_STATE_HOME", recoveryHome.c_str(), 1) == 0);
+  TEST_CHECK(::setenv("HYPRBAR_STATE_HOME", recoveryHome.c_str(), 1) == 0);
   secretServiceRecoveryReset(recoveryHome);
 
   const fs::path fileKeyHome = root / "file-key";
-  TEST_CHECK(::setenv("NOCTALIA_STATE_HOME", fileKeyHome.c_str(), 1) == 0);
+  TEST_CHECK(::setenv("HYPRBAR_STATE_HOME", fileKeyHome.c_str(), 1) == 0);
   fileKeySource(fileKeyHome);
 
-  ::unsetenv("NOCTALIA_STATE_HOME");
+  ::unsetenv("HYPRBAR_STATE_HOME");
   return 0;
 }

@@ -17,7 +17,7 @@ These commands control user-facing shell features that are not tied to one persi
 | Disable Do Not Disturb     | <IpcCommand command="notification-dnd-set off" />    | Allow new notification toasts; hidden or suppressed toasts are not replayed.                                                    |
 | Toggle Do Not Disturb      | <IpcCommand command="notification-dnd-toggle" />     | Toggle notification toast suppression. Notification history still fills.                                                        |
 | Show Do Not Disturb status | <IpcCommand command="notification-dnd-status" />     | Print the current Do Not Disturb state.                                                                                         |
-| Send internal notification | <IpcCommand command="notification-show <summary>" /> | Create a Noctalia-origin notification with the provided summary text.                                                           |
+| Send internal notification | <IpcCommand command="notification-show <summary>" /> | Create a Hyprbar-origin notification with the provided summary text.                                                           |
 | Invoke latest notification | <IpcCommand command="notification-invoke-latest" />  | Invoke the default action of the most recent active notification (raises/focuses the source app), mirroring a toast left-click. |
 | Clear active notifications | <IpcCommand command="notification-clear-active" />   | Dismiss all currently visible active notifications. Dismissed notifications stay in control-center history.                     |
 | Clear notification history | <IpcCommand command="notification-clear-history" />  | Remove all entries from notification history.                                                                                   |
@@ -27,8 +27,8 @@ DND enable/disable IPC commands show a short OSD for the new state.
 `notification-show` accepts a summary, and CLI usage can pass body as a second argument:
 
 ```sh
-noctalia msg notification-show "Build finished"
-noctalia msg notification-show "Build finished" "All tests passed"
+hyprbar msg notification-show "Build finished"
+hyprbar msg notification-show "Build finished" "All tests passed"
 ```
 
 When a body argument is passed, the CLI forwards it as structured payload (`summary` + `body`) to the IPC handler.
@@ -36,17 +36,17 @@ When a body argument is passed, the CLI forwards it as structured payload (`summ
 For full control, pass a JSON payload object:
 
 ```sh
-noctalia msg notification-show '{"app_name":"Noctalia","summary":"Build finished","body":"All tests passed","urgency":"low","timeout_ms":4000,"icon":"circle-check"}'
+hyprbar msg notification-show '{"app_name":"Hyprbar","summary":"Build finished","body":"All tests passed","urgency":"low","timeout_ms":4000,"icon":"circle-check"}'
 ```
 
 Supported JSON fields:
 
-- `app_name` (string): application label shown for the notification (default `Noctalia`)
+- `app_name` (string): application label shown for the notification (default `Hyprbar`)
 - `summary` (string, required for JSON mode): notification title text
 - `body` (string): body text
 - `urgency` (string): one of `low`, `normal`, `critical`
 - `timeout_ms` (integer): auto-dismiss timeout in milliseconds (`0` keeps it persistent)
-- `icon` (string): icon hint. Plain names are treated as Noctalia glyphs (for example `circle-check`), while paths and URLs are treated as image icons.
+- `icon` (string): icon hint. Plain names are treated as Hyprbar glyphs (for example `circle-check`), while paths and URLs are treated as image icons.
 - `category` (string): freedesktop category
 - `desktop_entry` (string): desktop entry id
 
@@ -56,7 +56,7 @@ Supported JSON fields:
 | ----------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Clear clipboard history | <IpcCommand command="clipboard-clear" />       | Clear clipboard history without opening the panel. Pinned entries survive, so with nothing pinned this clears everything. Does not ask for confirmation. The live selection is untouched; pasting still works until something else is copied. |
 | Copy text to clipboard  | <IpcCommand command="clipboard-copy <text>" /> | Set the clipboard selection to `<text>`. Everything after the verb is the payload, so spaces and newlines are kept verbatim. Payloads are capped at 64 KiB by the IPC transport.                                                              |
-| Print clipboard text    | <IpcCommand command="clipboard-text" />        | Print the most recent clipboard text on stdout with no trailing newline. Pinned entries and images are skipped, so this matches what pasting into a Noctalia input would insert. Prints nothing when the history holds no text.               |
+| Print clipboard text    | <IpcCommand command="clipboard-text" />        | Print the most recent clipboard text on stdout with no trailing newline. Pinned entries and images are skipped, so this matches what pasting into a Hyprbar input would insert. Prints nothing when the history holds no text.               |
 
 ## Media
 
@@ -95,7 +95,7 @@ Player volume is clamped to 0–100%. A player already above 100% can be lowered
 
 Wallpaper paths accept an image path (`~` expanded) or `color:#RRGGBB` / `color:#RRGGBBAA`. Non-color paths must exist at call time.
 
-The CLI forwards everything after the command as one string (`noctalia msg wallpaper-set ...`), so `noctalia msg wallpaper-set DP-1 /home/you/My Pictures/wall.jpg` still yields a correct path when the shell passes separate arguments after the command.
+The CLI forwards everything after the command as one string (`hyprbar msg wallpaper-set ...`), so `hyprbar msg wallpaper-set DP-1 /home/you/My Pictures/wall.jpg` still yields a correct path when the shell passes separate arguments after the command.
 
 ## Theme
 
@@ -104,20 +104,20 @@ The CLI forwards everything after the command as one string (`noctalia msg wallp
 | Get theme mode    | <IpcCommand command="theme-mode-get" />                    | Print the current resolved theme mode: `dark` or `light` (from `[theme].mode` or from the `[location]` schedule when mode is `auto`).      |
 | Toggle theme mode | <IpcCommand command="theme-mode-toggle" />                 | Switch between dark and light theme mode (same as the bar control when `[theme].mode` is not `auto`).                                      |
 | Set theme mode    | <IpcCommand command="theme-mode-set dark" />               | Persist `[theme].mode` in `settings.toml` and reload. Pass `dark`, `light`, or `auto` (example shows `dark`).                              |
-| Get color scheme  | <IpcCommand command="color-scheme-get" />                  | Print the active palette selection as two tokens: `builtin Noctalia`, `wallpaper m3-content`, `community Oxocarbon`, or `custom MyScheme`. |
-| Set color scheme  | <IpcCommand command="color-scheme-set builtin Noctalia" /> | Persist `[theme].source` and the palette for that source, then reload.                                                                     |
+| Get color scheme  | <IpcCommand command="color-scheme-get" />                  | Print the active palette selection as two tokens: `builtin Hyprbar`, `wallpaper m3-content`, `community Oxocarbon`, or `custom MyScheme`. |
+| Set color scheme  | <IpcCommand command="color-scheme-set builtin Hyprbar" /> | Persist `[theme].source` and the palette for that source, then reload.                                                                     |
 | Apply templates   | <IpcCommand command="templates-apply" />                   | Rerender the enabled configured theme templates for the current palette without changing theme mode or firing shell palette hooks.         |
 
 `color-scheme-set` accepts these source kinds:
 
-- **builtin** - built-in palette name, such as `Noctalia`
+- **builtin** - built-in palette name, such as `Hyprbar`
 - **wallpaper** - generator scheme, such as `m3-tonal-spot`, `m3-content`, `m3-fruit-salad`, `m3-rainbow`, `m3-monochrome`, `vibrant`, `faithful`, `soft`, `dysfunctional`, or `muted`
 - **community** - community palette id
-- **custom** - palette file name without `.json` under `~/.config/noctalia/palettes/`
+- **custom** - palette file name without `.json` under `~/.config/hyprbar/palettes/`
 
 ## Screenshots
 
-Region and fullscreen capture need compositor support for `wlr-screencopy-unstable-v1`. Window capture uses `ext-image-copy-capture-v1` and `ext-foreign-toplevel-image-capture-source-manager-v1`. Every command follows the [`[shell.screenshot]` output policy](/noctalia/desktop/screenshots/#saving-and-copying) unless [per-call options](#per-call-options) override it; window capture ignores `freeze`.
+Region and fullscreen capture need compositor support for `wlr-screencopy-unstable-v1`. Window capture uses `ext-image-copy-capture-v1` and `ext-foreign-toplevel-image-capture-source-manager-v1`. Every command follows the [`[shell.screenshot]` output policy](/hyprbar/desktop/screenshots/#saving-and-copying) unless [per-call options](#per-call-options) override it; window capture ignores `freeze`.
 
 | Action                       | Command                                               | Description                                                                                                                                                                      |
 | ---------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -138,7 +138,7 @@ In picker mode, choose a connector from the top bar on any screen, or click the 
 `screenshot-region`, `screenshot-fullscreen`, `screenshot-window`, `screenshot-annotate`, and `annotate` accept options that override single `[shell.screenshot]` keys for one call, so two keybinds for one command can behave differently.
 
 - Each call starts from the config and changes only the named keys.
-- Options work from `noctalia msg`, compositor binds, and bar widget actions. `noctalia msg <command> --help` lists them.
+- Options work from `hyprbar msg`, compositor binds, and bar widget actions. `hyprbar msg <command> --help` lists them.
 
 | Option                                                             | Values                       | Effect                                  |
 | ------------------------------------------------------------------ | ---------------------------- | --------------------------------------- |
@@ -169,20 +169,20 @@ In picker mode, choose a connector from the top bar on any screen, or click the 
 
 ```sh
 # Annotate this region even though annotate = false in the config
-noctalia msg screenshot-region --annotate
+hyprbar msg screenshot-region --annotate
 # Copy straight to the clipboard without the editor and without saving a file
-noctalia msg screenshot-region --no-annotate --copy-to-clipboard --no-save-to-file
+hyprbar msg screenshot-region --no-annotate --copy-to-clipboard --no-save-to-file
 # Send a combined capture of every monitor to satty
-noctalia msg screenshot-fullscreen --pipe-to-command --pipe-command 'satty -f -' all
+hyprbar msg screenshot-fullscreen --pipe-to-command --pipe-command 'satty -f -' all
 # Save this region as a lossless WebP file
-noctalia msg screenshot-region --format webp --quality 100
+hyprbar msg screenshot-region --format webp --quality 100
 ```
 
 A Niri bind and a screenshot widget action using the same options:
 
 ```kdl
 binds {
-    Mod+Shift+S { spawn-sh "noctalia msg screenshot-region --annotate"; }
+    Mod+Shift+S { spawn-sh "hyprbar msg screenshot-region --annotate"; }
 }
 ```
 
@@ -202,7 +202,7 @@ left = "screenshot-region --annotate"
 - **Done** applies the `[shell.screenshot]` output policy; **Copy** and **Save** apply it too, adding the clipboard or a saved file.
 - Saving never overwrites the source: it writes a new PNG to the screenshot folder using the configured filename pattern.
 
-A hidden desktop entry, `dev.noctalia.Noctalia.Annotator.desktop`, runs `noctalia msg annotate` on a chosen file. File managers list it as **Noctalia Image Annotator** under **Open With** for supported image types. Noctalia must already be running.
+A hidden desktop entry, `dev.hyprbar.Hyprbar.Annotator.desktop`, runs `hyprbar msg annotate` on a chosen file. File managers list it as **Hyprbar Image Annotator** under **Open With** for supported image types. Hyprbar must already be running.
 
 ### Annotation editor keys
 
@@ -238,7 +238,7 @@ Pointer:
 
 Closing:
 
-- **Done** (**Enter**), **Copy** and **Save** deliver and close the editor; a failed copy or save keeps it open. See [Annotation editor](/noctalia/desktop/screenshots/#annotation-editor) for how they combine with the output policy.
+- **Done** (**Enter**), **Copy** and **Save** deliver and close the editor; a failed copy or save keeps it open. See [Annotation editor](/hyprbar/desktop/screenshots/#annotation-editor) for how they combine with the output policy.
 - **`[keybinds].cancel`** and the close button discard the edit.
 
 Capture again (toolbar popover):
@@ -270,4 +270,4 @@ The picker needs `wlr-screencopy-unstable-v1`, like region screenshots.
 - Click, **`[keybinds].validate`**, or **Space** copies the color and shows a notification.
 - **`[keybinds].left`**, **`right`**, **`up`**, and **`down`** move one device pixel (**Shift**: ten). Moving the mouse continues from there.
 - **`[keybinds].cancel`** closes without copying.
-- The command returns once the picker opens, so read the color with `noctalia msg clipboard-text`.
+- The command returns once the picker opens, so read the color with `hyprbar msg clipboard-text`.

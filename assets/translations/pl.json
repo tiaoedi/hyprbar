@@ -9,7 +9,7 @@
       "ready": "Przyłóż palec do czytnika",
       "remove-and-retry": "Odsuń palec i spróbuj ponownie.",
       "retry": "Proszę zeskanować odcisk palca ponownie",
-      "swipe-too-short": "Przyłożenie palca zbyt krótkie ",
+      "swipe-too-short": "Przyłożenie palca zbyt krótkie",
       "too-many-attempts": "Czytnik linii papilarnych wyłączony (zbyt wiele prób)"
     },
     "pam": {
@@ -314,7 +314,7 @@
       "all-day": "Całodziennie",
       "events": "Zdarzenia",
       "no-events": "Brak zdarzeń.",
-      "today": "Dzisiaj "
+      "today": "Dzisiaj"
     },
     "display": {
       "disabled": "Wyłączone",
@@ -767,9 +767,9 @@
       "dbus-disabled": "Powiadomienia DBus wyłączone",
       "desktop-widgets-editor": "Edytor widżetów",
       "desktop-widgets-editor-enabled": "Edytor widżetów pulpitu jest włączony. Przejdź na pusty obszar roboczy, aby otwarte okna nie zasłaniały edytora.",
-      "greeter-sync": "Noctalia Greeter",
+      "greeter-sync": "Hyprbar Greeter",
       "greeter-sync-success": "Wygląd zsynchronizowany. Zmiany będą obowiązywać na następnym ekranie logowania.",
-      "keybind-app": "Noctalia",
+      "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Ten skrót przyjmuje jeden klawisz bez modyfikatorów.",
       "keybind-invalid-printable": "Klawishe drukowalne (litery, cyfry, symbole) wymagają modyfikatora, takiego jak Ctrl lub Alt.",
       "keybind-invalid-super": "Klawisz Super/Windows nie może być używany w skrótach shella.",
@@ -1028,7 +1028,7 @@
       },
       "reset-page": "Nie udało się resetować niektórych ustawień.",
       "support-report": "Nie udało się zapisać raportu wsparcia.",
-      "sync-greeter": "Nie udało się zsynchronizować wyglądu z Noctalia Greeter.",
+      "sync-greeter": "Nie udało się zsynchronizować wyglądu z Greeter.",
       "widget": {
         "rename": "Nie udało się zmienić nazwy nazwanego widżetu."
       },
@@ -1335,8 +1335,8 @@
         },
         "kind-label": "Rodzaj",
         "location-label": "Lokalizacja",
-        "location-placeholder-git": "https://github.com/me/noctalia-plugins",
-        "location-placeholder-path": "~/dev/noctalia-plugins",
+        "location-placeholder-git": "https://github.com/me/hyprbar-plugins",
+        "location-placeholder-path": "~/dev/hyprbar-plugins",
         "name-label": "ID Źródła",
         "name-placeholder": "moje-wtyczki",
         "remove": "Usuń źródło",
@@ -1379,7 +1379,7 @@
           "label": "Zaokrąglenie narożników"
         },
         "custom-palette": {
-          "description": "Wybierz paletę z ~/.config/noctalia/palettes/",
+          "description": "Wybierz paletę z ~/.config/hyprbar/palettes/",
           "label": "Niestandardowa paleta",
           "search-placeholder": "Szukaj niestandardowych palet…"
         },
@@ -1780,7 +1780,7 @@
             "label": "Przy wyłączaniu"
           },
           "started": {
-            "description": "Polecenie do uruchomienia po uruchomieniu Noctalia",
+            "description": "Polecenie do uruchomienia po uruchomieniu Hyprbar",
             "label": "Przy starcie"
           },
           "theme-mode-changed": {
@@ -1788,7 +1788,7 @@
             "label": "Przy zmianie motywu"
           },
           "wallpaper-changed": {
-            "description": "Polecenie do uruchomienia gdy zmienia się tapeta; dostarcza NOCTALIA_WALLPAPER_PATH oraz NOCTALIA_WALLPAPER_CONNECTOR",
+            "description": "Polecenie do uruchomienia gdy zmienia się tapeta; dostarcza HYPRBAR_WALLPAPER_PATH oraz HYPRBAR_WALLPAPER_CONNECTOR",
             "label": "Przy zmianie tapety"
           },
           "wifi-disabled": {
@@ -2063,7 +2063,7 @@
           "placeholder": "Miasto, Kraj"
         },
         "location-auto-locate": {
-          "description": "Wykryj swoją lokalizację automatycznie na podstawie twojego adresu IP za pomocą serwisu noctalia.dev",
+          "description": "Wykryj swoją lokalizację automatycznie na podstawie twojego adresu IP za pomocą serwisu the plugin catalog",
           "label": "Auto-lokalizacja (IP)"
         },
         "longitude": {
@@ -2271,9 +2271,9 @@
           "label": "Pokaż IP WAN"
         },
         "launch-apps-as-systemd-services": {
-          "description": "Uruchamia aplikacje w oddzielnych usługach systemd, aby nie udostępniały cgroup Noctalia",
+          "description": "Uruchamia aplikacje w oddzielnych usługach systemd, aby nie udostępniały cgroup Hyprbar",
           "label": "Uruchamiaj aplikacje jako usługi systemd",
-          "requires-systemd-session": "Wymaga uruchamiania Noctalia jako usługi użytkownika systemd (uwsm lub jednostka użytkownika systemd)"
+          "requires-systemd-session": "Wymaga uruchamiania Hyprbar jako usługi użytkownika systemd (uwsm lub jednostka użytkownika systemd)"
         },
         "launch-apps-custom-command": {
           "label": "Niestandardowa komenda uruchomienia aplikacji",
@@ -2461,8 +2461,8 @@
         },
         "sync-greeter": {
           "button": "Synchronizuj teraz",
-          "description": "Skopiuj bieżący wygląd i układ monitorów do Noctalia Greeter. Żądana jest zgoda administratora, chyba że polityka systemowa zezwala na synchronizację bez hasła dla Twojego użytkownika.",
-          "label": "Noctalia Greeter"
+          "description": "Skopiuj bieżący wygląd i układ monitorów do Hyprbar Greeter. Żądana jest zgoda administratora, chyba że polityka systemowa zezwala na synchronizację bez hasła dla Twojego użytkownika.",
+          "label": "Hyprbar Greeter"
         },
         "telemetry": {
           "description": "Wysyła małe anonimowe pingowanie startowe z wersją, systemem operacyjnym, kompozytorem, rozdzielczościami monitorów, pamięcią RAM i skalą interfejsu",
@@ -3120,7 +3120,7 @@
       "export-config": "Eksportuj konfigurację…",
       "export-config-saved": "Konfiguracja wyeksportowana.",
       "filter-overridden": "Nadpisane",
-      "native-title": "Ustawienia Noctalia",
+      "native-title": "Ustawienia Hyprbar",
       "no-results": "Nie znaleziono ustawień",
       "no-results-hint": "Spróbuj innej nazwy ustawienia lub klucza konfiguracji.",
       "offline-mode-notice": {
@@ -3156,7 +3156,7 @@
     "no-wallpaper-selected": "Nie wybrano tapety",
     "select-wallpaper": "Wybierz tapetę",
     "subtitle": "Kilka szybkich wyborów, aby zacząć.",
-    "title": "Witaj w Noctalia",
+    "title": "Witaj w Hyprbar",
     "wallpaper": "Tapeta",
     "wallpaper-scheme": "Schemat tapety"
   },

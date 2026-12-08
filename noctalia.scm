@@ -5,14 +5,14 @@
 ;;;
 ;;; --8<---------------cut here---------------start------------->8---
 ;;; (channel
-;;;   (name 'noctalia)
-;;;   (url "https://github.com/noctalia-dev/noctalia")
+;;;   (name 'hyprbar)
+;;;   (url "https://github.com/hyprbar-dev/hyprbar")
 ;;;   (branch "main"))
 ;;; --8<---------------cut here---------------end--------------->8---
 ;;;
-;;; It provides this (noctalia) module with the noctalia-git package.
+;;; It provides this (hyprbar) module with the hyprbar-git package.
 
-(define-module (noctalia)
+(define-module (hyprbar)
   ;; Utilities
   #:use-module (guix gexp)
   #:use-module ((guix licenses) #:prefix license:)
@@ -62,15 +62,15 @@
                 "0zqnn7bwqzifchjhclrrcqnp39cpd3nnf6nbd9bav2hwhcx92mwy"))))))
 
 (define source-checkout
-  (local-file "." "noctalia-checkout"
+  (local-file "." "hyprbar-checkout"
               #:recursive? #t
               #:select?
               (or (git-predicate (current-source-directory))
                   (const #t))))
 
-(define-public noctalia-git
+(define-public hyprbar-git
   (package
-    (name "noctalia-git")
+    (name "hyprbar-git")
     (version "latest")
     (source source-checkout)
     (build-system meson-build-system)
@@ -126,7 +126,7 @@
     (home-page "https://noctalia.dev/")
     (synopsis "Wayland shell and bar")
     (description
-     "Noctalia is a lightweight Wayland shell and bar built directly on
+     "Hyprbar is a lightweight Wayland shell and bar built directly on
 Wayland and OpenGL ES, with no Qt or GTK dependency.")
     (license license:expat)))
 
@@ -136,4 +136,4 @@ Wayland and OpenGL ES, with no Qt or GTK dependency.")
 ;; guix build --file=noctalia.scm
 ;; guix shell --file=noctalia.scm
 ;; guix package --install-from-file=noctalia.scm
-noctalia-git
+hyprbar-git

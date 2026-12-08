@@ -218,7 +218,7 @@ public:
   void recordBudgetCrossing(std::string_view binding, std::string_view detail);
   void scriptLog(std::string message);
   // Request the runtime tick rate (how often update() fires). A runtime concern, so
-  // it lives on noctalia.* and works for every entry type, including headless services.
+  // it lives on hyprbar.* and works for every entry type, including headless services.
   void scriptSetUpdateInterval(int ms);
   [[nodiscard]] bool scriptLoadSound(std::string name, std::string path, int callbackRef);
   void scriptPlaySound(std::string name);

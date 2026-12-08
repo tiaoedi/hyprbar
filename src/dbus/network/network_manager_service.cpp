@@ -3005,5 +3005,5 @@ NetworkChangeOrigin NetworkManagerService::consumeWirelessEnabledChangeOrigin(bo
   }
   const bool matchesLocalRequest = *m_pendingLocalWirelessEnabled == enabled;
   m_pendingLocalWirelessEnabled.reset();
-  return matchesLocalRequest ? NetworkChangeOrigin::Noctalia : NetworkChangeOrigin::External;
+  return matchesLocalRequest ? NetworkChangeOrigin::Hyprbar : NetworkChangeOrigin::External;
 }

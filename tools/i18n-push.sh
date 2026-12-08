@@ -1,7 +1,7 @@
 #!/usr/bin/env -S bash
 
-# Push translations to Noctalia Translate API
-# Usage: NOCTALIA_TRANSLATION_PUSH_SECRET=your_secret ./i18n-push.sh [--overwrite] [--lang <code>] [/path/to/assets/translations]
+# Push translations to Hyprbar Translate API
+# Usage: HYPRBAR_TRANSLATION_PUSH_SECRET=your_secret ./i18n-push.sh [--overwrite] [--lang <code>] [/path/to/assets/translations]
 # Or set the secret in environment and pass the path as argument
 #
 # Options:
@@ -34,11 +34,11 @@ done
 
 # Configuration
 API_URL="${TRANSLATION_API_URL:-https://i18n.noctalia.dev}"
-PROJECT_SLUG="${TRANSLATION_PROJECT:-noctalia}"
+PROJECT_SLUG="${TRANSLATION_PROJECT:-hyprbar}"
 
 # Check for secret
-if [ -z "$NOCTALIA_TRANSLATION_PUSH_SECRET" ]; then
-    echo "Error: NOCTALIA_TRANSLATION_PUSH_SECRET environment variable is required"
+if [ -z "$HYPRBAR_TRANSLATION_PUSH_SECRET" ]; then
+    echo "Error: HYPRBAR_TRANSLATION_PUSH_SECRET environment variable is required"
     exit 1
 fi
 
@@ -125,7 +125,7 @@ fi
 echo "Pushing to API..."
 RESPONSE=$(echo "$COMBINED_JSON" | curl -s -w "\n%{http_code}" -X POST \
     "$PUSH_URL" \
-    -H "Authorization: Bearer $NOCTALIA_TRANSLATION_PUSH_SECRET" \
+    -H "Authorization: Bearer $HYPRBAR_TRANSLATION_PUSH_SECRET" \
     -H "Content-Type: application/json" \
     -d @-)
 

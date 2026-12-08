@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   stale:
-    if: ${{ github.repository == 'noctalia-dev/noctalia' }}
+    if: ${{ github.repository == 'hyprbar-dev/hyprbar' }}
     runs-on: ubuntu-latest
     steps:
       # actions/stale only-labels is an AND list, so each label gets its own pass.

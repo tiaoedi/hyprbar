@@ -901,22 +901,22 @@
       "calendar-reminder-now": "Починається зараз · {time}",
       "calendar-reminder-open": "Відкрити",
       "calendar-reminder-untitled": "Подія без назви",
-      "config-migration-body": "Оновіть {path} у вихідному файлі. Noctalia застосовує цю заміну лише тимчасово. Виконайте команду \"noctalia config validate\", щоб переглянути всі необхідні зміни.",
+      "config-migration-body": "Оновіть {path} у вихідному файлі. Hyprbar застосовує цю заміну лише тимчасово. Виконайте команду \"hyprbar config validate\", щоб переглянути всі необхідні зміни.",
       "config-migration-title": "Потрібно оновити конфігурацію",
       "dbus-disabled": "Сповіщення DBus вимкнено",
       "desktop-widgets-editor": "Редактор віджетів",
       "desktop-widgets-editor-enabled": "Редактор віджетів робочого столу увімкнено. Перейди на порожній робочий простір, щоб побачити оверлей редактора.",
-      "greeter-sync": "Вітальний екран Noctalia",
+      "greeter-sync": "Вітальний екран Hyprbar",
       "greeter-sync-pending": "Синхронізація вигляду з greeter. Якщо з’явиться запит адміністратора, підтвердьте його; авторизація без пароля залежить від системної політики.",
-      "greeter-sync-pending-console": "Синхронізація зовнішнього вигляду з екраном входу. Якщо потрібна авторизація, підтвердьте запит polkit у Noctalia, у TTY або в консолі.",
+      "greeter-sync-pending-console": "Синхронізація зовнішнього вигляду з екраном входу. Якщо потрібна авторизація, підтвердьте запит polkit у Hyprbar, у TTY або в консолі.",
       "greeter-sync-pending-legacy": "Синхронізація через автентифікований застарілий допоміжний засіб. Потрібне підтвердження адміністратора.",
-      "greeter-sync-pending-manual": "Файли підготовлено для синхронізації через автентифікований застарілий механізм. Запустіть допоміжну команду застосування з позиційними аргументами в терміналі, зберігши значення NOCTALIA_GREETER_STATE_DIR, якщо використовуєте власний шлях, або налаштуйте shell.greeter_sync.privilege_command і повторіть синхронізацію.",
+      "greeter-sync-pending-manual": "Файли підготовлено для синхронізації через автентифікований застарілий механізм. Запустіть допоміжну команду застосування з позиційними аргументами в терміналі, зберігши значення HYPRBAR_GREETER_STATE_DIR, якщо використовуєте власний шлях, або налаштуйте shell.greeter_sync.privilege_command і повторіть синхронізацію.",
       "greeter-sync-pending-manual-pkexec": "Синхронізація зовнішнього вигляду з екраном входу. Якщо потрібна авторизація адміністратора, але запит не з’являється, виконайте в терміналі: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\".",
       "greeter-sync-success": "Оформлення синхронізовано. Зміни будуть застосовані при наступному екрані входу.",
       "greeter-sync-timeout": "Синхронізація з екраном входу все ще очікує на авторизацію. Перевірте, чи є запит polkit у TTY або консолі, увімкніть агент polkit у налаштуваннях безпеки або виконайте команду pkexec вручну.",
-      "greeter-sync-timeout-manual": "Для синхронізації через автентифікований застарілий механізм усе ще потрібне підтвердження адміністратора. Запустіть допоміжну команду застосування з позиційними аргументами в терміналі та збережіть значення NOCTALIA_GREETER_STATE_DIR, якщо використовуєте власний шлях.",
+      "greeter-sync-timeout-manual": "Для синхронізації через автентифікований застарілий механізм усе ще потрібне підтвердження адміністратора. Запустіть допоміжну команду застосування з позиційними аргументами в терміналі та збережіть значення HYPRBAR_GREETER_STATE_DIR, якщо використовуєте власний шлях.",
       "greeter-sync-timeout-manual-pkexec": "Для синхронізації з екраном входу все ще потрібна авторизація. Виконайте в терміналі: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
-      "keybind-app": "Noctalia",
+      "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Це поєднання клавіш приймає одну клавішу без модифікаторів.",
       "keybind-invalid-printable": "Клавіші з друкованими символами (літери, цифри тощо) працюватимуть лише з модифікатором, як-от Ctrl або Alt.",
       "keybind-invalid-super": "Клавіша Super/Windows не може бути використана у прив'язках клавіш оболонки.",
@@ -997,7 +997,7 @@
     },
     "enable-failed": {
       "body-error": "{plugin}: {error}",
-      "body-incompatible": "{plugin} очікує API {version}; ця версія Noctalia підтримує API {oldest}–{current}.",
+      "body-incompatible": "{plugin} очікує API {version}; ця версія Hyprbar підтримує API {oldest}–{current}.",
       "body-timeout": "Установлення додатку «{plugin}» тривало надто довго.",
       "title": "Додаток не увімкнено."
     }
@@ -1295,9 +1295,9 @@
       },
       "reset-page": "Не вдалося скинути деякі налаштування.",
       "support-report": "Не вдалося зберегти звіт підтримки.",
-      "sync-greeter": "Не вдалося синхронізувати вигляд з Noctalia Greeter.",
+      "sync-greeter": "Не вдалося синхронізувати вигляд з Greeter.",
       "sync-greeter-timeout": "Синхронізація з екраном входу ще чекає на авторизацію. Перевір усі TTY або термінали на запит від Polkit, увімкни агент Polkit в налаштуваннях безпеки, або виконай pkexec вручну.",
-      "sync-greeter-timeout-manual": "Для синхронізації через автентифікований застарілий механізм усе ще потрібне підтвердження адміністратора. Запустіть допоміжну команду застосування з позиційними аргументами в терміналі та збережіть значення \"NOCTALIA_GREETER_STATE_DIR\", якщо використовуєте власний шлях.",
+      "sync-greeter-timeout-manual": "Для синхронізації через автентифікований застарілий механізм усе ще потрібне підтвердження адміністратора. Запустіть допоміжну команду застосування з позиційними аргументами в терміналі та збережіть значення \"HYPRBAR_GREETER_STATE_DIR\", якщо використовуєте власний шлях.",
       "sync-greeter-timeout-manual-pkexec": "Для синхронізації з екраном входу все ще потрібна авторизація. Виконайте в терміналі: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
       "widget": {
         "rename": "Не вдалося перейменувати іменований віджет."
@@ -1710,7 +1710,7 @@
         "deprecated": "закинуто",
         "empty": "Немає ввімкнених додатків.",
         "held-back": "старіша версія",
-        "held-back-hint": "v{version} вимагає API {required}; ця версія оболонки Noctalia підтримує версії до API {current}. Онови оболонку Noctalia щоб мати змогу встановити цей додаток.",
+        "held-back-hint": "v{version} вимагає API {required}; ця версія оболонки Hyprbar підтримує версії до API {current}. Онови оболонку Hyprbar щоб мати змогу встановити цей додаток.",
         "incompatible-plugin-api": "Несумісний API",
         "remove": "Вилучити додаток",
         "requires": "Вимагає: {dependencies}",
@@ -1734,7 +1734,7 @@
         "errors": {
           "duplicate-name": "Джерело з таким ідентифікатором уже існує.",
           "invalid-name": "Ідентифікатор джерела мусить містити літери, цифри, а також символи «., _, і -», і має починатися з літери чи цифри.",
-          "location-required": "Адресу джерела  обов'язково треба вказати."
+          "location-required": "Адресу джерела обов'язково треба вказати."
         },
         "kind": {
           "git": "Git",
@@ -1742,8 +1742,8 @@
         },
         "kind-label": "Тип",
         "location-label": "Адреса",
-        "location-placeholder-git": "https://github.com/me/noctalia-plugins",
-        "location-placeholder-path": "~/dev/noctalia-plugins",
+        "location-placeholder-git": "https://github.com/me/hyprbar-plugins",
+        "location-placeholder-path": "~/dev/hyprbar-plugins",
         "name-label": "Ідентифікатор джерела",
         "name-placeholder": "my-plugins",
         "precedence-hint": "Джерела нижче мають вищий приорітет понад джерелами нижче, якщо вони мають той самий додаток.",
@@ -1753,19 +1753,19 @@
         "update": "Оновити джерело"
       },
       "store": {
-        "add": "Додати до Noctalia",
+        "add": "Додати до Hyprbar",
         "back-to-catalog": "Назад до каталогу додатків",
         "categories": "Категорії",
         "category-all": "Усі",
         "empty": "Додатки не знайдені.",
         "held-back": "Старіша версія",
-        "held-back-hint": "Встановлює v{version} для API {resolved}. Найновіша v{latest} потребує API {latestRequired}; ця версія оболонки Noctalia підтримує тільки до API {current}.",
+        "held-back-hint": "Встановлює v{version} для API {resolved}. Найновіша v{latest} потребує API {latestRequired}; ця версія оболонки Hyprbar підтримує тільки до API {current}.",
         "incompatible": "Несумісно",
-        "incompatible-hint": "Потребує API {required}; ця версія оболонки Noctalia підтримує {oldest}–{current}.",
+        "incompatible-hint": "Потребує API {required}; ця версія оболонки Hyprbar підтримує {oldest}–{current}.",
         "installed": "Встановлено",
         "loading": "Триває завантаження каталогу…",
         "no-readme": "Немає доступного опису.",
-        "open-page": "Відкрити сторінку додатка на noctalia.dev",
+        "open-page": "Відкрити сторінку додатка на the plugin catalog",
         "open-source": "Відкрити репозиторій із початковим кодом додатка",
         "recommendation-pending": "Надсилаємо рекомендацію…",
         "recommendation-protocol-error": "Сервіс надав неочікувану відповідь. Твоя минула рекомендація так і лишилася.",
@@ -1828,7 +1828,7 @@
           "label": "Закруглення кутів"
         },
         "custom-palette": {
-          "description": "Обери палітру з ~/.config/noctalia/palettes/",
+          "description": "Обери палітру з ~/.config/hyprbar/palettes/",
           "label": "Користувацька палітра",
           "search-placeholder": "Пошук власних палітр…"
         },
@@ -1981,7 +1981,7 @@
           "label": "Сім'я шрифтів"
         },
         "font-scale": {
-          "description": "Масштабування тексту по всім віджетам цього Bar; множиться на font_scale окремих віджетів  ",
+          "description": "Масштабування тексту по всім віджетам цього Bar; множиться на font_scale окремих віджетів",
           "label": "Масштаб шрифту"
         },
         "font-weight": {
@@ -2057,7 +2057,7 @@
           "label": "Затримка виконання"
         },
         "hot-corners-enabled": {
-          "description": "Виконувати дії при торканні курсором до країв екрану ",
+          "description": "Виконувати дії при торканні курсором до країв екрану",
           "label": "Гарячі кути"
         },
         "hot-corners-top-left": {
@@ -2177,7 +2177,7 @@
           "label": "Кнопка Запускача"
         },
         "layer": {
-          "description": "Обери Overlay щоб також показувати док понад повноекранними вікнами ",
+          "description": "Обери Overlay щоб також показувати док понад повноекранними вікнами",
           "label": "Шар Wayland"
         },
         "magnification": {
@@ -2273,7 +2273,7 @@
             "label": "При вимкненні"
           },
           "started": {
-            "description": "Команда для запуску після старту Noctalia",
+            "description": "Команда для запуску після старту Hyprbar",
             "label": "При запуску"
           },
           "theme-mode-changed": {
@@ -2598,7 +2598,7 @@
           "placeholder": "Місто, Країна"
         },
         "location-auto-locate": {
-          "description": "Визначати ваше місцеперебування автоматично за IP-адресою через сайт noctalia.dev",
+          "description": "Визначати ваше місцеперебування автоматично за IP-адресою через сайт the plugin catalog",
           "label": "Автовизначення (IP)"
         },
         "longitude": {
@@ -2786,7 +2786,7 @@
           "label": "Розмір історії"
         },
         "clipboard-image-action": {
-          "description": "Команда, яка виконуватиметься після вибору зображення з буфера обміну; Використовуй {path}, щоб вставити шлях, {stdin} щоб позначити місце  stdin, або прибери {path} щоб пропустити обраний вміст автоматично",
+          "description": "Команда, яка виконуватиметься після вибору зображення з буфера обміну; Використовуй {path}, щоб вставити шлях, {stdin} щоб позначити місце stdin, або прибери {path} щоб пропустити обраний вміст автоматично",
           "label": "Команда дії зображення",
           "placeholder": "gimp {path} або satty -f -"
         },
@@ -2802,7 +2802,7 @@
           "label": "Автоматично синхронізувати"
         },
         "launch-apps-as-systemd-services": {
-          "description": "Запускає програми в окремих службах systemd, щоб вони не ділили cgroup Noctalia",
+          "description": "Запускає програми в окремих службах systemd, щоб вони не ділили cgroup Hyprbar",
           "label": "Запускати програми як служби systemd"
         },
         "niri-overview-type-to-launch": {
@@ -2965,8 +2965,8 @@
         },
         "sync-greeter": {
           "button": "Синхронізувати зараз",
-          "description": "Скопіювати поточний вигляд і розташування моніторів у Noctalia Greeter. Буде запитано дозвіл адміністратора, якщо системна політика не дозволяє синхронізацію без пароля для вашого користувача.",
-          "label": "Noctalia Привітання"
+          "description": "Скопіювати поточний вигляд і розташування моніторів у Hyprbar Greeter. Буде запитано дозвіл адміністратора, якщо системна політика не дозволяє синхронізацію без пароля для вашого користувача.",
+          "label": "Hyprbar Привітання"
         },
         "telemetry": {
           "description": "Надсилає невеликий анонімний стартовий пінг з версією, OS, композитором, роздільною здатністю монітора, RAM та UI scale",
@@ -3159,8 +3159,8 @@
             "label": "Увімкнути нічний режим"
           },
           "nightlight-force-toggle": {
-            "description": "Перемкнути нічний режим примусово ",
-            "label": "Перемкнути нічний режим примусово "
+            "description": "Перемкнути нічний режим примусово",
+            "label": "Перемкнути нічний режим примусово"
           },
           "nightlight-toggle": {
             "description": "Перемкнути розклад нічного режиму"
@@ -3641,7 +3641,7 @@
       "export-config": "Експортувати конфігурацію…",
       "export-config-saved": "Конфігурацію експортовано.",
       "filter-overridden": "Змінені",
-      "native-title": "Параметри Noctalia",
+      "native-title": "Параметри Hyprbar",
       "no-results": "Параметр не знайдено",
       "no-results-hint": "Спробуйте іншу назву налаштування або config key.",
       "offline-mode-notice": {
@@ -3667,7 +3667,7 @@
     "no-wallpaper-selected": "Тло екрана не вибрано.",
     "select-wallpaper": "Обери тло екрана.",
     "subtitle": "Кілька швидких варіантів для початку.",
-    "title": "Ласкаво просимо до Noctalia",
+    "title": "Ласкаво просимо до Hyprbar",
     "wallpaper": "Шпалери",
     "wallpaper-scheme": "Схема генерування палітри"
   },

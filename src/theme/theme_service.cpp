@@ -40,7 +40,7 @@ namespace noctalia::theme {
     struct ResolvedTheme {
       GeneratedPalette generated;
       Palette palette;
-      // Resolved [theme].mode (apps) and the mode Noctalia itself runs in.
+      // Resolved [theme].mode (apps) and the mode Hyprbar itself runs in.
       std::string mode;
       std::string shellMode;
     };
@@ -71,8 +71,8 @@ namespace noctalia::theme {
     ResolvedTheme resolveBuiltin(const ThemeConfig& cfg, std::string_view mode, std::string_view shellMode) {
       const auto* palette = findBuiltinPalette(cfg.builtinPalette);
       if (palette == nullptr) {
-        kLog.warn("unknown builtin palette '{}', falling back to Noctalia", cfg.builtinPalette);
-        palette = findBuiltinPalette("Noctalia");
+        kLog.warn("unknown builtin palette '{}', falling back to Hyprbar", cfg.builtinPalette);
+        palette = findBuiltinPalette("Hyprbar");
       }
       const GeneratedPalette generated = expandBuiltinPalette(*palette);
       return {
@@ -159,7 +159,7 @@ namespace noctalia::theme {
   ThemeService::ThemeService(ConfigService& config, HttpClient& httpClient)
       : m_config(config), m_httpClient(httpClient) {
     // Shown until the configured theme resolves.
-    setPalette(mapGeneratedPaletteMode(expandBuiltinPalette(*findBuiltinPalette("Noctalia")).dark));
+    setPalette(mapGeneratedPaletteMode(expandBuiltinPalette(*findBuiltinPalette("Hyprbar")).dark));
   }
 
   ThemeService::~ThemeService() {

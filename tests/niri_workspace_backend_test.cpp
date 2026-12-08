@@ -23,7 +23,7 @@ namespace {
 } // namespace
 
 int main() {
-  gSocketPath = "/tmp/noctalia-niri-workspace-test-" + std::to_string(getpid()) + ".sock";
+  gSocketPath = "/tmp/hyprbar-niri-workspace-test-" + std::to_string(getpid()) + ".sock";
   const std::string& socketPath = gSocketPath;
   ::unlink(socketPath.c_str());
   std::atexit([] { ::unlink(gSocketPath.c_str()); });

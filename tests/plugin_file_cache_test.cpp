@@ -30,7 +30,7 @@ namespace {
 } // namespace
 
 int main() {
-  char pattern[] = "/tmp/noctalia-plugin-file-cache-XXXXXX";
+  char pattern[] = "/tmp/hyprbar-plugin-file-cache-XXXXXX";
   const char* made = ::mkdtemp(pattern);
   TEST_CHECK(made != nullptr);
   tempRoot = made;

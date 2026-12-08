@@ -18,7 +18,7 @@ namespace noctalia::theme::firefox_theme::settings {
       if (configHome.empty()) {
         return {};
       }
-      // Extension wire path — keep stable even though noctalia naming avoids "pywalfox".
+      // Extension wire path — keep stable even though hyprbar naming avoids "pywalfox".
       return configHome / "pywalfox" / "config.json";
     }
 

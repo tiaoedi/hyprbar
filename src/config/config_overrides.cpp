@@ -2208,7 +2208,7 @@ std::string ConfigService::fallbackWallpaperPath() const {
   if (hasConfiguredWallpaper()) {
     return {};
   }
-  const auto path = paths::assetPath("noctalia-wallpaper.png");
+  const auto path = paths::assetPath("hyprbar-wallpaper.png");
   std::error_code ec;
   if (!std::filesystem::exists(path, ec)) {
     return {};

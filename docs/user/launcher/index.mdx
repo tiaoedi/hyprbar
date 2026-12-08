@@ -42,7 +42,7 @@ default_view = "recent"
 
 ## How search works
 
-As you type, Noctalia queries all active **launcher providers**. A provider is either global (always searched) or prefixed (triggered by a keyword).
+As you type, Hyprbar queries all active **launcher providers**. A provider is either global (always searched) or prefixed (triggered by a keyword).
 
 - **Global providers** such as Applications and Calculator merge their results, sorted by relevance.
 - **Prefixed providers** such as Emoji and Wallpaper take over the results when their prefix starts the query.
@@ -77,7 +77,7 @@ The main provider for finding and launching installed apps.
 - **Grid**: with `app_grid = true`, grid-capable results (applications, `/emo`, `/wall`, `/session`) use an icon grid with names underneath. Left/right move between columns, up/down between rows.
 - **Desktop actions**: `show_app_actions = true` lists `.desktop` actions next to applications. They are always available from the right-click menu.
 - **Pinned apps**: the Pinned view follows your manual order. Drag a pinned app onto another to reorder. Pin markers show in list and grid views.
-- **Terminal apps**: entries with `Terminal=true` run in a terminal. Set `export TERMINAL=wezterm` (or another emulator on `PATH`), without `-e`. See [General settings: Applications](/noctalia/configuration/general/#applications).
+- **Terminal apps**: entries with `Terminal=true` run in a terminal. Set `export TERMINAL=wezterm` (or another emulator on `PATH`), without `-e`. See [General settings: Applications](/hyprbar/configuration/general/#applications).
 
 Package origins (Flatpak, Snap, Nix, AppImage) are marked on results when the desktop entry or executable shows them.
 
@@ -108,7 +108,7 @@ Find and copy emojis.
 
 ### Panels
 
-Open or close any panel without knowing its `noctalia msg panel-toggle` id.
+Open or close any panel without knowing its `hyprbar msg panel-toggle` id.
 
 - **Prefix**: `/pan`.
 - **Source**: every registered panel (built-in or from an enabled plugin), plus one row per visible Control Center tab.
@@ -120,7 +120,7 @@ Open or close any panel without knowing its `noctalia msg panel-toggle` id.
 Browse and apply wallpapers from your configured directories.
 
 - **Prefix**: `/wall`.
-- **Source**: the directories in your [`[wallpaper]`](/noctalia/desktop/wallpaper/) config.
+- **Source**: the directories in your [`[wallpaper]`](/hyprbar/desktop/wallpaper/) config.
 - **Activation**: filters by file and parent directory name. Activating applies the wallpaper to all monitors and updates the theme when `wallpaper` is the theme source.
 
 ### Session
@@ -128,7 +128,7 @@ Browse and apply wallpapers from your configured directories.
 Run enabled session menu actions.
 
 - **Prefix**: `/session`.
-- **Source**: your `shell.session.actions` entries, with their labels, icons, and commands (see [Session menu](/noctalia/desktop/session-menu/#actions)).
+- **Source**: your `shell.session.actions` entries, with their labels, icons, and commands (see [Session menu](/hyprbar/desktop/session-menu/#actions)).
 - **Activation**: runs the action exactly as the session panel does, including configured hooks.
 
 ### Windows
@@ -144,18 +144,18 @@ Find and focus an open window.
 
 ## Dmenu mode
 
-`noctalia dmenu` is a stdin/stdout picker for scripts:
+`hyprbar dmenu` is a stdin/stdout picker for scripts:
 
 ```sh
 # Pick one of three lines
-printf 'alpha\nbeta\ngamma\n' | noctalia dmenu -p "Pick"
+printf 'alpha\nbeta\ngamma\n' | hyprbar dmenu -p "Pick"
 ```
 
 - It prints the selected line and exits `0`. Escape or closing the launcher prints nothing and exits `1`.
 - `-p` / `--prompt` sets the input placeholder.
 - A tab in a line splits it into title and description; the full line is still returned.
 - If no candidate matches, Enter returns the typed text.
-- Noctalia must be running on the same `XDG_RUNTIME_DIR` and `WAYLAND_DISPLAY`.
+- Hyprbar must be running on the same `XDG_RUNTIME_DIR` and `WAYLAND_DISPLAY`.
 
 ## Text editing shortcuts
 
@@ -177,11 +177,11 @@ With `shell.readline_shortcuts` enabled (Settings → Shell → General), every 
 
 Launcher keys live in `[shell.launcher]`. Other sections also affect it:
 
-- [Shell keybinds](/noctalia/configuration/keybinds/): navigation (`up`, `down`), activation (`validate`, `cancel`), and category cycling (`category_next`, `category_previous`).
-- [Accessibility](/noctalia/configuration/general/#accessibility) `ui_scale` and [Font](/noctalia/configuration/appearance/#font) `font_family`: size and typeface.
-- [App icon colorization](/noctalia/configuration/appearance/#app-icon-colorization): the `[shell].app_icon_color` used by `colorize_icons`.
-- [Wallpaper](/noctalia/desktop/wallpaper/): search paths for the Wallpaper provider.
-- [Session menu actions](/noctalia/desktop/session-menu/#actions): actions for the Session provider.
+- [Shell keybinds](/hyprbar/configuration/keybinds/): navigation (`up`, `down`), activation (`validate`, `cancel`), and category cycling (`category_next`, `category_previous`).
+- [Accessibility](/hyprbar/configuration/general/#accessibility) `ui_scale` and [Font](/hyprbar/configuration/appearance/#font) `font_family`: size and typeface.
+- [App icon colorization](/hyprbar/configuration/appearance/#app-icon-colorization): the `[shell].app_icon_color` used by `colorize_icons`.
+- [Wallpaper](/hyprbar/desktop/wallpaper/): search paths for the Wallpaper provider.
+- [Session menu actions](/hyprbar/desktop/session-menu/#actions): actions for the Session provider.
 
 ```toml
 # Launcher defaults

@@ -75,6 +75,18 @@ int main() {
   scripting::ScriptApiContext api;
 
   {
+    scripting::ScriptRuntime runtime("test/hyprbar-api:service", {}, api, {});
+    runtime.start(
+        "=hyprbar-api",
+        "hyprbar.state.set('hyprbar_alias', true)\n"
+        "noctalia.state.set('legacy_alias', true)\n",
+        {}
+    );
+    ok = expect(waitForState("test/hyprbar-api", "hyprbar_alias"), "Hyprbar plugin API global is unavailable") && ok;
+    ok = expect(waitForState("test/hyprbar-api", "legacy_alias"), "legacy Hyprbar plugin API alias is unavailable") && ok;
+  }
+
+  {
     scripting::ScriptRuntime runtime("test/enable:service", {}, api, {});
     runtime.start(
         "=enable",
@@ -249,16 +261,16 @@ int main() {
       && scripting::PluginStateStore::instance().get("test/shutdown", "exit_reason") == R"("shutdown")"
   );
 
-  gRoot = std::filesystem::temp_directory_path() / ("noctalia-plugin-lifecycle-test-" + std::to_string(::getpid()));
+  gRoot = std::filesystem::temp_directory_path() / ("hyprbar-plugin-lifecycle-test-" + std::to_string(::getpid()));
   const auto& root = gRoot;
   std::filesystem::remove_all(root);
   std::atexit(removeRoot);
   std::filesystem::create_directories(root / "config");
   std::filesystem::create_directories(root / "state");
   std::filesystem::create_directories(root / "data");
-  ::setenv("NOCTALIA_CONFIG_HOME", (root / "config").c_str(), 1);
-  ::setenv("NOCTALIA_STATE_HOME", (root / "state").c_str(), 1);
-  ::setenv("NOCTALIA_DATA_HOME", (root / "data").c_str(), 1);
+  ::setenv("HYPRBAR_CONFIG_HOME", (root / "config").c_str(), 1);
+  ::setenv("HYPRBAR_STATE_HOME", (root / "state").c_str(), 1);
+  ::setenv("HYPRBAR_DATA_HOME", (root / "data").c_str(), 1);
   const auto modulePluginDir = root / "module-plugin";
   TEST_CHECK(
       writeText(modulePluginDir / "main.luau", "return true\n")
@@ -1002,8 +1014,8 @@ int main() {
   TEST_CHECK(drainUntil([&] { return clearedWallpaperMaskOwners.size() == 1; }));
   TEST_CHECK(clearedWallpaperMaskOwners.front() == wallpaperMaskRequests.front().ownerId);
 
-  ::unsetenv("NOCTALIA_CONFIG_HOME");
-  ::unsetenv("NOCTALIA_STATE_HOME");
-  ::unsetenv("NOCTALIA_DATA_HOME");
+  ::unsetenv("HYPRBAR_CONFIG_HOME");
+  ::unsetenv("HYPRBAR_STATE_HOME");
+  ::unsetenv("HYPRBAR_DATA_HOME");
   return 0;
 }

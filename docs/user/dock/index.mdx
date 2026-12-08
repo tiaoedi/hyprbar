@@ -164,14 +164,14 @@ Each `pinned` entry is matched against desktop entries in this order:
 4. The full desktop entry path.
 
 - With no match, a placeholder slot keeps the dock position.
-- Running apps match by app ID and desktop-entry metadata. Token matching ignores the publisher namespace, so `dev.noctalia.luciole` doesn't match `dev.noctalia.Noctalia`.
+- Running apps match by app ID and desktop-entry metadata. Token matching ignores the publisher namespace, so `dev.hyprbar.luciole` doesn't match `dev.hyprbar.Hyprbar`.
 - A running app with no desktop entry keeps its own ID and a generic icon.
 
 ---
 
 ## Icon colorization
 
-Set `colorize_icons = true` to tint dock icons with `[shell].app_icon_color`. It can be overridden per monitor. Set the color in **Settings → Appearance → Interface**; see [App icon colorization](/noctalia/configuration/appearance/#app-icon-colorization).
+Set `colorize_icons = true` to tint dock icons with `[shell].app_icon_color`. It can be overridden per monitor. Set the color in **Settings → Appearance → Interface**; see [App icon colorization](/hyprbar/configuration/appearance/#app-icon-colorization).
 
 ---
 
@@ -246,4 +246,4 @@ The dock stays visible while the active workspace on that monitor is empty and h
 
 ## Related IPC
 
-For dock visibility and reload commands, see [Surfaces → Dock](/noctalia/ipc/surfaces/#dock).
+For dock visibility and reload commands, see [Surfaces → Dock](/hyprbar/ipc/surfaces/#dock).

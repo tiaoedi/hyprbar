@@ -1,5 +1,5 @@
-# Noctalia configuration: all settings at their defaults.
-# Copy to ~/.config/noctalia/config.toml and edit what you need.
+# Hyprbar configuration: all settings at their defaults.
+# Copy to ~/.config/hyprbar/config.toml and edit what you need.
 # Most changes are hot-reloaded via inotify; startup-only settings are noted inline.
 
 # ── Shell ─────────────────────────────────────────────────────────────────────
@@ -39,7 +39,7 @@ clipboard_keep_from_closed_apps = true # keep the last copied item pasteable aft
 clipboard_auto_paste  = "auto"       # off | auto | ctrl_v | ctrl_shift_v | shift_insert
 clipboard_image_action_command = ""  # image preview action: gimp {path}, or satty -f - via stdin
 # IPC example:
-# noctalia msg clipboard-clear
+# hyprbar msg clipboard-clear
 shared_gl_context     = true         # startup-only; false isolates GPU contexts for broken drivers
 # lang                = "en"
 # avatar_path         = "~/Pictures/avatar.png"
@@ -162,9 +162,9 @@ recursive                  = true    # include subdirectories when picking rando
 [theme]
 mode   = "dark"                     # dark | light | auto
 source = "builtin"                  # builtin | wallpaper | community
-builtin = "Noctalia"                # Ayu | Catppuccin | Dracula | Eldritch | Gruvbox |
-                                    # Kanagawa | Noctalia | Nord | Rosé Pine | Tokyo-Night
-# community_palette = "Noctalia"    # fetched from api.noctalia.dev, cached locally
+builtin = "Hyprbar"                # Ayu | Catppuccin | Dracula | Eldritch | Gruvbox |
+                                    # Kanagawa | Hyprbar | Nord | Rosé Pine | Tokyo-Night
+# community_palette = "Hyprbar"    # fetched from api.noctalia.dev, cached locally
 # wallpaper_scheme  = "m3-content"  # m3-tonal-spot | m3-content | m3-fruit-salad |
                                     # m3-rainbow | m3-monochrome | vibrant | faithful |
                                     # dysfunctional | muted
@@ -173,7 +173,7 @@ pure_black_dark = false             # anchor dark surfaces to true black (OLED);
 
 [theme.templates]
 enable_builtin_templates            = true
-builtin_ids                = []     # opt-in; list ids with: noctalia theme --list-templates
+builtin_ids                = []     # opt-in; list ids with: hyprbar theme --list-templates
 enable_community_templates = true
 community_ids              = []     # fetched from api.noctalia.dev/templates, cached locally
 
@@ -218,9 +218,9 @@ offset_y           = 8              # absolute vertical margin from the screen e
 # bypass_dnd      = false            # bypass DND for matching notifications; play_sound still controls sound
 # allowed_urgencies = ["normal", "critical"]  # omit or list all three to allow every level
 # IPC examples:
-# noctalia msg notification-invoke-latest
-# noctalia msg notification-clear-active
-# noctalia msg notification-clear-history
+# hyprbar msg notification-invoke-latest
+# hyprbar msg notification-clear-active
+# hyprbar msg notification-clear-history
 
 # ── OSD ───────────────────────────────────────────────────────────────────────
 
@@ -347,7 +347,7 @@ enable_ddcutil = false
 # Per-monitor backend override:
 # [brightness.monitor.eDP-1]
 # backend = "backlight"             # auto | none | backlight | ddcutil
-# backlight_device = "intel_backlight"  # explicit sysfs device name or path; run: noctalia msg brightness-list-backlight-devices
+# backlight_device = "intel_backlight"  # explicit sysfs device name or path; run: hyprbar msg brightness-list-backlight-devices
 # [brightness.monitor.DP-1]
 # backend = "ddcutil"
 # [brightness.monitor.DP-2]
@@ -578,10 +578,10 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 
 [hooks]
 
-# started           = "notify-send 'Noctalia' 'Shell started'"
+# started           = "notify-send 'Hyprbar' 'Shell started'"
 # wallpaper_changed = []
 # colors_changed    = []
-# theme_mode_changed = "notify-send 'Noctalia' \"Theme mode: $NOCTALIA_THEME_MODE\""
+# theme_mode_changed = "notify-send 'Hyprbar' \"Theme mode: $HYPRBAR_THEME_MODE\""
 # session_locked    = []
 # session_unlocked  = []
 # logging_out       = []
@@ -591,9 +591,9 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 # wifi_disabled     = []
 # bluetooth_enabled  = []
 # bluetooth_disabled = []
-# battery_state_changed   = "notify-send 'Power' \"Battery: $NOCTALIA_BATTERY_STATE\""
-# battery_under_threshold = "notify-send 'Power' \"Battery at ${NOCTALIA_BATTERY_PERCENT}%\""
-# power_profile_changed   = "notify-send 'Power' \"Profile: $NOCTALIA_POWER_PROFILE\""
+# battery_state_changed   = "notify-send 'Power' \"Battery: $HYPRBAR_BATTERY_STATE\""
+# battery_under_threshold = "notify-send 'Power' \"Battery at ${HYPRBAR_BATTERY_PERCENT}%\""
+# power_profile_changed   = "notify-send 'Power' \"Profile: $HYPRBAR_POWER_PROFILE\""
 # [widget.launcher]
 # custom_image = "/path/to/image.png"
 # custom_image_colorize = false
@@ -641,7 +641,7 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 # type                = "custom_button"
 # glyph               = "lock"
 # tooltip             = "Lock screen"
-# command             = "noctalia msg session lock"
+# command             = "hyprbar msg session lock"
 # right_command       = ""
 # middle_command      = ""
 # scroll_up_command   = ""

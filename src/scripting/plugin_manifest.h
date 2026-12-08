@@ -62,7 +62,7 @@ namespace scripting {
     std::vector<ManifestSelectOption> options;
     std::vector<std::string> extensions;
     bool advanced = false;
-    // The value is a credential (API key, token, password): `noctalia config export --credentials`
+    // The value is a credential (API key, token, password): `hyprbar config export --credentials`
     // omits or blanks it. Only valid on string, string_list, and string_map settings.
     bool secret = false;
     std::optional<ManifestVisibility> visibleWhen;
@@ -209,7 +209,7 @@ namespace scripting {
 
   // Parse a plugin.toml. Returns nullopt and sets `error` on a hard failure:
   // unreadable file, TOML parse error, invalid mandatory metadata, or invalid entries/settings.
-  // With `problems` (`noctalia plugins lint`), also collects the mistakes the runtime tolerates
+  // With `problems` (`hyprbar plugins lint`), also collects the mistakes the runtime tolerates
   // silently: unknown keys, wrongly typed values it ignores, skipped entries and settings.
   std::optional<PluginManifest> parsePluginManifest(
       const std::filesystem::path& manifestPath, std::string* error, std::vector<std::string>* problems = nullptr

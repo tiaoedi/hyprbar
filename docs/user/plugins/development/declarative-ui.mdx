@@ -8,7 +8,7 @@ sidebar:
 
 import PluginApiBadge from '../../../../../components/PluginApiBadge.astro';
 
-Desktop widgets, panels, and (optionally) bar widgets do not have to patch a fixed control. They can describe their UI as a retained `ui.*` tree; Noctalia diffs each render against the previous tree and updates native controls in place.
+Desktop widgets, panels, and (optionally) bar widgets do not have to patch a fixed control. They can describe their UI as a retained `ui.*` tree; Hyprbar diffs each render against the previous tree and updates native controls in place.
 
 ## `desktopWidget.*` - declarative desktop widget UI {#desktopwidget--declarative-desktop-widget-ui}
 
@@ -19,7 +19,7 @@ A desktop widget hands its tree to `desktopWidget.render(tree)`. Build trees wit
 `setVisible(false)` hides the whole widget, background included, while it keeps its place and size. Requires <PluginApiBadge feature="media-player" />.
 
 ```lua
-local color = noctalia.getConfig("color")
+local color = hyprbar.getConfig("color")
 
 function update()
   desktopWidget.setWantsSecondTicks(true) -- tick update() on second boundaries
@@ -32,7 +32,7 @@ function update()
 end
 
 function ping()
-  noctalia.notify("Desktop widget", "button clicked")
+  hyprbar.notify("Desktop widget", "button clicked")
 end
 ```
 
@@ -152,7 +152,7 @@ Every control also accepts `width`, `height`, `flexGrow`, `opacity`, `visible`, 
 
 - **Position is host-owned**: the user places, sizes, and rotates the tile in the desktop-widgets editor; the script only renders content and reads its declared settings.
 
-The reference implementation is the official `noctalia/timer` plugin - a countdown timer with start/pause/reset buttons and a progress bar.
+The reference implementation is the official `hyprbar/timer` plugin - a countdown timer with start/pause/reset buttons and a progress bar.
 
 ## `barWidget.render` - declarative bar widget UI {#barwidgetrender--declarative-bar-widget-ui}
 
@@ -178,7 +178,7 @@ Bar-specific constraints:
 - **Drag and drop works** (<PluginApiBadge feature="bar-drag-and-drop" />): `ui.dragSource` / `ui.dropZone` behave as in panels, with the ghost confined to the widget's extent - see [Drag and drop](#drag-and-drop-panels-only).
 - Ticks stay on `noctalia.setUpdateInterval` - there is no frame-tick API in the bar.
 
-The `declarative` widget in the official `noctalia/example` plugin is the reference implementation.
+The `declarative` widget in the official `hyprbar/example` plugin is the reference implementation.
 
 ## `panel.*` - declarative panel UI {#panel--declarative-panel-ui}
 
@@ -259,7 +259,7 @@ By default a panel takes keyboard focus when the user clicks it (`keyboard_focus
 
 ### Persistent panels
 
-Normally the shell keeps one panel open at a time: opening the control center closes yours. A panel with `persistent = true` lives outside that slot, so it stays on screen until an explicit toggle, `panel.close()`, or `noctalia ipc panel-close <id>` dismisses it. Several persistent panels can be open at once, alongside a normal panel. Requires <PluginApiBadge feature="persistent-panel" />.
+Normally the shell keeps one panel open at a time: opening the control center closes yours. A panel with `persistent = true` lives outside that slot, so it stays on screen until an explicit toggle, `panel.close()`, or `hyprbar ipc panel-close <id>` dismisses it. Several persistent panels can be open at once, alongside a normal panel. Requires <PluginApiBadge feature="persistent-panel" />.
 
 Persistent panels trade away the features that only make sense for a transient pop-up:
 
@@ -285,7 +285,7 @@ Declare defaults on the `[[panel]]` table; users override through the plugin set
 
 **Layer** controls the floating surface's layer-shell layer. `follow` uses the shell's floating panel layer, `top` keeps the panel under fullscreen windows; `overlay` keeps it above them, which is what an on-screen keyboard or heads-up panel needs. An attached panel ignores this setting and sits at its host bar's configured layer.
 
-Official defaults: `noctalia/example:panel` ships `floating` + `center`; `noctalia/wallhaven:browser` ships `attached` + `auto`.
+Official defaults: `hyprbar/example:panel` ships `floating` + `center`; `hyprbar/wallhaven:browser` ships `attached` + `auto`.
 
 ### Handling keys directly
 
@@ -308,14 +308,14 @@ function onKey(chord, pressed, repeated)
 end
 ```
 
-`chord` is the exact string from the manifest, so match on what you declared rather than on a key name the host invented. Chord syntax is the same as elsewhere in Noctalia (`space`, `ctrl+r`, `shift+Return`).
+`chord` is the exact string from the manifest, so match on what you declared rather than on a key name the host invented. Chord syntax is the same as elsewhere in Hyprbar (`space`, `ctrl+r`, `shift+Return`).
 
 Constraints worth knowing before designing around it:
 
 - **Declared chords only.** The panel never receives keys it did not list. This keeps a panel from observing everything a user types into its own fields, and keeps the event rate down.
 - **A focused text input wins first.** If a `ui.input` has focus, plain printable keys type into it and never reach `onKey`, so a `capture_keys = ["space"]` panel with a text field still gets spaces typed normally.
-- **Escape always dismisses.** The panel-close action stays with the host and cannot be captured, so a panel can never make itself impossible to close from the keyboard. This tracks the user's own [Cancel keybind](/noctalia/configuration/keybinds/), so rebinding it keeps working.
-- **A captured chord outranks the shell navigation keybinds, inside that panel only.** Capture is checked before the keybind actions in [`[keybinds]`](/noctalia/configuration/keybinds/) are applied, so `capture_keys = ["space"]` means space no longer triggers Validate on a focused control while that panel is up. Cancel is the one exception. Nothing changes for other panels or the rest of the shell.
+- **Escape always dismisses.** The panel-close action stays with the host and cannot be captured, so a panel can never make itself impossible to close from the keyboard. This tracks the user's own [Cancel keybind](/hyprbar/configuration/keybinds/), so rebinding it keeps working.
+- **A captured chord outranks the shell navigation keybinds, inside that panel only.** Capture is checked before the keybind actions in [`[keybinds]`](/hyprbar/configuration/keybinds/) are applied, so `capture_keys = ["space"]` means space no longer triggers Validate on a focused control while that panel is up. Cancel is the one exception. Nothing changes for other panels or the rest of the shell.
 - **Capturing is declared, not decided.** The script runs off the main thread, so it cannot answer "did you consume this?" in time. Listing a chord *is* the decision to consume it. A chord you list but do not handle in `onKey` is left to the host rather than swallowed.
 - **`keyboard_focus` must not be `none`.** A panel that never takes focus never receives a key, so the combination is rejected at parse time.
 - **Key repeats follow the plugin API level.** Plugins declaring <PluginApiBadge feature="panel-capture-keys-repeat" /> receive repeated `onKey(chord, true, true)` calls while a captured key is held; earlier levels keep one press and one release. The initial press and release pass `false` as the third argument. At this level a held chord also gets a synthetic release when the panel closes or loses keyboard focus; earlier levels do not. Repeat delay and rate use the compositor system settings. Modifier chords follow the same rule.
@@ -348,7 +348,7 @@ persistent = true
 ```
 
 ```toml
-[plugin_settings."noctalia/wallhaven"]
+[plugin_settings."hyprbar/wallhaven"]
 browser_placement = "floating"
 browser_position = "bottom_left"
 ```
@@ -374,14 +374,14 @@ function onCloseClicked() panel.close() end
 From a widget or shortcut script, toggle a panel by its full entry id with `noctalia.togglePanel("author/plugin:panel")`. The same panel can also be opened, closed, or toggled externally over IPC:
 
 ```sh
-noctalia msg panel-toggle noctalia/example:panel
+hyprbar msg panel-toggle hyprbar/example:panel
 ```
 
-The reference implementation is the `panel` entry of the official `noctalia/example` plugin - a settings-style panel exercising every interactive control. `noctalia/wallhaven:browser` is a network-backed panel (thumbnail grid, filters, download + apply via `noctalia.wallpaperDirectory()` and `noctalia.setWallpaper()`).
+The reference implementation is the `panel` entry of the official `hyprbar/example` plugin - a settings-style panel exercising every interactive control. `hyprbar/wallhaven:browser` is a network-backed panel (thumbnail grid, filters, download + apply via `noctalia.wallpaperDirectory()` and `noctalia.setWallpaper()`).
 
 ## `layer.*` - declarative layer UI {#layer--declarative-layer-ui}
 
-A [`[[layer]]` entry](/noctalia/plugins/development/entries/#layer-surfaces) describes its UI with the same `ui.*` tree as a desktop widget or panel. Requires <PluginApiBadge feature="layer-entry" />.
+A [`[[layer]]` entry](/hyprbar/plugins/development/entries/#layer-surfaces) describes its UI with the same `ui.*` tree as a desktop widget or panel. Requires <PluginApiBadge feature="layer-entry" />.
 
 `render(tree)` · `setNeedsFrameTick(bool)` · `outputName()`
 
@@ -444,7 +444,7 @@ ui.colorPicker({
 
 ## Pixel streams
 
-`ui.pixelStream` shows live frames produced by a companion process the plugin runs, for example a phone screen mirror or a remote preview (requires <PluginApiBadge feature="pixel-stream" />). The companion owns capture, decoding, audio, and any device input; Noctalia only displays its pixels and reports what the user does over them. Frame data never passes through the plugin script.
+`ui.pixelStream` shows live frames produced by a companion process the plugin runs, for example a phone screen mirror or a remote preview (requires <PluginApiBadge feature="pixel-stream" />). The companion owns capture, decoding, audio, and any device input; Hyprbar only displays its pixels and reports what the user does over them. Frame data never passes through the plugin script.
 
 ```lua
 ui.pixelStream({
@@ -459,7 +459,7 @@ ui.pixelStream({
 })
 ```
 
-The frame is placed inside `width` × `height`; supply both. `fit` picks how it fills that box: `contain` (default) keeps the aspect ratio and letterboxes, `cover` keeps the aspect ratio and crops to fill, and `stretch` distorts to fill. `fit` requires <PluginApiBadge feature="pixel-stream-fit" />. Until the first frame arrives, and after `path` changes, the control is empty. When the companion disconnects, the last frame stays on screen and Noctalia reconnects every second.
+The frame is placed inside `width` × `height`; supply both. `fit` picks how it fills that box: `contain` (default) keeps the aspect ratio and letterboxes, `cover` keeps the aspect ratio and crops to fill, and `stretch` distorts to fill. `fit` requires <PluginApiBadge feature="pixel-stream-fit" />. Until the first frame arrives, and after `path` changes, the control is empty. When the companion disconnects, the last frame stays on screen and Hyprbar reconnects every second.
 
 **Pointer.** Positions are strings from `"0.0000"` to `"1.0000"`, relative to the whole frame (letterboxing excluded; with `cover`, the cropped parts are never reported) with `0,0` at the top-left.
 
@@ -476,20 +476,20 @@ The frame is placed inside `width` × `height`; supply both. `fit` picks how it 
 
 ### Companion protocol
 
-The companion listens on a filesystem Unix socket of type `SOCK_SEQPACKET` at `path`, ideally inside a directory only the user can access. Noctalia connects while the control exists, accepts only a peer running as the same user, and closes the connection when the control is removed. Noctalia does not start or stop the companion; manage it from the plugin, for example with the panel lifecycle callbacks.
+The companion listens on a filesystem Unix socket of type `SOCK_SEQPACKET` at `path`, ideally inside a directory only the user can access. Hyprbar connects while the control exists, accepts only a peer running as the same user, and closes the connection when the control is removed. Hyprbar does not start or stop the companion; manage it from the plugin, for example with the panel lifecycle callbacks.
 
 Every message is a sequence of little-endian unsigned 32-bit fields:
 
 | Direction            | Message   | Fields                 | Meaning                                                                                                                           |
 | -------------------- | --------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Noctalia → companion | `HELLO`   | `1`, version (`1`)     | First message on every connection. Close the connection if you do not speak this version.                                         |
-| Noctalia → companion | `REQUEST` | `2`, `0`               | Noctalia is ready for the next frame and no longer reads the buffer of the previous `FRAME`. The first `REQUEST` follows `HELLO`. |
-| companion → Noctalia | `BUFFER`  | `1`, id, width, height | Attaches shared buffer `id` (0 to 3). Carries exactly one file descriptor (`SCM_RIGHTS`).                                         |
-| companion → Noctalia | `FRAME`   | `2`, id                | Buffer `id` holds the frame to show. Only valid as the answer to a `REQUEST`.                                                     |
+| Hyprbar → companion | `HELLO`   | `1`, version (`1`)     | First message on every connection. Close the connection if you do not speak this version.                                         |
+| Hyprbar → companion | `REQUEST` | `2`, `0`               | Hyprbar is ready for the next frame and no longer reads the buffer of the previous `FRAME`. The first `REQUEST` follows `HELLO`. |
+| companion → Hyprbar | `BUFFER`  | `1`, id, width, height | Attaches shared buffer `id` (0 to 3). Carries exactly one file descriptor (`SCM_RIGHTS`).                                         |
+| companion → Hyprbar | `FRAME`   | `2`, id                | Buffer `id` holds the frame to show. Only valid as the answer to a `REQUEST`.                                                     |
 
 A buffer is a `memfd` holding `width × height` RGBA pixels, 4 bytes each (red, green, blue, alpha), rows top to bottom with no padding. It must be at least that large and sealed against shrinking (`MFD_ALLOW_SEALING`, then `F_ADD_SEALS` with `F_SEAL_SHRINK`). Width and height are 1 to 4096, at most 4,194,304 pixels. Pixels should be opaque (alpha 255). A buffer can be replaced by sending `BUFFER` with the same id again, which is how the frame size changes.
 
-There is at most one outstanding `REQUEST`. Answer it when a frame newer than the last one sent exists, and immediately on a new connection, so a reconnecting shell gets the current picture. Between sending `FRAME` for a buffer and receiving the next `REQUEST`, do not write to or replace that buffer; render into another one instead (two buffers are enough). Noctalia sends `REQUEST` after it has uploaded a frame for display, so the stream is paced by the shell and pauses while the control is not drawn: render only the latest frame and drop older ones rather than queueing them.
+There is at most one outstanding `REQUEST`. Answer it when a frame newer than the last one sent exists, and immediately on a new connection, so a reconnecting shell gets the current picture. Between sending `FRAME` for a buffer and receiving the next `REQUEST`, do not write to or replace that buffer; render into another one instead (two buffers are enough). Hyprbar sends `REQUEST` after it has uploaded a frame for display, so the stream is paced by the shell and pauses while the control is not drawn: render only the latest frame and drop older ones rather than queueing them.
 
 Any malformed or out-of-order message closes the connection, followed by a reconnect a second later.
 

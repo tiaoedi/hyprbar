@@ -47,7 +47,7 @@ int main() {
       calendar::selectedCalendarSourceIds(google, {"fr#holiday@group.v.calendar.google.com"})
       == Ids{"fr#holiday@group.v.calendar.google.com"}
   );
-  // Unticking in Noctalia starts from Google's ticks, not from every listed calendar.
+  // Unticking in Hyprbar starts from Google's ticks, not from every listed calendar.
   TEST_CHECK(
       calendar::setCalendarSourceChecked(google, {}, "team@group.calendar.google.com", false) == Ids{"me@example.com"}
   );

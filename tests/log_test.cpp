@@ -40,19 +40,19 @@ namespace {
 
   void readsLogLevelEnvironment() {
     setLogLevel(LogLevel::Info);
-    TEST_CHECK(setenv("NOCTALIA_LOG_LEVEL", "warn", 1) == 0);
+    TEST_CHECK(setenv("HYPRBAR_LOG_LEVEL", "warn", 1) == 0);
     initLogLevelFromEnvironment();
     TEST_CHECK(currentLogLevel() == LogLevel::Warn);
 
     setLogLevel(LogLevel::Error);
-    TEST_CHECK(setenv("NOCTALIA_LOG_LEVEL", "WRN", 1) == 0);
+    TEST_CHECK(setenv("HYPRBAR_LOG_LEVEL", "WRN", 1) == 0);
     initLogLevelFromEnvironment();
     TEST_CHECK(currentLogLevel() == LogLevel::Error);
-    unsetenv("NOCTALIA_LOG_LEVEL");
+    unsetenv("HYPRBAR_LOG_LEVEL");
   }
 
   void writesCappedLogLines() {
-    const auto cacheRoot = makeTempRoot("noctalia-log-cap");
+    const auto cacheRoot = makeTempRoot("hyprbar-log-cap");
     const bool cacheHomeSet = useCacheHome(cacheRoot);
     if (!cacheHomeSet) {
       std::filesystem::remove_all(cacheRoot);
@@ -62,7 +62,7 @@ namespace {
     initLogFile();
     logWarn("{}", std::string(10'000, 'x'));
 
-    const auto logPath = cacheRoot / "noctalia" / "noctalia.log";
+    const auto logPath = cacheRoot / "hyprbar" / "hyprbar.log";
     std::error_code ec;
     const auto size = std::filesystem::file_size(logPath, ec);
     const std::string log = readFile(logPath);
@@ -75,16 +75,16 @@ namespace {
   }
 
   void rotatesWhileRunning() {
-    const auto cacheRoot = makeTempRoot("noctalia-log-rotate");
+    const auto cacheRoot = makeTempRoot("hyprbar-log-rotate");
     const bool cacheHomeSet = useCacheHome(cacheRoot);
     if (!cacheHomeSet) {
       std::filesystem::remove_all(cacheRoot);
     }
     TEST_CHECK(cacheHomeSet);
-    const auto logDir = cacheRoot / "noctalia";
+    const auto logDir = cacheRoot / "hyprbar";
     std::filesystem::create_directories(logDir);
 
-    const auto logPath = logDir / "noctalia.log";
+    const auto logPath = logDir / "hyprbar.log";
     const std::size_t initialSize = kMaxLogBytes - 8;
     {
       std::ofstream out(logPath, std::ios::binary);
@@ -101,7 +101,7 @@ namespace {
     initLogFile();
     logWarn("rotate-now");
 
-    const auto backupPath = logDir / "noctalia.log.1";
+    const auto backupPath = logDir / "hyprbar.log.1";
     std::error_code ec;
     const auto backupSize = std::filesystem::file_size(backupPath, ec);
     const std::string currentLog = readFile(logPath);

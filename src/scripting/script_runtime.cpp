@@ -159,7 +159,7 @@ namespace scripting {
       }
       manager->addOrReplace(
           NotificationRequest{
-              .appName = "Noctalia",
+              .appName = "Hyprbar",
               .summary = effect.title,
               .body = effect.body,
               .urgency = effect.kind == ScriptSideEffectKind::NotifyError ? Urgency::Critical : Urgency::Normal,
@@ -1200,7 +1200,7 @@ namespace scripting {
       DeferredCall::callLater([name, reason = std::move(reason)] {
         const std::string bodyKey =
             reason == "timeouts" ? "plugins.auto-disabled.body-timeouts" : "plugins.auto-disabled.body-errors";
-        notify::error("Noctalia", i18n::tr("plugins.auto-disabled.title"), i18n::tr(bodyKey, "plugin", name));
+        notify::error("Hyprbar", i18n::tr("plugins.auto-disabled.title"), i18n::tr(bodyKey, "plugin", name));
       });
     }
 

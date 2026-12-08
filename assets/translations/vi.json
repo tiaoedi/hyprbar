@@ -595,7 +595,7 @@
       "hourly": {
         "summary": "{condition} / Mưa {precip}%",
         "tooltip": {
-          "condition": "Tình trạng ",
+          "condition": "Tình trạng",
           "humidity": "Độ ẩm",
           "rain": "Mưa",
           "wind": "Gió"
@@ -981,12 +981,12 @@
       "calendar-reminder-open": "Mở",
       "calendar-reminder-untitled": "Sự kiện không có tiêu đề",
       "calendar-reminder-with-location": "{when}\n{location}",
-      "config-migration-body": "Cấu hình cũ, bao gồm {path}, đang được chuyển đổi tạm thời trong bộ nhớ. Hãy cập nhật cấu hình gốc; Cài đặt và noctalia config validate sẽ hiển thị cấu hình thay thế cần dùng.",
+      "config-migration-body": "Cấu hình cũ, bao gồm {path}, đang được chuyển đổi tạm thời trong bộ nhớ. Hãy cập nhật cấu hình gốc; Cài đặt và hyprbar config validate sẽ hiển thị cấu hình thay thế cần dùng.",
       "config-migration-title": "Cần cập nhật cấu hình",
       "dbus-disabled": "Thông báo DBus đã tắt",
       "desktop-widgets-editor": "Trình chỉnh sửa tiện ích",
       "desktop-widgets-editor-enabled": "Trình chỉnh sửa tiện ích màn hình nền đang bật. Chuyển sang một không gian làm việc trống để xem Overlay trình chỉnh sửa.",
-      "greeter-sync": "Noctalia Màn hình chào",
+      "greeter-sync": "Màn hình chào",
       "greeter-sync-pending": "Đang chờ quyền quản trị viên để viết vào greeter.",
       "greeter-sync-pending-console": "Đang chờ quyền quản trị viên. Chấp thuận ở thông báo polkit, trong TTY hoặc chạy pkexec thủ công.",
       "greeter-sync-pending-legacy": "Đang đồng bộ hóa qua trình hỗ trợ xác thực cũ. Yêu cầu quyền phê duyệt của quản trị viên.",
@@ -996,7 +996,7 @@
       "greeter-sync-timeout": "Đồng bộ hóa màn hình chào vẫn đang chờ quyền phê duyệt của quản trị viên. Hãy kiểm tra TTY hoặc bảng điều khiển để tìm yêu cầu từ polkit, bật tác nhân polkit trong phần cài đặt Bảo mật hoặc tự chạy pkexec thủ công.",
       "greeter-sync-timeout-manual": "Đồng bộ hóa màn hình chào vẫn cần quyền phê duyệt của quản trị viên. Hãy chạy lệnh sau trong Terminal: pkexec noctalia-greeter-apply-appearance \"$XDG_RUNTIME_DIR/noctalia-greeter-sync\"",
       "greeter-sync-timeout-manual-pkexec": "Việc đồng bộ hóa màn hình chào vẫn cần được xác thực. Hãy chạy trong cửa sổ dòng lệnh: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
-      "keybind-app": "Noctalia",
+      "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Phím tắt này nhận một phím không kèm phím bổ trợ.",
       "keybind-invalid-printable": "Các phím ký tự (chữ cái, số, ký hiệu) cần một phím bổ trợ như Ctrl hoặc Alt.",
       "keybind-invalid-super": "Không thể dùng phím Super/Windows trong các phím tắt của shell.",
@@ -1077,7 +1077,7 @@
     },
     "enable-failed": {
       "body-error": "{plugin}: {error}",
-      "body-incompatible": "{plugin} yêu cầu Noctalia phiên bản {version} trở lên.",
+      "body-incompatible": "{plugin} yêu cầu Hyprbar phiên bản {version} trở lên.",
       "body-timeout": "{plugin} mất quá nhiều thời gian để cài đặt.",
       "title": "Plugin chưa được bật"
     }
@@ -1386,7 +1386,7 @@
       },
       "reset-page": "Không thể đặt lại một số cài đặt.",
       "support-report": "Không thể lưu báo cáo hỗ trợ.",
-      "sync-greeter": "Không thể đồng bộ giao diện với Noctalia Greeter.",
+      "sync-greeter": "Không thể đồng bộ giao diện với Greeter.",
       "sync-greeter-timeout": "Quá trình đồng bộ màn hình chào vẫn đang chờ quyền phê duyệt của quản trị viên. Hãy kiểm tra TTY hoặc bảng điều khiển để tìm hộp thoại polkit, bật tác nhân polkit trong phần cài đặt Bảo mật hoặc tự chạy pkexec thủ công.",
       "sync-greeter-timeout-manual": "Đồng bộ hóa màn hình chào vẫn cần quyền phê duyệt của quản trị viên. Hãy chạy lệnh sau trong Terminal: pkexec noctalia-greeter-apply-appearance \"$XDG_RUNTIME_DIR/noctalia-greeter-sync\"",
       "sync-greeter-timeout-manual-pkexec": "Đồng bộ hóa màn hình chào vẫn cần được ủy quyền. Vui lòng mở terminal và chạy lệnh: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
@@ -1861,7 +1861,7 @@
         "deprecated": "đã lỗi thời",
         "empty": "Không tìm thấy plugin nào. Hãy thêm nguồn hoặc kiểm tra mạng của bạn.",
         "held-back": "phiên bản cũ",
-        "held-back-hint": "Phiên bản v{version} yêu cầu API plugin {required}, phiên bản Noctalia này chỉ hỗ trợ tới {current}. Vui lòng nâng cấp Noctalia để sử dụng.",
+        "held-back-hint": "Phiên bản v{version} yêu cầu API plugin {required}, phiên bản Hyprbar này chỉ hỗ trợ tới {current}. Vui lòng nâng cấp Hyprbar để sử dụng.",
         "incompatible-plugin-api": "API plugin không tương thích",
         "remove": "Loại bỏ plugin",
         "requires": "Cần: {dependencies}",
@@ -1894,8 +1894,8 @@
         },
         "kind-label": "Loại",
         "location-label": "Vị trí",
-        "location-placeholder-git": "https://github.com/me/noctalia-plugins",
-        "location-placeholder-path": "~/dev/noctalia-plugins",
+        "location-placeholder-git": "https://github.com/me/hyprbar-plugins",
+        "location-placeholder-path": "~/dev/hyprbar-plugins",
         "name-label": "Mã nguồn",
         "name-placeholder": "my-plugins",
         "precedence-hint": "Nguồn nằm thấp hơn sẽ ghi đè nguồn nằm cao hơn khi cả hai cung cấp cùng một plugin.",
@@ -1905,15 +1905,15 @@
         "update": "Cập nhật"
       },
       "store": {
-        "add": "Thêm vào Noctalia",
+        "add": "Thêm vào Hyprbar",
         "back-to-catalog": "Về lại danh mục plugin",
         "categories": "Danh mục",
         "category-all": "Tất cả",
         "empty": "Không tìm thấy plugin",
         "held-back": "Phiên bản cũ",
-        "held-back-hint": "Cài đặt phiên bản v{version} cho plugin API {resolved}. Phiên bản mới nhất v{latest} cần plugin API {latestRequired}, phiên bản Noctalia này chỉ hỗ trợ tới {current}.",
+        "held-back-hint": "Cài đặt phiên bản v{version} cho plugin API {resolved}. Phiên bản mới nhất v{latest} cần plugin API {latestRequired}, phiên bản Hyprbar này chỉ hỗ trợ tới {current}.",
         "incompatible": "Không tương thích",
-        "incompatible-hint": "Yêu cầu plugin API {required}, phiên bản Noctalia này chỉ hỗ trợ từ {oldest} cho tới {current}.",
+        "incompatible-hint": "Yêu cầu plugin API {required}, phiên bản Hyprbar này chỉ hỗ trợ từ {oldest} cho tới {current}.",
         "installed": "Đã cài đặt",
         "loading": "Đang tải danh mục...",
         "no-readme": "Không có mô tả",
@@ -1965,7 +1965,7 @@
           "label": "Màu biểu tượng ứng dụng"
         },
         "app-icon-colorize": {
-          "description": "Đổi màu biểu tượng ứng dụng trên toàn bộ Noctalia để phù hợp với bảng màu đang hoạt động",
+          "description": "Đổi màu biểu tượng ứng dụng trên toàn bộ Hyprbar để phù hợp với bảng màu đang hoạt động",
           "label": "Tô màu biểu tượng ứng dụng"
         },
         "builtin-palette": {
@@ -1990,7 +1990,7 @@
           "label": "Độ bo góc"
         },
         "custom-palette": {
-          "description": "Chọn bảng màu từ ~/.config/noctalia/palettes/",
+          "description": "Chọn bảng màu từ ~/.config/hyprbar/palettes/",
           "label": "Bảng màu tùy chỉnh",
           "search-placeholder": "Tìm kiếm bảng màu tùy chỉnh..."
         },
@@ -2043,7 +2043,7 @@
           "label": "Đen thuần"
         },
         "shell-theme-mode": {
-          "description": "Cố định chế độ sáng hoặc tối riêng của Noctalia; Theo dõi sẽ đồng bộ chế độ này với Chế độ giao diện",
+          "description": "Cố định chế độ sáng hoặc tối riêng của Hyprbar; Theo dõi sẽ đồng bộ chế độ này với Chế độ giao diện",
           "label": "Chế độ giao diện shell"
         },
         "show-close-buttons": {
@@ -2505,7 +2505,7 @@
             "label": "Khi tắt máy"
           },
           "started": {
-            "description": "Lệnh để chạy sau khi Noctalia khởi động",
+            "description": "Lệnh để chạy sau khi Hyprbar khởi động",
             "label": "Khi khởi động"
           },
           "theme-mode-changed": {
@@ -2685,7 +2685,7 @@
           "label": "Vị trí màn hình"
         },
         "scale": {
-          "description": "Điều chỉnh kích thước các Toast thông báo theo tỷ lệ giao diện người dùng của Noctalia",
+          "description": "Điều chỉnh kích thước các Toast thông báo theo tỷ lệ giao diện người dùng của Hyprbar",
           "label": "Kích thước"
         },
         "show-actions": {
@@ -3112,7 +3112,7 @@
           "label": "Lệnh cấp quyền cho đồng bộ màn hình chào"
         },
         "launch-apps-as-systemd-services": {
-          "description": "Khởi chạy ứng dụng trong các dịch vụ systemd riêng biệt để chúng không chia sẻ cgroup của Noctalia",
+          "description": "Khởi chạy ứng dụng trong các dịch vụ systemd riêng biệt để chúng không chia sẻ cgroup của Hyprbar",
           "label": "Khởi chạy ứng dụng dưới dạng dịch vụ systemd"
         },
         "launch-apps-custom-command": {
@@ -3210,7 +3210,7 @@
           "label": "Vị trí dọc"
         },
         "osd-scale": {
-          "description": "Điều chỉnh tỷ lệ các OSD pop-up theo tỷ lệ giao diện người dùng của Noctalia (1.0 sẽ giữ kích thước mặc định)",
+          "description": "Điều chỉnh tỷ lệ các OSD pop-up theo tỷ lệ giao diện người dùng của Hyprbar (1.0 sẽ giữ kích thước mặc định)",
           "label": "Tỷ lệ"
         },
         "password-style": {
@@ -3281,15 +3281,15 @@
         },
         "sync-greeter": {
           "button": "Đồng bộ ngay",
-          "description": "Sao chép hình nền và màu sắc hiện tại vào Noctalia Greeter (yêu cầu sự chấp thuận của quản trị viên)",
-          "label": "Trình chào mừng Noctalia"
+          "description": "Sao chép hình nền và màu sắc hiện tại vào Greeter (yêu cầu sự chấp thuận của quản trị viên)",
+          "label": "Trình chào mừng"
         },
         "telemetry": {
           "description": "Gửi một ping khởi động nhỏ, ẩn danh với phiên bản, OS, trình tổng hợp, độ phân giải màn hình, RAM và tỉ lệ UI",
           "label": "Ping khởi động ẩn danh"
         },
         "time-format": {
-          "description": "Định dạng thời gian mặc định cho giao diện Noctalia khi không có cài đặt riêng",
+          "description": "Định dạng thời gian mặc định cho giao diện Hyprbar khi không có cài đặt riêng",
           "label": "Định dạng thời gian"
         }
       },
@@ -3299,7 +3299,7 @@
           "label": "{device} Ngưỡng cảnh báo"
         },
         "battery-warning-threshold": {
-          "description": "Mức phần trăm pin hệ thống mà khi đạt đến hoặc thấp hơn, Noctalia sẽ gửi thông báo pin yếu và các Widget pin sẽ hiển thị màu cảnh báo; đặt 0 để tắt.",
+          "description": "Mức phần trăm pin hệ thống mà khi đạt đến hoặc thấp hơn, Hyprbar sẽ gửi thông báo pin yếu và các Widget pin sẽ hiển thị màu cảnh báo; đặt 0 để tắt.",
           "label": "Ngưỡng cảnh báo pin"
         }
       },
@@ -3996,7 +3996,7 @@
     "window": {
       "export-config": "Xuất cấu hình…",
       "export-config-saved": "Xuất cấu hình đã lưu.",
-      "native-title": "Cài đặt Noctalia",
+      "native-title": "Cài đặt Hyprbar",
       "no-results": "Không tìm thấy cài đặt nào",
       "no-results-hint": "Thử một tên cài đặt hoặc khóa cấu hình khác.",
       "reset-page": "Đặt lại trang",
@@ -4017,7 +4017,7 @@
     "no-wallpaper-selected": "Chưa chọn hình nền",
     "select-wallpaper": "Chọn hình nền",
     "subtitle": "Một vài lựa chọn nhanh để bạn bắt đầu.",
-    "title": "Chào mừng đến với Noctalia",
+    "title": "Chào mừng đến với Hyprbar",
     "wallpaper": "Hình nền",
     "wallpaper-scheme": "Chế độ hình nền"
   },

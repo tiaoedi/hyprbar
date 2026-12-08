@@ -26,14 +26,14 @@ namespace {
 
 int main() {
   ::umask(022);
-  char templ[] = "/tmp/noctalia_plugin_file_privacy_XXXXXX";
+  char templ[] = "/tmp/hyprbar_plugin_file_privacy_XXXXXX";
   const char* made = ::mkdtemp(templ);
   TEST_CHECK(made != nullptr);
   const fs::path root(made);
-  ::setenv("NOCTALIA_STATE_HOME", root.c_str(), 1);
+  ::setenv("HYPRBAR_STATE_HOME", root.c_str(), 1);
 
   // A data dir left world-readable by an older release must be tightened.
-  const fs::path dataDir = root / "noctalia" / "plugins" / "data" / "test" / "plugin";
+  const fs::path dataDir = root / "hyprbar" / "plugins" / "data" / "test" / "plugin";
   fs::create_directories(dataDir);
   fs::permissions(dataDir, fs::perms(0755), fs::perm_options::replace);
   const fs::path shared = root / "shared.txt";

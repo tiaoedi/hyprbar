@@ -31,10 +31,10 @@ namespace noctalia::theme {
 
     constexpr Logger kLog("community_templates");
     constexpr std::string_view kCatalogUrl = "https://api.noctalia.dev/templates";
-    constexpr std::string_view kCacheMetadataFilename = ".noctalia-cache.json";
+    constexpr std::string_view kCacheMetadataFilename = ".hyprbar-cache.json";
 
     std::string templateReadmeUrl(std::string_view id) {
-      return std::format("https://github.com/noctalia-dev/community-templates/blob/main/{}/README.md", id);
+      return std::format("https://github.com/hyprbar-dev/community-templates/blob/main/{}/README.md", id);
     }
 
     struct CommunityTemplateFile {
@@ -983,7 +983,7 @@ namespace noctalia::theme {
     if (!state.empty()) {
       return std::filesystem::path(state) / "community-templates";
     }
-    return std::filesystem::path("/tmp") / "noctalia" / "community-templates";
+    return std::filesystem::path("/tmp") / "hyprbar" / "community-templates";
   }
 
   std::filesystem::path communityTemplateDir(std::string_view id) {

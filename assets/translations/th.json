@@ -1147,8 +1147,8 @@
         },
         "kind-label": "ประเภท",
         "location-label": "ตำแหน่ง",
-        "location-placeholder-git": "https://github.com/me/noctalia-plugins",
-        "location-placeholder-path": "~/dev/noctalia-plugins",
+        "location-placeholder-git": "https://github.com/me/hyprbar-plugins",
+        "location-placeholder-path": "~/dev/hyprbar-plugins",
         "name-label": "ID แหล่งที่มา",
         "name-placeholder": "ปลั๊กอินของฉัน",
         "remove": "นำแหล่งที่มาออก",
@@ -1157,7 +1157,7 @@
         "update": "อัปเดตแหล่งที่มา"
       },
       "store": {
-        "add": "เพิ่มไปยัง Noctalia",
+        "add": "เพิ่มไปยัง Hyprbar",
         "categories": "หมวดหมู่",
         "category-all": "ทั้งหมด",
         "empty": "ไม่พบปลั๊กอิน",
@@ -1176,7 +1176,7 @@
           "label": "สีไอคอนแอป"
         },
         "custom-palette": {
-          "description": "เลือกชุดสีจาก ~/.config/noctalia/palettes/",
+          "description": "เลือกชุดสีจาก ~/.config/hyprbar/palettes/",
           "label": "ชุดสีที่กำหนดเอง",
           "search-placeholder": "ค้นหาชุดสีที่กำหนดเอง…"
         },

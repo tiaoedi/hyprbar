@@ -5,7 +5,7 @@ sidebar:
   order: 11
 ---
 
-`[shell.screenshot]` is the output policy for every capture, shared by the screenshot bar widget and the IPC commands. For capture commands and per-call overrides, see [Screenshots IPC](/noctalia/ipc/media-and-ui/#screenshots).
+`[shell.screenshot]` is the output policy for every capture, shared by the screenshot bar widget and the IPC commands. For capture commands and per-call overrides, see [Screenshots IPC](/hyprbar/ipc/media-and-ui/#screenshots).
 
 ```toml
 # Save as WebP and open the editor first
@@ -35,7 +35,7 @@ pipe_command       = ""     # e.g. "swappy -f -"
 | -------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `save_to_file`       | `true`  | Write captures to `directory`.                                                                                          |
 | `directory`          | `""`    | Output folder. Empty uses `XDG_PICTURES_DIR` (or `user-dirs.dirs`), then `~/Pictures`. Accepts `~`.                     |
-| `filename_pattern`   | `""`    | [strftime](/noctalia/configuration/date-format-tokens/) pattern without extension. Empty is `screenshot_%Y%m%d_%H%M%S`. |
+| `filename_pattern`   | `""`    | [strftime](/hyprbar/configuration/date-format-tokens/) pattern without extension. Empty is `screenshot_%Y%m%d_%H%M%S`. |
 | `append_mode_suffix` | `true`  | Append `-region`, `-annotated`, `-window` or `-desktop` to the name.                                                    |
 | `format`             | `"png"` | Saved file format: `png`, `jpeg`, `webp` or `jxl`, with the matching extension.                                         |
 | `quality`            | `90`    | `1` to `100` for JPEG, WebP and JPEG XL; ignored for PNG. `100` is lossless for WebP and JPEG XL; JPEG is always lossy. |
@@ -47,7 +47,7 @@ pipe_command       = ""     # e.g. "swappy -f -"
 - An existing file gets a numeric suffix (`-1`, `-2`, …) before any mode suffix.
 - `format` only affects the saved file; the clipboard and the pipe always get PNG.
 - JPEG drops transparency. WebP is limited to 16383 pixels per side, which a capture of several large monitors can exceed.
-- While `pipe_command` runs, `NOCTALIA_SCREENSHOT_PATH` holds the generated file path. With `save_to_file = true` the file is written first; otherwise the path is still usable as a target, as in `satty -f - -o "$NOCTALIA_SCREENSHOT_PATH"`.
+- While `pipe_command` runs, `HYPRBAR_SCREENSHOT_PATH` holds the generated file path. With `save_to_file = true` the file is written first; otherwise the path is still usable as a target, as in `satty -f - -o "$HYPRBAR_SCREENSHOT_PATH"`.
 - **Save Folder**, **Filename Pattern** and **File Format** also apply to the editor's **Save** button, even when automatic saving is off.
 
 ## Region selection
@@ -85,4 +85,4 @@ Settings → Screenshot → Annotation holds these.
 - **Capture new region** (**Ctrl+R**), under **Capture again**, discards the edit and starts a fresh region capture that reopens in the editor, even with `annotate = false`. Cancelling the picker closes the capture.
 - **Capture window** (**Ctrl+W**), in the same popover, captures the window that was focused when the editor opened. If that window is gone, the editor stays open and reports an error.
 - **Backdrop** places the capture on a padded backdrop with gradient, angle, padding, corner radius and shadow controls. **Done**, **Copy** and **Save** include it; it wraps a cropped result, and turning it on for a huge capture can push the preview off screen.
-- `noctalia msg annotate <path>` opens an image from disk in the editor. **Done** applies the output policy and **Save** writes a new file; the source is never overwritten. `screenshot-annotate` also opens the editor.
+- `hyprbar msg annotate <path>` opens an image from disk in the editor. **Done** applies the output policy and **Save** writes a new file; the source is never overwritten. `screenshot-annotate` also opens the editor.

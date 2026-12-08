@@ -11,7 +11,7 @@ namespace scripting::plugin_paths {
   std::string pluginSourcesDir();
   // Exported runtime files for enabled git-source plugins; path sources do not use it.
   std::string pluginMaterializedDir();
-  // Persistent per-plugin data directory. Survives plugin updates and honors NOCTALIA_STATE_HOME.
+  // Persistent per-plugin data directory. Survives plugin updates and honors HYPRBAR_STATE_HOME.
   // Caller creates it. Empty if no state home resolves.
   std::string pluginDataDir(const std::string& pluginId);
 

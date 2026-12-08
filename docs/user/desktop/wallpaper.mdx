@@ -48,7 +48,7 @@ directory_dark = "/home/user/Wallpapers/Vertical/Dark"
 
 `[wallpaper.monitor.<name>]` uses the same match rules as bar monitor overrides. It accepts `enabled`, `fill_color`, `directory`, `directory_light`, and `directory_dark`; directory keys apply only with `per_monitor_directories = true`.
 
-- With no wallpaper configured, Noctalia shows its bundled wallpaper. This fallback is never written to `settings.toml`, so a wallpaper declared later in `~/.config/noctalia/*.toml` still applies.
+- With no wallpaper configured, Hyprbar shows its bundled wallpaper. This fallback is never written to `settings.toml`, so a wallpaper declared later in `~/.config/hyprbar/*.toml` still applies.
 - The picker shows thumbnails from the resolved folder and highlights the wallpaper on the selected monitor. In the **ALL** view it highlights the default wallpaper.
 - Selecting a monitor in the picker toolbar switches to that monitor's resolved folder, falling back to the global one.
 - Clicking a tile writes the path to `settings.toml` and applies it. With **ALL** selected, it applies to every monitor.
@@ -149,7 +149,7 @@ wallpaper_scheme = "m3-content"
 path = "color:#1a1a2e"
 theme_mode = "dark"
 palette_source = "builtin"
-builtin_palette = "Noctalia"
+builtin_palette = "Hyprbar"
 ```
 
 | Key                | Description                                                           |
@@ -160,7 +160,7 @@ builtin_palette = "Noctalia"
 | `wallpaper_scheme` | Scheme when `palette_source = "wallpaper"`, for example `m3-content`. |
 | `builtin_palette`  | Palette name when `palette_source = "builtin"`.                       |
 
-- Image paths may start with `~/` and use `$NAME` or `${NAME}` from Noctalia's environment; unset variables expand to nothing.
+- Image paths may start with `~/` and use `$NAME` or `${NAME}` from Hyprbar's environment; unset variables expand to nothing.
 - `XDG_PICTURES_DIR` is usually not exported, so prefer `~/Pictures/...` unless you set it yourself as an absolute path.
 - Paths expand at load and stay as written when the panel saves; images starred in the panel are saved with absolute paths.
 - The **Theme** and **Colors** row under the toolbar sets a live global theme override when no favorite is selected. With a favorite selected, it updates that favorite's preset and re-applies it.
@@ -189,7 +189,7 @@ To show it in niri's overview, add a layer rule to your niri config:
 
 ```kdl
 layer-rule {
-    match namespace="^noctalia-backdrop"
+    match namespace="^hyprbar-backdrop"
     place-within-backdrop true
 }
 ```

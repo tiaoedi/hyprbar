@@ -8,7 +8,7 @@
 #include <type_traits>
 
 #ifdef NDEBUG
-#error "Noctalia test targets must be compiled without NDEBUG"
+#error "Hyprbar test targets must be compiled without NDEBUG"
 #endif
 
 namespace noctalia::test {

@@ -1,11 +1,11 @@
 ---
 title: Shell keybinds
-description: Keyboard actions for navigating and confirming inside Noctalia panels, and how to record them in Settings.
+description: Keyboard actions for navigating and confirming inside Hyprbar panels, and how to record them in Settings.
 sidebar:
   order: 5
 ---
 
-`[keybinds]` sets the keys Noctalia uses inside its own surfaces: panels, Settings, Control Center, the session menu and screenshot selection. Edit them in **Settings → Shell → Keybinds**.
+`[keybinds]` sets the keys Hyprbar uses inside its own surfaces: panels, Settings, Control Center, the session menu and screenshot selection. Edit them in **Settings → Shell → Keybinds**.
 
 ```toml
 # Default shell keybinds
@@ -66,4 +66,4 @@ On split-pane surfaces (Settings and Control Center):
 - Pressing **Super / Windows** cancels the recording and shows a toast, since compositor keys can't be bound.
 - The **×** next to a chord removes it. Removing every chord restores the built-in default.
 - After a change, **Override** and **Reset** appear below that action.
-- Recorded chords are saved as `ctrl+shift+Return`-style strings under `[keybinds]` in `~/.local/state/noctalia/settings.toml`, with the same parsing rules as hand-written config.
+- Recorded chords are saved as `ctrl+shift+Return`-style strings under `[keybinds]` in `~/.local/state/hyprbar/settings.toml`, with the same parsing rules as hand-written config.

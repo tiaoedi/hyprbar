@@ -2750,7 +2750,7 @@ int main() {
 
   // Dropping a style prop on a later render resets it to the ui.* default
   // instead of keeping the previous section's styling on the retained node
-  // (noctalia-dev/noctalia#5100): an error box disappears and the next
+  // (hyprbar-dev/hyprbar#5100): an error box disappears and the next
   // section of the same kind takes its place, unstyled.
   {
     ui::UiTreeReconciler reconciler;

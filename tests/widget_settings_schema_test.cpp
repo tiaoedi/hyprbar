@@ -1,7 +1,7 @@
 // The validator and the settings GUI must agree on which keys a plugin widget accepts.
 // Generic bar-widget settings (scale, color, anchor, capsule_*, ...) are applied to plugin
 // widgets at runtime and written by the GUI, so the validator schema has to list them too,
-// or `noctalia config validate` warns "unknown setting" about its own output.
+// or `hyprbar config validate` warns "unknown setting" about its own output.
 #include "scripting/plugin_registry.h"
 #include "shell/settings/widget_settings_registry.h"
 #include "tests/test_check.h"
@@ -17,7 +17,7 @@
 namespace {
 
   std::filesystem::path makeTempDir() {
-    std::string pattern = (std::filesystem::temp_directory_path() / "noctalia-widget-schema-XXXXXX").string();
+    std::string pattern = (std::filesystem::temp_directory_path() / "hyprbar-widget-schema-XXXXXX").string();
     std::vector<char> buffer(pattern.begin(), pattern.end());
     buffer.push_back('\0');
     char* result = ::mkdtemp(buffer.data());

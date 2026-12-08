@@ -1,6 +1,6 @@
 [Unit]
-Description=Noctalia Wayland shell
-Documentation=https://github.com/noctalia-dev/noctalia
+Description=Hyprbar Wayland shell
+Documentation=https://github.com/hyprbar-dev/hyprbar
 PartOf=graphical-session.target
 Before=graphical-session.target
 
@@ -13,7 +13,7 @@ After=wayland-session-waitenv.service
 
 [Service]
 Type=notify
-ExecStart=@NOCTALIA_EXECUTABLE@
+ExecStart=@HYPRBAR_EXECUTABLE@
 Restart=on-failure
 
 [Install]

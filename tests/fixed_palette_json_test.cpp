@@ -17,7 +17,7 @@ namespace {
   class TempDir {
   public:
     TempDir() {
-      std::string pattern = (std::filesystem::temp_directory_path() / "noctalia-fixed-palette-json-XXXXXX").string();
+      std::string pattern = (std::filesystem::temp_directory_path() / "hyprbar-fixed-palette-json-XXXXXX").string();
       std::array<char, 4096> buffer{};
       TEST_CHECK(pattern.size() < buffer.size());
       std::ranges::copy(pattern, buffer.begin());

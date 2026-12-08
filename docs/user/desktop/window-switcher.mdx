@@ -5,7 +5,7 @@ sidebar:
   order: 12
 ---
 
-The window switcher is an Alt+Tab-style overlay. Bind a compositor shortcut to `noctalia msg window-switcher` (see [Window switcher IPC](/noctalia/ipc/shell/#window-switcher)) and configure it under `[shell.window_switcher]`.
+The window switcher is an Alt+Tab-style overlay. Bind a compositor shortcut to `hyprbar msg window-switcher` (see [Window switcher IPC](/hyprbar/ipc/shell/#window-switcher)) and configure it under `[shell.window_switcher]`.
 
 ```toml
 # Grid switcher, most recently used first
@@ -25,7 +25,7 @@ mru   = true
 | `show_app_icon`          | `true`       | Show app icons over previews. Also used as card content on compositors without window capture.     |
 | `show_all_outputs`       | `true`       | `false` lists only windows on the monitor where the switcher opens.                                |
 | `current_workspace_only` | `false`      | List only windows of the workspace shown on each monitor.                                          |
-| `colorize_icons`         | `false`      | Tint app icons with [`app_icon_color`](/noctalia/configuration/appearance/#app-icon-colorization). |
+| `colorize_icons`         | `false`      | Tint app icons with [`app_icon_color`](/hyprbar/configuration/appearance/#app-icon-colorization). |
 
 | Style      | Layout                                                                                                                                           |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -43,7 +43,7 @@ mru   = true
 
 - Minimised windows are tracked automatically on Umbriel, KDE Plasma, labwc and other compositors with `wlr-foreign-toplevel-management`.
 - The switcher keeps them selectable, marked with a dash and a **Minimised** status when captions are on. Selecting one restores and focuses it.
-- Minimise actions in the [taskbar](/noctalia/bar/widgets/taskbar/) and [dock](/noctalia/dock/#window-actions-and-minimise-state) need no setup. A single-window icon minimises the focused window, restores a minimised one, or focuses an unfocused one; multi-window icons cycle.
+- Minimise actions in the [taskbar](/hyprbar/bar/widgets/taskbar/) and [dock](/hyprbar/dock/#window-actions-and-minimise-state) need no setup. A single-window icon minimises the focused window, restores a minimised one, or focuses an unfocused one; multi-window icons cycle.
 - Minimised windows stay in window counts and keep their workspace occupied. Smart auto-hide bars and docks ignore them, so they stay visible after the last window is minimised.
 
 ## Hot corners

@@ -59,7 +59,7 @@ namespace scripting {
 
   private:
     // A service is reachable by IPC via the `all` target (it is a singleton with no
-    // output): `noctalia msg plugin <author/plugin:entry> all <event> [payload]`.
+    // output): `hyprbar msg plugin <author/plugin:entry> all <event> [payload]`.
     struct Service : public PluginIpcEndpoint {
       std::string entryId;
       std::filesystem::path sourcePath;

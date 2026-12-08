@@ -983,22 +983,22 @@
       "calendar-reminder-open": "Öppna",
       "calendar-reminder-untitled": "Namnlös händelse",
       "calendar-reminder-with-location": "{when}\n{location}",
-      "config-migration-body": "Uppdatera {path} i källfilen. Noctalia tillämpar ersättningen endast tillfälligt. Kör noctalia config validate för att lista alla nödvändiga ändringar.",
+      "config-migration-body": "Uppdatera {path} i källfilen. Hyprbar tillämpar ersättningen endast tillfälligt. Kör hyprbar config validate för att lista alla nödvändiga ändringar.",
       "config-migration-title": "Konfigurationen behöver uppdateras",
       "dbus-disabled": "DBus-aviseringar inaktiverade",
       "desktop-widgets-editor": "Widgetredigerare",
       "desktop-widgets-editor-enabled": "Redigeraren för skrivbordswidgetar är aktiv. Byt till en tom arbetsyta så att öppna fönster inte täcker redigeraren.",
-      "greeter-sync": "Noctalia Greeter",
+      "greeter-sync": "Hyprbar Greeter",
       "greeter-sync-pending": "Synkroniserar utseendet till inloggningsskärmen. Godkänn eventuell administratörsförfrågan; lösenordsfri auktorisering följer systemets policy.",
-      "greeter-sync-pending-console": "Synkroniserar utseendet till inloggningsskärmen. Godkänn vid behov polkit-förfrågan i Noctalia, på en TTY eller i en konsol.",
+      "greeter-sync-pending-console": "Synkroniserar utseendet till inloggningsskärmen. Godkänn vid behov polkit-förfrågan i Hyprbar, på en TTY eller i en konsol.",
       "greeter-sync-pending-legacy": "Synkroniserar via det äldre autentiserade hjälpverktyget. Administratörens godkännande krävs.",
-      "greeter-sync-pending-manual": "Filerna är förberedda för äldre autentiserad synkronisering. Kör hjälpverktyget med positionsargument i en terminal och behåll NOCTALIA_GREETER_STATE_DIR om du använder en egen sökväg, eller konfigurera shell.greeter_sync.privilege_command och synkronisera igen.",
+      "greeter-sync-pending-manual": "Filerna är förberedda för äldre autentiserad synkronisering. Kör hjälpverktyget med positionsargument i en terminal och behåll HYPRBAR_GREETER_STATE_DIR om du använder en egen sökväg, eller konfigurera shell.greeter_sync.privilege_command och synkronisera igen.",
       "greeter-sync-pending-manual-pkexec": "Synkroniserar utseendet till inloggningsskärmen. Om administratörsbehörighet krävs och ingen dialog visas, kör i en terminal: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\".",
       "greeter-sync-success": "Utseendet synkroniserat. Ändringarna gäller nästa inloggningsskärm.",
       "greeter-sync-timeout": "Synkroniseringen väntar fortfarande på auktorisering. Kontrollera en TTY eller konsol efter en polkit-förfrågan, aktivera polkit-agenten i säkerhetsinställningarna eller kör pkexec manuellt.",
-      "greeter-sync-timeout-manual": "Äldre autentiserad synkronisering behöver fortfarande administratörens godkännande. Kör hjälpverktyget med positionsargument i en terminal och behåll NOCTALIA_GREETER_STATE_DIR om du använder en egen sökväg.",
+      "greeter-sync-timeout-manual": "Äldre autentiserad synkronisering behöver fortfarande administratörens godkännande. Kör hjälpverktyget med positionsargument i en terminal och behåll HYPRBAR_GREETER_STATE_DIR om du använder en egen sökväg.",
       "greeter-sync-timeout-manual-pkexec": "Synkroniseringen behöver fortfarande auktorisering. Kör i en terminal: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
-      "keybind-app": "Noctalia",
+      "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Detta kortkommando tillåter en enda tangent utan modifierare.",
       "keybind-invalid-printable": "Skrivbara tangenter (bokstäver, siffror, symboler) kräver en modifierare som Ctrl eller Alt.",
       "keybind-invalid-super": "Super-/Windows-tangenten kan inte användas i skalets kortkommandon.",
@@ -1079,7 +1079,7 @@
     },
     "enable-failed": {
       "body-error": "{plugin}: {error}",
-      "body-incompatible": "{plugin} är avsett för insticksprograms-API {version}; denna Noctalia stöder API {oldest}–{current}.",
+      "body-incompatible": "{plugin} är avsett för insticksprograms-API {version}; denna Hyprbar stöder API {oldest}–{current}.",
       "body-timeout": "{plugin} tog för lång tid att installera.",
       "title": "Plugin inte aktivt"
     }
@@ -1388,9 +1388,9 @@
       },
       "reset-page": "Kunde inte återställa vissa inställningar.",
       "support-report": "Kunde inte spara supportrapporten.",
-      "sync-greeter": "Kunde inte synkronisera utseendet med Noctalia Greeter.",
+      "sync-greeter": "Kunde inte synkronisera utseendet med Hyprbar Greeter.",
       "sync-greeter-timeout": "Synkroniseringen väntar fortfarande på auktorisering. Kontrollera en TTY eller konsol efter en polkit-förfrågan, aktivera polkit-agenten i säkerhetsinställningarna eller kör pkexec manuellt.",
-      "sync-greeter-timeout-manual": "Äldre autentiserad synkronisering behöver fortfarande administratörens godkännande. Kör hjälpverktyget med positionsargument i en terminal och behåll NOCTALIA_GREETER_STATE_DIR om du använder en egen sökväg.",
+      "sync-greeter-timeout-manual": "Äldre autentiserad synkronisering behöver fortfarande administratörens godkännande. Kör hjälpverktyget med positionsargument i en terminal och behåll HYPRBAR_GREETER_STATE_DIR om du använder en egen sökväg.",
       "sync-greeter-timeout-manual-pkexec": "Synkroniseringen behöver fortfarande auktorisering. Kör i en terminal: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
       "widget": {
         "rename": "Kunde inte byta namn på den namngivna widgeten."
@@ -1863,7 +1863,7 @@
         "deprecated": "föråldrat",
         "empty": "Inga aktiverade insticksprogram.",
         "held-back": "äldre version",
-        "held-back-hint": "v{version} kräver insticksprograms-API {required}; den här versionen av Noctalia stöder upp till {current}. Uppgradera Noctalia för att få den.",
+        "held-back-hint": "v{version} kräver insticksprograms-API {required}; den här versionen av Hyprbar stöder upp till {current}. Uppgradera Hyprbar för att få den.",
         "incompatible-plugin-api": "inkompatibelt insticksprograms-API",
         "remove": "Ta bort insticksprogram",
         "requires": "Kräver: {dependencies}",
@@ -1896,8 +1896,8 @@
         },
         "kind-label": "Typ",
         "location-label": "Plats",
-        "location-placeholder-git": "https://github.com/me/noctalia-plugins",
-        "location-placeholder-path": "~/dev/noctalia-plugins",
+        "location-placeholder-git": "https://github.com/me/hyprbar-plugins",
+        "location-placeholder-path": "~/dev/hyprbar-plugins",
         "name-label": "Käll-ID",
         "name-placeholder": "mina-insticksprogram",
         "precedence-hint": "Källor längre ned åsidosätter källor högre upp när de erbjuder samma insticksprogram.",
@@ -1907,15 +1907,15 @@
         "update": "Uppdatera källa"
       },
       "store": {
-        "add": "Lägg till i Noctalia",
+        "add": "Lägg till i Hyprbar",
         "back-to-catalog": "Tillbaka till katalogen över insticksprogram",
         "categories": "Kategorier",
         "category-all": "Alla",
         "empty": "Inga insticksprogram hittades",
         "held-back": "Äldre version",
-        "held-back-hint": "Installerar v{version} för insticksprograms-API {resolved}. Senaste v{latest} kräver API {latestRequired}; denna Noctalia-version stöder upp till {current}.",
+        "held-back-hint": "Installerar v{version} för insticksprograms-API {resolved}. Senaste v{latest} kräver API {latestRequired}; denna Hyprbar-version stöder upp till {current}.",
         "incompatible": "Inkompatibelt",
-        "incompatible-hint": "Kräver insticksprograms-API {required}; denna Noctalia-version stöder {oldest}–{current}.",
+        "incompatible-hint": "Kräver insticksprograms-API {required}; denna Hyprbar-version stöder {oldest}–{current}.",
         "installed": "Installerat",
         "loading": "Läser in katalog…",
         "no-readme": "Ingen beskrivning tillgänglig.",
@@ -1992,7 +1992,7 @@
           "label": "Hörnens rundning"
         },
         "custom-palette": {
-          "description": "Välj en palett från ~/.config/noctalia/palettes/",
+          "description": "Välj en palett från ~/.config/hyprbar/palettes/",
           "label": "Anpassad färgskala",
           "search-placeholder": "Sök anpassade paletter…"
         },
@@ -2045,7 +2045,7 @@
           "label": "Äkta svart"
         },
         "shell-theme-mode": {
-          "description": "Lås Noctalias eget ljusa eller mörka läge; Följ synkroniserar med temaläget",
+          "description": "Lås Hyprbars eget ljusa eller mörka läge; Följ synkroniserar med temaläget",
           "label": "Skalets temaläge"
         },
         "show-close-buttons": {
@@ -2531,7 +2531,7 @@
             "label": "Vid avstängning"
           },
           "started": {
-            "description": "Kommando som körs efter att Noctalia startat",
+            "description": "Kommando som körs efter att Hyprbar startat",
             "label": "Vid start"
           },
           "theme-mode-changed": {
@@ -2539,7 +2539,7 @@
             "label": "När temaläget ändras"
           },
           "wallpaper-changed": {
-            "description": "Kommando som körs när bakgrundsbilden ändras; tillhandahåller NOCTALIA_WALLPAPER_PATH och NOCTALIA_WALLPAPER_CONNECTOR",
+            "description": "Kommando som körs när bakgrundsbilden ändras; tillhandahåller HYPRBAR_WALLPAPER_PATH och HYPRBAR_WALLPAPER_CONNECTOR",
             "label": "När bakgrundsbilden ändras"
           },
           "wifi-disabled": {
@@ -2986,7 +2986,7 @@
           "label": "Visa sessionsknapp"
         },
         "launcher-show-settings-button": {
-          "description": "Visa en genväg till Noctalias inställningar",
+          "description": "Visa en genväg till Hyprbars inställningar",
           "label": "Visa inställningsknapp"
         },
         "launcher-sort-by-usage": {
@@ -3520,9 +3520,9 @@
           "label": "Etiketter för tangentbordslayouter"
         },
         "launch-apps-as-systemd-services": {
-          "description": "Startar program i separata systemd-tjänster så att de inte delar Noctalias cgroup",
+          "description": "Startar program i separata systemd-tjänster så att de inte delar Hyprbars cgroup",
           "label": "Starta program som systemd-tjänster",
-          "requires-systemd-session": "Kräver att Noctalia körs som en systemd-användartjänst (uwsm eller en systemd-användarenhet)"
+          "requires-systemd-session": "Kräver att Hyprbar körs som en systemd-användartjänst (uwsm eller en systemd-användarenhet)"
         },
         "launch-apps-custom-command": {
           "description": "Omsluter program som startas från programstartaren, dockan och aktivitetsfältet; ersätter $CMD med originalkommandot",
@@ -3797,8 +3797,8 @@
         },
         "sync-greeter": {
           "button": "Synkronisera nu",
-          "description": "Kopiera aktuellt utseende och skärmarrangemang till Noctalia Greeter. Administratörsbehörighet efterfrågas om inte systemets policy tillåter lösenordsfri synkronisering för din användare.",
-          "label": "Noctalia Greeter"
+          "description": "Kopiera aktuellt utseende och skärmarrangemang till Hyprbar Greeter. Administratörsbehörighet efterfrågas om inte systemets policy tillåter lösenordsfri synkronisering för din användare.",
+          "label": "Hyprbar Greeter"
         },
         "telemetry": {
           "description": "Skicka en liten anonym startförfrågan med version, operativsystem, kompositor, skärmupplösningar, RAM och gränssnittsskala",
@@ -4191,7 +4191,7 @@
             "label": "Ange EasyEffects-profil"
           },
           "greeter-sync": {
-            "description": "Synkronisera bakgrundsbild, färger och skärmlayout till Noctalia Greeter",
+            "description": "Synkronisera bakgrundsbild, färger och skärmlayout till Hyprbar Greeter",
             "label": "Synkronisera inloggningsskärmens utseende"
           },
           "keyboard-backlight-down": {
@@ -4315,7 +4315,7 @@
             "label": "Utför senaste notisens åtgärd"
           },
           "notification-show": {
-            "description": "Visa en intern Noctalia-notis",
+            "description": "Visa en intern Hyprbar-notis",
             "label": "Visa en notis"
           },
           "osd-disable": {
@@ -4391,7 +4391,7 @@
             "label": "Öppna inställningar"
           },
           "settings-open-plugin": {
-            "description": "Öppna inställningsfönstret vid ett insticksprograms inställningar (t.ex. noctalia/notes)",
+            "description": "Öppna inställningsfönstret vid ett insticksprograms inställningar (t.ex. hyprbar/notes)",
             "label": "Öppna insticksprogramsinställningar"
           },
           "settings-open-widget": {
@@ -5345,8 +5345,8 @@
       "export-config": "Exportera konfiguration…",
       "export-config-saved": "Konfigurationsexport sparad.",
       "filter-overridden": "Åsidosatt",
-      "legacy-config-warning": "Föråldrad inställning: {issue}. Ändra denna post i källfilen; Noctalia tillämpar ersättningen endast tillfälligt. Kör noctalia config validate för att lista alla ändringar som krävs.",
-      "native-title": "Noctalia-inställningar",
+      "legacy-config-warning": "Föråldrad inställning: {issue}. Ändra denna post i källfilen; Hyprbar tillämpar ersättningen endast tillfälligt. Kör hyprbar config validate för att lista alla ändringar som krävs.",
+      "native-title": "Hyprbar-inställningar",
       "no-results": "Inga inställningar hittades",
       "no-results-hint": "Prova ett annat inställningsnamn eller en annan konfigurationsnyckel.",
       "offline-mode-notice": {
@@ -5382,7 +5382,7 @@
     "no-wallpaper-selected": "Ingen bakgrundsbild vald",
     "select-wallpaper": "Välj bakgrundsbild",
     "subtitle": "Några snabba val för att komma igång.",
-    "title": "Välkommen till Noctalia",
+    "title": "Välkommen till Hyprbar",
     "wallpaper": "Bakgrundsbild",
     "wallpaper-scheme": "Färgschema från bakgrundsbild"
   },

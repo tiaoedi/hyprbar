@@ -18,7 +18,7 @@
 namespace {
 
   std::filesystem::path makeTempDir() {
-    std::string pattern = (std::filesystem::temp_directory_path() / "noctalia-plugin-git-export-XXXXXX").string();
+    std::string pattern = (std::filesystem::temp_directory_path() / "hyprbar-plugin-git-export-XXXXXX").string();
     std::vector<char> buffer(pattern.begin(), pattern.end());
     buffer.push_back('\0');
     char* result = ::mkdtemp(buffer.data());
@@ -95,7 +95,7 @@ int main() {
 
   std::filesystem::create_directories(source);
   TEST_CHECK(runGit({"git", "-C", source.string(), "init", "-q"}));
-  TEST_CHECK(writeText(source / "clock/plugin.toml", "id = \"noctalia/clock\"\nversion = \"1.0.0\"\nplugin_api = 3\n"));
+  TEST_CHECK(writeText(source / "clock/plugin.toml", "id = \"hyprbar/clock\"\nversion = \"1.0.0\"\nplugin_api = 3\n"));
   TEST_CHECK(writeText(source / "clock/main.luau", "barWidget.setText(\"ok\")\n"));
   TEST_CHECK(runGit({"git", "-C", source.string(), "add", "clock/plugin.toml", "clock/main.luau"}));
   TEST_CHECK(runGit(
@@ -142,7 +142,7 @@ int main() {
   TEST_CHECK(writeText(
       source / "clock/plugin.toml",
       std::format(
-          "id = \"noctalia/clock\"\nversion = \"2.0.0\"\nplugin_api = {}\n", scripting::kCurrentPluginApiVersion + 1
+          "id = \"hyprbar/clock\"\nversion = \"2.0.0\"\nplugin_api = {}\n", scripting::kCurrentPluginApiVersion + 1
       )
   ));
   TEST_CHECK(runGit({"git", "-C", source.string(), "add", "clock/plugin.toml"}));

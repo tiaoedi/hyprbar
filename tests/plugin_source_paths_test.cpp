@@ -7,8 +7,8 @@
 #include <string>
 
 int main() {
-  ::setenv("NOCTALIA_STATE_HOME", "/tmp/noctalia-path-test-state", 1);
-  ::setenv("NOCTALIA_DATA_HOME", "/tmp/noctalia-path-test-data", 1);
+  ::setenv("HYPRBAR_STATE_HOME", "/tmp/hyprbar-path-test-state", 1);
+  ::setenv("HYPRBAR_DATA_HOME", "/tmp/hyprbar-path-test-data", 1);
 
   const PluginSourceConfig gitSource{
       .kind = PluginSourceKind::Git,
@@ -18,13 +18,13 @@ int main() {
   const PluginSourceConfig pathSource{
       .kind = PluginSourceKind::Path,
       .name = "dev",
-      .location = "~/dev/noctalia-plugins",
+      .location = "~/dev/hyprbar-plugins",
   };
 
-  const std::filesystem::path stateRoot = "/tmp/noctalia-path-test-state/noctalia";
+  const std::filesystem::path stateRoot = "/tmp/hyprbar-path-test-state/hyprbar";
   TEST_CHECK(
       scripting::plugin_paths::localSourceRoot()
-      == std::filesystem::path("/tmp/noctalia-path-test-data/noctalia/plugins")
+      == std::filesystem::path("/tmp/hyprbar-path-test-data/hyprbar/plugins")
   );
   TEST_CHECK(scripting::plugin_paths::sourceStorageRoot(gitSource) == stateRoot / "plugins/sources/official");
   TEST_CHECK(scripting::plugin_paths::gitRepoRoot(gitSource) == stateRoot / "plugins/sources/official/repo");
@@ -34,12 +34,12 @@ int main() {
   TEST_CHECK(isDefaultPluginSourceName("community"));
   TEST_CHECK(!isDefaultPluginSourceName("dev"));
   // Path source registry root expands the user path
-  TEST_CHECK(scripting::plugin_paths::registryRoot(pathSource).string().ends_with("/dev/noctalia-plugins"));
-  TEST_CHECK(scripting::plugin_paths::pathIsInside("/tmp/noctalia/a/b", "/tmp/noctalia"));
+  TEST_CHECK(scripting::plugin_paths::registryRoot(pathSource).string().ends_with("/dev/hyprbar-plugins"));
+  TEST_CHECK(scripting::plugin_paths::pathIsInside("/tmp/hyprbar/a/b", "/tmp/hyprbar"));
   // Parent path must not count as inside itself
-  TEST_CHECK(!scripting::plugin_paths::pathIsInside("/tmp/noctalia", "/tmp/noctalia"));
+  TEST_CHECK(!scripting::plugin_paths::pathIsInside("/tmp/hyprbar", "/tmp/hyprbar"));
   // Sibling prefix must not count as inside parent
-  TEST_CHECK(!scripting::plugin_paths::pathIsInside("/tmp/noctalia-other/a", "/tmp/noctalia"));
+  TEST_CHECK(!scripting::plugin_paths::pathIsInside("/tmp/hyprbar-other/a", "/tmp/hyprbar"));
 
   return 0;
 }

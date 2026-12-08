@@ -11,7 +11,7 @@ The calendar service syncs read-only events from online accounts or local calend
 - Google Calendar connects through a browser authorization flow.
 - Local vdir directories (such as vdirsyncer) are watched for changes.
 
-`[calendar]` covers account sync, duplicate merging, event date and time formats, and [event reminders](#reminders). Calendar-tab options such as the events card and ISO week numbers live under [`[control_center.calendar]`](/noctalia/control-center/#calendar).
+`[calendar]` covers account sync, duplicate merging, event date and time formats, and [event reminders](#reminders). Calendar-tab options such as the events card and ISO week numbers live under [`[control_center.calendar]`](/hyprbar/control-center/#calendar).
 
 Clicking an event with an `http` or `https` link opens it in your default browser:
 
@@ -35,12 +35,12 @@ Saving an account enables `[calendar]` automatically and writes a named table su
 - Google refresh tokens are stored in Secret Service; access tokens stay in memory only.
 - The last synced events are cached [encrypted](#event-cache-encryption).
 
-Account ids are local to Noctalia. Use lowercase letters, digits, and underscores only. Settings keeps an id fixed after creation so config and credential keys are never orphaned.
+Account ids are local to Hyprbar. Use lowercase letters, digits, and underscores only. Settings keeps an id fixed after creation so config and credential keys are never orphaned.
 
 To edit an account, open **Settings → Calendar → Accounts**.
 
 - Google accounts have the same name and color editor, plus **Save** and **Save and Connect**. Both save the editor values; **Save and Connect** then opens browser authorization.
-- Delete is offered only for accounts created in `settings.toml`. Accounts declared in `~/.config/noctalia/*.toml` are never removed by Settings.
+- Delete is offered only for accounts created in `settings.toml`. Accounts declared in `~/.config/hyprbar/*.toml` are never removed by Settings.
 
 ## Manual setup
 
@@ -72,7 +72,7 @@ server_url = "https://cloud.example.com/remote.php/dav/"
 username   = "me"
 calendars  = ["personal"]   # discovered collection ids
 credential_source = "file"
-password_file = "/run/agenix/noctalia-caldav"
+password_file = "/run/agenix/hyprbar-caldav"
 
 # Google Calendar (connect in Settings)
 [calendar.account.work_google]
@@ -147,7 +147,7 @@ Failed syncs are retried at the refresh interval, and the last synced events sta
 
 ## Reminders
 
-Noctalia can notify you before an event starts. Reminders come from the calendar itself (`VALARM` triggers on CalDAV, ICS, and vdir events; reminder overrides or calendar defaults on Google), with a fallback for events that carry none.
+Hyprbar can notify you before an event starts. Reminders come from the calendar itself (`VALARM` triggers on CalDAV, ICS, and vdir events; reminder overrides or calendar defaults on Google), with a fallback for events that carry none.
 
 ```toml
 # Event reminder defaults
@@ -178,25 +178,25 @@ Settings → Calendar → Reminders.
 ## Credential storage
 
 :::note
-Each CalDAV account has exactly one credential source, and Noctalia never falls back from one to the other.
+Each CalDAV account has exactly one credential source, and Hyprbar never falls back from one to the other.
 :::
 
 - `credential_source = "secret-service"` (default): enter the password in Settings. Needs a Secret Service provider in the login session, such as GNOME Keyring, KWallet, or KeePassXC. `libsecret` alone does not start a provider.
 - `credential_source = "file"`: requires an absolute `password_file`, read on every sync. One trailing LF or CRLF is ignored. Empty files, NUL bytes, non-regular files, and files over 64 KiB are rejected.
 - `password_file` is rejected unless `credential_source = "file"`, and file mode is rejected without an absolute `password_file`.
 
-File credentials work with agenix, sops-nix, and systemd credentials. Make the decrypted file readable by the user running Noctalia; Noctalia never edits or deletes it. Google refresh tokens always require Secret Service.
+File credentials work with agenix, sops-nix, and systemd credentials. Make the decrypted file readable by the user running Hyprbar; Hyprbar never edits or deletes it. Google refresh tokens always require Secret Service.
 
-CalDAV passwords and Google refresh tokens go to the Secret Service `default` collection, which must be unlocked at login. With several GNOME Keyring keyrings, a locked `default` is the usual cause of credentials locking after every reboot. See [Secret Service & keyrings](/noctalia/configuration/secret-service/) for the fix and automatic recovery.
+CalDAV passwords and Google refresh tokens go to the Secret Service `default` collection, which must be unlocked at login. With several GNOME Keyring keyrings, a locked `default` is the usual cause of credentials locking after every reboot. See [Secret Service & keyrings](/hyprbar/configuration/secret-service/) for the fix and automatic recovery.
 
-- If a matching credential stays locked after an unlock attempt, Noctalia sends one notification and marks the Google account as locked. Unlock the keyring and use **Retry**. Do not reconnect unless Settings says authorization is missing.
+- If a matching credential stays locked after an unlock attempt, Hyprbar sends one notification and marks the Google account as locked. Unlock the keyring and use **Retry**. Do not reconnect unless Settings says authorization is missing.
 - A Google account with no refresh token shows **Reconnect**.
 - A cache-key warning is about the event cache, not your Google authorization.
 
 ## Event cache encryption
 
 :::note
-Event titles, locations, names, and times are written only to the encrypted `$XDG_CACHE_HOME/noctalia/calendar/events.enc` cache, keyed from the shared storage master key.
+Event titles, locations, names, and times are written only to the encrypted `$XDG_CACHE_HOME/hyprbar/calendar/events.enc` cache, keyed from the shared storage master key.
 :::
 
 By default (`[storage].key_source = "secret-service"`) the master key lives in Secret Service. To use agenix, sops-nix, or another provisioner without a keyring, configure one file:
@@ -205,10 +205,10 @@ By default (`[storage].key_source = "secret-service"`) the master key lives in S
 # Read the storage master key from a file
 [storage]
 key_source = "file"
-key_file = "/run/agenix/noctalia-storage-key"
+key_file = "/run/agenix/hyprbar-storage-key"
 ```
 
-The file format and generation steps are under [Encrypted storage master key](/noctalia/configuration/general/#encrypted-storage-master-key).
+The file format and generation steps are under [Encrypted storage master key](/hyprbar/configuration/general/#encrypted-storage-master-key).
 
 - With no storage key, live sync continues but events are not read from or written to disk.
 - A missing or wrong key keeps the encrypted cache and shows a retry action in Settings.
@@ -217,7 +217,7 @@ The file format and generation steps are under [Encrypted storage master key](/n
 
 ## CalDAV setup
 
-Noctalia discovers calendars from an account or server root, so you do not need each calendar's collection URL.
+Hyprbar discovers calendars from an account or server root, so you do not need each calendar's collection URL.
 
 The account id is the last segment of the table name: `[calendar.account.personal_icloud]` has id `personal_icloud`. Use short ids with lowercase letters, digits, and underscores. It need not match your email or provider account.
 
@@ -245,7 +245,7 @@ provider   = "custom"
 server_url = "https://dav.example.com/"
 username   = "me"
 credential_source = "file"
-password_file    = "/run/agenix/noctalia-caldav"
+password_file    = "/run/agenix/hyprbar-caldav"
 client_cert_file = "~/pki/client.pem"
 client_key_file  = "~/pki/client.key"
 ```
@@ -299,17 +299,17 @@ Common failures:
 1. In Settings, choose **Google** and press **Save and Connect**. For manual TOML, add a table with `type = "google"`, enable the calendar, then edit the account in **Settings → Calendar → Accounts** and press **Save and Connect**.
 2. Approve Google's consent screen in the browser tab; the tab confirms completion.
 
-Tokens come from the Noctalia OAuth broker (`api.noctalia.dev`), so you need no Google Cloud project or client secret. Access is `calendar.readonly`.
+Tokens come from the Hyprbar OAuth broker (`api.noctalia.dev`), so you need no Google Cloud project or client secret. Access is `calendar.readonly`.
 
 :::note
 The account id is the last segment of the table name: `[calendar.account.work_google]` has id `work_google`. It must **not** be your Google email; the Google account is chosen during browser authorization.
 :::
 
 - If the account later shows as disconnected (revoked or expired), edit it and press **Save and Connect** again.
-- By default Noctalia syncs the calendars ticked in Google Calendar's sidebar. After the first sync, the account's **Calendars** list shows every calendar, starting from Google's ticks.
+- By default Hyprbar syncs the calendars ticked in Google Calendar's sidebar. After the first sync, the account's **Calendars** list shows every calendar, starting from Google's ticks.
 - Changing a toggle saves an explicit `calendars` list that ignores Google's sidebar; calendars added to Google later stay off until ticked. Matching Google's ticks again resets it to `[]`. The list refreshes on every sync.
 
-If Settings reports Secret Service unavailable, start a compatible provider in the same login session and use retry. Noctalia also reopens credentials on its own once the provider appears or unlocks; see [Secret Service & keyrings](/noctalia/configuration/secret-service/).
+If Settings reports Secret Service unavailable, start a compatible provider in the same login session and use retry. Hyprbar also reopens credentials on its own once the provider appears or unlocks; see [Secret Service & keyrings](/hyprbar/configuration/secret-service/).
 
 - Locked or denied: unlock the provider and retry.
 - A cancelled prompt is not treated as a missing credential; start the operation again when ready.
@@ -322,7 +322,7 @@ If Settings reports Secret Service unavailable, start a compatible provider in t
 
 - `webcal://` and `webcals://` are accepted as aliases for `https://`.
 - The URL must be public and return iCalendar data without credentials, not a login or error page.
-- When a fetch fails, Noctalia shows the event cache until the URL works again.
+- When a fetch fails, Hyprbar shows the event cache until the URL works again.
 
 ## Local directory (vdir / vdirsyncer)
 
@@ -338,7 +338,7 @@ path      = "~/.local/share/calendars"
 calendars = [] # empty = all discovered collections
 ```
 
-Noctalia searches the tree up to 5 levels deep for collections and reads their metadata:
+Hyprbar searches the tree up to 5 levels deep for collections and reads their metadata:
 
 - **Display name**: the `displayname` file, the `X-WR-CALNAME` header in `.ics` files, or the directory name.
 - **Color**: the `color` file (hex).

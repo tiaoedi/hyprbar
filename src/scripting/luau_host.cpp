@@ -62,10 +62,10 @@
 
 namespace {
   Logger kLog{"luau"};
-  constexpr const char* kHostKey = "__noctalia_host";
+  constexpr const char* kHostKey = "__hyprbar_host";
   // Field on a module environment's metatable holding the module's own directory.
   // Not reachable through the environment table itself, and the metatable is frozen.
-  constexpr const char* kModuleDirKey = "__noctalia_moduledir";
+  constexpr const char* kModuleDirKey = "__hyprbar_moduledir";
   constexpr auto kDefaultCommandTimeout = std::chrono::milliseconds(5000);
   constexpr auto kMinCommandTimeout = std::chrono::milliseconds(50);
   constexpr auto kMaxCommandTimeout = std::chrono::milliseconds(60000);
@@ -948,7 +948,7 @@ namespace {
     if (auto* host = hostForState(L)) {
       host->scriptNotifyInfo(title, body, std::move(actions));
     } else {
-      notify::info("Noctalia", title, body);
+      notify::info("Hyprbar", title, body);
     }
     return 0;
   }
@@ -960,7 +960,7 @@ namespace {
     if (auto* host = hostForState(L)) {
       host->scriptNotifyError(title, body, std::move(actions));
     } else {
-      notify::error("Noctalia", title, body);
+      notify::error("Hyprbar", title, body);
     }
     return 0;
   }
@@ -1989,7 +1989,7 @@ namespace {
     return 0;
   }
 
-  const luaL_Reg kNoctaliaStateLib[] = {
+  const luaL_Reg kHyprbarStateLib[] = {
       {"set", luau_state_set},
       {"get", luau_state_get},
       {"watch", luau_state_watch},
@@ -2036,7 +2036,7 @@ namespace {
     return 1;
   }
 
-  const luaL_Reg kNoctaliaIdleLib[] = {
+  const luaL_Reg kHyprbarIdleLib[] = {
       {"watch", luau_idle_watch},
       {"unwatch", luau_idle_unwatch},
       {nullptr, nullptr},
@@ -2135,7 +2135,7 @@ namespace {
     return 1;
   }
 
-  const luaL_Reg kNoctaliaNightLightLib[] = {
+  const luaL_Reg kHyprbarNightLightLib[] = {
       {"state", luau_nightlight_state},
       {"setEnabled", luau_nightlight_setEnabled},
       {"toggle", luau_nightlight_toggle},
@@ -2186,7 +2186,7 @@ namespace {
     return 1;
   }
 
-  const luaL_Reg kNoctaliaUmbrielLib[] = {
+  const luaL_Reg kHyprbarUmbrielLib[] = {
       {"action", luau_umbriel_action},
       {nullptr, nullptr},
   };
@@ -2268,7 +2268,7 @@ namespace {
     return 1;
   }
 
-  const luaL_Reg kNoctaliaCompositorLib[] = {
+  const luaL_Reg kHyprbarCompositorLib[] = {
       {"name", luau_compositor_name},
       {"subscribe", luau_compositor_subscribe},
       {"unsubscribe", luau_compositor_unsubscribe},
@@ -2421,7 +2421,7 @@ namespace {
     return 0;
   }
 
-  const luaL_Reg kNoctaliaLayerLib[] = {
+  const luaL_Reg kHyprbarLayerLib[] = {
       {"show", luau_layer_show},
       {"hide", luau_layer_hide},
       {"configure", luau_layer_configure},
@@ -2457,18 +2457,18 @@ namespace {
     }
   }
 
-  const luaL_Reg kNoctaliaSoundLib[] = {
+  const luaL_Reg kHyprbarSoundLib[] = {
       {"load", luau_sound_load},
       {"play", luau_sound_play},
       {nullptr, nullptr},
   };
 
-  const luaL_Reg kNoctaliaOsdLib[] = {
+  const luaL_Reg kHyprbarOsdLib[] = {
       {"show", luau_osd_show},
       {nullptr, nullptr},
   };
 
-  const luaL_Reg kNoctaliaJsonLib[] = {
+  const luaL_Reg kHyprbarJsonLib[] = {
       {"decode", luau_json_decode},
       {"encode", luau_json_encode},
       {nullptr, nullptr},
@@ -2498,7 +2498,7 @@ namespace {
     return 1;
   }
 
-  const luaL_Reg kNoctaliaStringLib[] = {
+  const luaL_Reg kHyprbarStringLib[] = {
       {"trim", luau_string_trim},
       {"urlEncode", luau_string_urlEncode},
       {"urlDecode", luau_string_urlDecode},
@@ -2520,7 +2520,7 @@ namespace {
     return 1;
   }
 
-  const luaL_Reg kNoctaliaBaseLib[] = {
+  const luaL_Reg kHyprbarBaseLib[] = {
       {"log", luau_log},
       {"runAsync", luau_runAsync},
       {"runStream", luau_runStream},
@@ -2586,48 +2586,51 @@ namespace {
       {nullptr, nullptr},
   };
 
-  void registerNoctaliaLib(lua_State* L) {
-    luaL_register(L, "noctalia", kNoctaliaBaseLib);
+  void registerHyprbarLib(lua_State* L) {
+    luaL_register(L, "hyprbar", kHyprbarBaseLib);
     // noctalia.state = { set, get, watch }
     lua_createtable(L, 0, 0);
-    luaL_register(L, nullptr, kNoctaliaStateLib);
+    luaL_register(L, nullptr, kHyprbarStateLib);
     lua_setfield(L, -2, "state");
     // noctalia.json = { decode, encode }
     lua_createtable(L, 0, 0);
-    luaL_register(L, nullptr, kNoctaliaJsonLib);
+    luaL_register(L, nullptr, kHyprbarJsonLib);
     lua_setfield(L, -2, "json");
     // noctalia.sound = { load, play }
     lua_createtable(L, 0, 0);
-    luaL_register(L, nullptr, kNoctaliaSoundLib);
+    luaL_register(L, nullptr, kHyprbarSoundLib);
     lua_setfield(L, -2, "sound");
     // noctalia.osd = { show }
     lua_createtable(L, 0, 0);
-    luaL_register(L, nullptr, kNoctaliaOsdLib);
+    luaL_register(L, nullptr, kHyprbarOsdLib);
     lua_setfield(L, -2, "osd");
     // noctalia.string = { trim, urlEncode, urlDecode }
     lua_createtable(L, 0, 0);
-    luaL_register(L, nullptr, kNoctaliaStringLib);
+    luaL_register(L, nullptr, kHyprbarStringLib);
     lua_setfield(L, -2, "string");
     // noctalia.idle = { watch, unwatch }
     lua_createtable(L, 0, 0);
-    luaL_register(L, nullptr, kNoctaliaIdleLib);
+    luaL_register(L, nullptr, kHyprbarIdleLib);
     lua_setfield(L, -2, "idle");
     // noctalia.nightlight = { state, setEnabled, toggle, setForce, toggleForce, setTemperature, watch, unwatch }
     lua_createtable(L, 0, 0);
-    luaL_register(L, nullptr, kNoctaliaNightLightLib);
+    luaL_register(L, nullptr, kHyprbarNightLightLib);
     lua_setfield(L, -2, "nightlight");
     // noctalia.layer = { show, hide, configure }
     lua_createtable(L, 0, 0);
-    luaL_register(L, nullptr, kNoctaliaLayerLib);
+    luaL_register(L, nullptr, kHyprbarLayerLib);
     lua_setfield(L, -2, "layer");
     // noctalia.umbriel = { action }
     lua_createtable(L, 0, 0);
-    luaL_register(L, nullptr, kNoctaliaUmbrielLib);
+    luaL_register(L, nullptr, kHyprbarUmbrielLib);
     lua_setfield(L, -2, "umbriel");
     // noctalia.compositor = { name, subscribe, unsubscribe }
     lua_createtable(L, 0, 0);
-    luaL_register(L, nullptr, kNoctaliaCompositorLib);
+    luaL_register(L, nullptr, kHyprbarCompositorLib);
     lua_setfield(L, -2, "compositor");
+    // Expose the Hyprbar name while preserving the original plugin API table.
+    lua_getglobal(L, "noctalia");
+    lua_setglobal(L, "hyprbar");
     lua_pop(L, 1);
   }
 } // namespace
@@ -2670,7 +2673,7 @@ LuauHost::LuauHost(scripting::ScriptApiContext& api, std::string runtimeName, Co
   lua_callbacks(m_mainState)->userdata = this;
   lua_callbacks(m_mainState)->interrupt = budgetInterrupt;
   luaL_openlibs(m_mainState);
-  registerNoctaliaLib(m_mainState);
+  registerHyprbarLib(m_mainState);
   lua_pushcfunction(m_mainState, &LuauHost::luauRequire, "require");
   lua_setglobal(m_mainState, "require");
   // Freeze main state's stdlib + globals. The thread we create next inherits
@@ -3666,7 +3669,7 @@ void LuauHost::scriptNotifyInfo(std::string title, std::string body, scripting::
     );
     return;
   }
-  notify::info("Noctalia", title, body);
+  notify::info("Hyprbar", title, body);
 }
 
 void LuauHost::scriptNotifyError(std::string title, std::string body, scripting::ScriptNotifyActions actions) {
@@ -3681,7 +3684,7 @@ void LuauHost::scriptNotifyError(std::string title, std::string body, scripting:
     );
     return;
   }
-  notify::error("Noctalia", title, body);
+  notify::error("Hyprbar", title, body);
 }
 
 void LuauHost::scriptOpenPath(std::string path) {

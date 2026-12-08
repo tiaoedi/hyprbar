@@ -246,7 +246,7 @@ struct ScreenshotIpcRequest {
   std::string target; // screenshot-fullscreen target / annotate path; empty when omitted
 };
 
-// Applies `noctalia msg <command>` flags on top of `base` (the [shell.screenshot] snapshot).
+// Applies `hyprbar msg <command>` flags on top of `base` (the [shell.screenshot] snapshot).
 // The error string is the complete IPC response: an "error: ...\n" line, or the help text.
 std::expected<ScreenshotIpcRequest, std::string> parseScreenshotIpcRequest(
     const noctalia::cli::Command& command, std::string_view args, ScreenshotService::OutputOptions base,

@@ -119,7 +119,7 @@ The built-in Material color tokens are:
 | Background          | `background`, `on_background`                                                                                                                                                                                                      |
 | Hover               | `hover`, `on_hover`                                                                                                                                                                                                                |
 
-This list covers the 48 Material color tokens plus the two hover roles exposed through `colors`. `hover` and `on_hover` carry the palette's [`mHover` and `mOnHover`](/noctalia/theming/palette/#color-roles); wallpaper-generated palettes set them to `tertiary` and `on_tertiary`. Terminal tokens are listed in [Terminal Tokens](#terminal-tokens). Custom colors add their generated token names at render time; see [Custom Colors](#custom-colors).
+This list covers the 48 Material color tokens plus the two hover roles exposed through `colors`. `hover` and `on_hover` carry the palette's [`mHover` and `mOnHover`](/hyprbar/theming/palette/#color-roles); wallpaper-generated palettes set them to `tertiary` and `on_tertiary`. Terminal tokens are listed in [Terminal Tokens](#terminal-tokens). Custom colors add their generated token names at render time; see [Custom Colors](#custom-colors).
 
 ### Modes
 
@@ -305,7 +305,7 @@ Supported iterable expressions:
 - arrays and maps from the current scope (e.g. TOML data bound via `[config]`)
 
 :::note
-Noctalia uses `<* *>` for block tags and `{{ }}` for expressions. This is different from matugen, which uses Tera syntax (`{% %}` / `{{ }}`). The two are not interchangeable: a matugen template must be adapted to use `<* *>` blocks.
+Hyprbar uses `<* *>` for block tags and `{{ }}` for expressions. This is different from matugen, which uses Tera syntax (`{% %}` / `{{ }}`). The two are not interchangeable: a matugen template must be adapted to use `<* *>` blocks.
 :::
 
 ### `colors`
@@ -442,14 +442,14 @@ Use the generated roles through `colors.<role>.<mode>.<format>` just like built-
 }
 ```
 
-In Noctalia's main config, put the same custom color definitions under `[theme.templates.custom_colors]` and reference them from any enabled user template:
+In Hyprbar's main config, put the same custom color definitions under `[theme.templates.custom_colors]` and reference them from any enabled user template:
 
 ```toml
 [theme.templates.custom_colors]
 warning = "#f97316"
 
 [theme.templates.user.my_app]
-input_path  = "$XDG_CONFIG_HOME/noctalia/templates/my-app.css"
+input_path  = "$XDG_CONFIG_HOME/hyprbar/templates/my-app.css"
 output_path = "$XDG_CONFIG_HOME/my-app/theme.css"
 ```
 
@@ -507,8 +507,8 @@ Each template entry supports:
 [templates.qt]
 input_path = "./qtct.conf"
 output_path = [
-  "$XDG_CONFIG_HOME/qt5ct/colors/noctalia.conf",
-  "$XDG_CONFIG_HOME/qt6ct/colors/noctalia.conf",
+  "$XDG_CONFIG_HOME/qt5ct/colors/hyprbar.conf",
+  "$XDG_CONFIG_HOME/qt6ct/colors/hyprbar.conf",
 ]
 ```
 
@@ -536,7 +536,7 @@ Set `hook_async = false` when the hook must not overlap with another one. Such a
 
 ```toml
 [theme.templates.user.my_app]
-input_path  = "$XDG_CONFIG_HOME/noctalia/templates/my-app.css"
+input_path  = "$XDG_CONFIG_HOME/hyprbar/templates/my-app.css"
 output_path = "$XDG_CONFIG_HOME/my-app/theme.css"
 post_hook   = "my-app --reload-theme"
 hook_async  = false
@@ -546,7 +546,7 @@ hook_async  = false
 
 When several entries share the same `input_path` but write to different client config roots (for example Discord forks or VS Code vs VSCodium), the engine infers each output's client root and skips outputs whose root is missing. Single-app templates (one entry per input) still create missing directories as before.
 
-`gtk_extension` (`"gtk3"` or `"gtk4"`) is for community templates only. It marks the entry as app-scoped CSS for a GTK app: Noctalia renders it to `noctalia-extensions/<template>.<entry>.css` in the matching `gtk-3.0`/`gtk-4.0` config directory and lists it in `noctalia-extensions.css`, which the built-in GTK template's `noctalia.css` imports. The entry is skipped while that built-in GTK template is disabled, and an extension may not set `output_path`, `output_path_dynamic`, hooks, `post_action`, or `requires_path`. Disabling the template removes its import and file on the next application.
+`gtk_extension` (`"gtk3"` or `"gtk4"`) is for community templates only. It marks the entry as app-scoped CSS for a GTK app: Hyprbar renders it to `hyprbar-extensions/<template>.<entry>.css` in the matching `gtk-3.0`/`gtk-4.0` config directory and lists it in `hyprbar-extensions.css`, which the built-in GTK template's `hyprbar.css` imports. The entry is skipped while that built-in GTK template is disabled, and an extension may not set `output_path`, `output_path_dynamic`, hooks, `post_action`, or `requires_path`. Disabling the template removes its import and file on the next application.
 
 ### Closest Color
 
@@ -580,9 +580,9 @@ A theme change always waits for the hooks it started before reporting the theme 
 
 When the wallpaper changes, templates are applied after the wallpaper transition finishes, so app and compositor reloads triggered by hooks do not interrupt the animation.
 
-When Noctalia exits, hooks that are still running get 5 seconds to finish. After that their process group is terminated, so a hook that never exits cannot keep Noctalia from quitting. `output_path_dynamic` commands follow the same rule. A hook that rewrites a file should write a temporary file and move it into place, so an interrupted run leaves the previous file intact.
+When Hyprbar exits, hooks that are still running get 5 seconds to finish. After that their process group is terminated, so a hook that never exits cannot keep Hyprbar from quitting. `output_path_dynamic` commands follow the same rule. A hook that rewrites a file should write a temporary file and move it into place, so an interrupted run leaves the previous file intact.
 
-`post_action` selects a Noctalia-owned native operation that runs after all outputs are written successfully. The canonical `kde-color-scheme` action requires exactly one output, merges that generated KDE color scheme into `$XDG_CONFIG_HOME/kdeglobals`, and notifies running KDE applications over the session bus. Unknown action names fail the template entry.
+`post_action` selects a Hyprbar-owned native operation that runs after all outputs are written successfully. The canonical `kde-color-scheme` action requires exactly one output, merges that generated KDE color scheme into `$XDG_CONFIG_HOME/kdeglobals`, and notifies running KDE applications over the session bus. Unknown action names fail the template entry.
 
 Additional variables available inside hooks and templates:
 
@@ -594,7 +594,7 @@ Additional variables available inside hooks and templates:
 
 ## Terminal Tokens
 
-Every resolved theme exposes flattened terminal tokens. Built-in and community palettes provide curated terminal colors, while wallpaper-derived themes synthesize terminal colors from the generated palette in the style set by [`terminal_colors`](/noctalia/theming/#terminal_colors). ANSI black sits near the background and white near the foreground in both modes, as in base16 schemes.
+Every resolved theme exposes flattened terminal tokens. Built-in and community palettes provide curated terminal colors, while wallpaper-derived themes synthesize terminal colors from the generated palette in the style set by [`terminal_colors`](/hyprbar/theming/#terminal_colors). ANSI black sits near the background and white near the foreground in both modes, as in base16 schemes.
 
 - `terminal_foreground`
 - `terminal_background`
@@ -628,24 +628,24 @@ These are accessed like any other color token:
 
 ## CLI Usage
 
-Template rendering is available through `noctalia theme`.
+Template rendering is available through `hyprbar theme`.
 
 Render one file:
 
 ```sh
-noctalia theme <image> -r input.txt:output.txt
+hyprbar theme <image> -r input.txt:output.txt
 ```
 
 Process a TOML config:
 
 ```sh
-noctalia theme <image> -c templates.toml
+hyprbar theme <image> -c templates.toml
 ```
 
 List available templates:
 
 ```sh
-noctalia theme --list-templates
+hyprbar theme --list-templates
 ```
 
 Pass `-c <file>` with `--list-templates` to include entries from a standalone template TOML config.
@@ -653,7 +653,7 @@ Pass `-c <file>` with `--list-templates` to include entries from a standalone te
 Process the shipped built-in template catalog:
 
 ```sh
-noctalia theme <image> --builtin-config
+hyprbar theme <image> --builtin-config
 ```
 
 The shipped built-in catalog lives at `assets/templates/builtin.toml`.
@@ -661,13 +661,13 @@ The shipped built-in catalog lives at `assets/templates/builtin.toml`.
 Render from a precomputed theme JSON:
 
 ```sh
-noctalia theme --theme-json theme.json -r input.txt:output.txt
+hyprbar theme --theme-json theme.json -r input.txt:output.txt
 ```
 
 Combine both: `-c` and `-r` can be used in the same command. The config's `[config.custom_colors]` are loaded first, so the `-r` templates can reference them:
 
 ```sh
-noctalia theme <image> -c templates.toml -r input.txt:output.txt
+hyprbar theme <image> -c templates.toml -r input.txt:output.txt
 ```
 
 The `-r` files are rendered first, then the templates declared in the config.
@@ -675,5 +675,5 @@ The `-r` files are rendered first, then the templates declared in the config.
 Set the default template mode:
 
 ```sh
-noctalia theme <image> --default-mode light -r input.txt:output.txt
+hyprbar theme <image> --default-mode light -r input.txt:output.txt
 ```
