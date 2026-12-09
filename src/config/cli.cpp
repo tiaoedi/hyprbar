@@ -22,6 +22,7 @@
 #include <map>
 #include <optional>
 #include <print>
+#include <ranges>
 #include <string>
 #include <string_view>
 #include <unistd.h>
@@ -493,8 +494,7 @@ namespace noctalia::config {
     }
 
     std::expected<void, std::string> validateSeparateRoots(
-        const std::vector<std::filesystem::path>& sourceRoots,
-        const std::vector<std::filesystem::path>& targetRoots
+        const std::vector<std::filesystem::path>& sourceRoots, const std::vector<std::filesystem::path>& targetRoots
     ) {
       for (const auto& sourceRoot : sourceRoots) {
         auto resolvedSource = comparisonPath(sourceRoot);
@@ -514,9 +514,8 @@ namespace noctalia::config {
       return {};
     }
 
-    std::expected<std::filesystem::path, std::string> resolveImportSymlink(
-        const std::filesystem::path& sourceRoot, const std::filesystem::path& sourceFile
-    ) {
+    std::expected<std::filesystem::path, std::string>
+    resolveImportSymlink(const std::filesystem::path& sourceRoot, const std::filesystem::path& sourceFile) {
       std::error_code ec;
       const auto canonicalRoot = std::filesystem::canonical(sourceRoot, ec);
       if (ec) {
@@ -537,8 +536,8 @@ namespace noctalia::config {
     }
 
     std::expected<std::vector<ImportFile>, std::string> collectImportTree(
-        const std::filesystem::path& sourceRoot, const std::filesystem::path& targetRoot,
-        std::string_view kind, bool tomlOnly
+        const std::filesystem::path& sourceRoot, const std::filesystem::path& targetRoot, std::string_view kind,
+        bool tomlOnly
     ) {
       std::error_code ec;
       const auto rootStatus = std::filesystem::symlink_status(sourceRoot, ec);
@@ -570,12 +569,14 @@ namespace noctalia::config {
               return std::unexpected("config " + resolved.error());
             }
             const auto relative = it->path().lexically_relative(sourceRoot).lexically_normal();
-            files.push_back(ImportFile{
-                .source = std::move(*resolved),
-                .target = targetRoot / relative,
-                .relative = relative,
-                .kind = std::string(kind) + " symlink target",
-            });
+            files.push_back(
+                ImportFile{
+                    .source = std::move(*resolved),
+                    .target = targetRoot / relative,
+                    .relative = relative,
+                    .kind = std::string(kind) + " symlink target",
+                }
+            );
           }
           continue;
         }
@@ -583,13 +584,19 @@ namespace noctalia::config {
           continue;
         }
         const auto relative = it->path().lexically_relative(sourceRoot).lexically_normal();
-        if (relative.empty() || relative.is_absolute()
-            || std::ranges::any_of(relative, [](const auto& part) { return part == ".."; })) {
+        if (relative.empty() || relative.is_absolute() || std::ranges::any_of(relative, [](const auto& part) {
+              return part == "..";
+            })) {
           return std::unexpected("unsafe relative source path: " + it->path().string());
         }
-        files.push_back(ImportFile{
-            .source = it->path(), .target = targetRoot / relative, .relative = relative, .kind = std::string(kind),
-        });
+        files.push_back(
+            ImportFile{
+                .source = it->path(),
+                .target = targetRoot / relative,
+                .relative = relative,
+                .kind = std::string(kind),
+            }
+        );
       }
       if (ec) {
         return std::unexpected("failed while scanning " + sourceRoot.string() + ": " + ec.message());
@@ -598,10 +605,8 @@ namespace noctalia::config {
       return files;
     }
 
-    std::expected<void, std::string> validateImportTarget(
-        const std::filesystem::path& path,
-        const std::vector<std::filesystem::path>& sourceRoots
-    ) {
+    std::expected<void, std::string>
+    validateImportTarget(const std::filesystem::path& path, const std::vector<std::filesystem::path>& sourceRoots) {
       std::error_code ec;
       const auto status = std::filesystem::symlink_status(path, ec);
       if (ec == std::errc::no_such_file_or_directory) {
@@ -629,8 +634,7 @@ namespace noctalia::config {
     }
 
     bool createImportDirectories(
-        const std::filesystem::path& targetParent,
-        std::vector<std::filesystem::path>& createdDirectories,
+        const std::filesystem::path& targetParent, std::vector<std::filesystem::path>& createdDirectories,
         std::error_code& ec
     ) {
       std::vector<std::filesystem::path> missingDirectories;
@@ -695,25 +699,28 @@ namespace noctalia::config {
       if (parsed->helpRequested)
         return 0;
 
-      auto sourceConfig = absolutePath(parsed->value("--config-dir").empty()
-          ? defaultNoctaliaDir("XDG_CONFIG_HOME", ".config")
-          : std::filesystem::path(parsed->value("--config-dir")));
-      auto sourceState = absolutePath(parsed->value("--state-dir").empty()
-          ? defaultNoctaliaDir("XDG_STATE_HOME", ".local/state")
-          : std::filesystem::path(parsed->value("--state-dir")));
-      auto sourceData = absolutePath(parsed->value("--data-dir").empty()
-          ? defaultNoctaliaDir("XDG_DATA_HOME", ".local/share")
-          : std::filesystem::path(parsed->value("--data-dir")));
+      auto sourceConfig = absolutePath(
+          parsed->value("--config-dir").empty() ? defaultNoctaliaDir("XDG_CONFIG_HOME", ".config")
+                                                : std::filesystem::path(parsed->value("--config-dir"))
+      );
+      auto sourceState = absolutePath(
+          parsed->value("--state-dir").empty() ? defaultNoctaliaDir("XDG_STATE_HOME", ".local/state")
+                                               : std::filesystem::path(parsed->value("--state-dir"))
+      );
+      auto sourceData = absolutePath(
+          parsed->value("--data-dir").empty() ? defaultNoctaliaDir("XDG_DATA_HOME", ".local/share")
+                                              : std::filesystem::path(parsed->value("--data-dir"))
+      );
       auto targetConfig = absolutePath(FileUtils::configDir());
       auto targetState = absolutePath(FileUtils::stateDir());
       auto targetData = absolutePath(FileUtils::dataDir());
       if (!sourceConfig || !sourceState || !sourceData || !targetConfig || !targetState || !targetData) {
         const std::string reason = !sourceConfig ? sourceConfig.error()
-            : !sourceState                     ? sourceState.error()
-            : !sourceData                      ? sourceData.error()
-            : !targetConfig                    ? targetConfig.error()
-            : !targetState                     ? targetState.error()
-                                               : targetData.error();
+            : !sourceState                       ? sourceState.error()
+            : !sourceData                        ? sourceData.error()
+            : !targetConfig                      ? targetConfig.error()
+            : !targetState                       ? targetState.error()
+                                                 : targetData.error();
         std::println(stderr, "error: {}", reason);
         return 1;
       }
@@ -754,13 +761,17 @@ namespace noctalia::config {
         settingsSource = std::move(*resolved);
         settingsKind += " symlink target";
       }
-      if (!ec && (std::filesystem::is_regular_file(settingsLinkStatus) || std::filesystem::is_symlink(settingsLinkStatus))) {
-        files.push_back(ImportFile{
-            .source = std::move(settingsSource),
-            .target = *targetState / "settings.toml",
-            .relative = "settings.toml",
-            .kind = std::move(settingsKind),
-        });
+      if (!ec
+          && (std::filesystem::is_regular_file(settingsLinkStatus)
+              || std::filesystem::is_symlink(settingsLinkStatus))) {
+        files.push_back(
+            ImportFile{
+                .source = std::move(settingsSource),
+                .target = *targetState / "settings.toml",
+                .relative = "settings.toml",
+                .kind = std::move(settingsKind),
+            }
+        );
       }
 
       if (parsed->has("--include-local-plugins")) {
@@ -776,7 +787,9 @@ namespace noctalia::config {
             std::println(stderr, "error: {}", pluginFiles.error());
             return 1;
           }
-          files.insert(files.end(), std::make_move_iterator(pluginFiles->begin()), std::make_move_iterator(pluginFiles->end()));
+          files.insert(
+              files.end(), std::make_move_iterator(pluginFiles->begin()), std::make_move_iterator(pluginFiles->end())
+          );
         } else if (ec) {
           std::println(stderr, "error: failed to inspect {}: {}", sourcePlugins.string(), ec.message());
           return 1;
@@ -796,7 +809,10 @@ namespace noctalia::config {
             std::println(stderr, "error: {}", pluginDataFiles.error());
             return 1;
           }
-          files.insert(files.end(), std::make_move_iterator(pluginDataFiles->begin()), std::make_move_iterator(pluginDataFiles->end()));
+          files.insert(
+              files.end(), std::make_move_iterator(pluginDataFiles->begin()),
+              std::make_move_iterator(pluginDataFiles->end())
+          );
         } else if (ec) {
           std::println(stderr, "error: failed to inspect {}: {}", sourcePluginData.string(), ec.message());
           return 1;
@@ -836,7 +852,9 @@ namespace noctalia::config {
           break;
         }
         copied.push_back(file.target);
-        std::filesystem::permissions(file.target, FileUtils::privateFileMode(), std::filesystem::perm_options::replace, ec);
+        std::filesystem::permissions(
+            file.target, FileUtils::privateFileMode(), std::filesystem::perm_options::replace, ec
+        );
         if (ec) {
           break;
         }
@@ -849,9 +867,9 @@ namespace noctalia::config {
           std::filesystem::remove(path, cleanupError);
           rollbackComplete = rollbackComplete && !cleanupError;
         }
-        for (auto directory = createdDirectories.rbegin(); directory != createdDirectories.rend(); ++directory) {
+        for (const auto& directory : createdDirectories | std::views::reverse) {
           std::error_code cleanupError;
-          std::filesystem::remove(*directory, cleanupError);
+          std::filesystem::remove(directory, cleanupError);
           rollbackComplete = rollbackComplete && !cleanupError;
         }
         if (rollbackComplete) {
@@ -862,8 +880,12 @@ namespace noctalia::config {
         return 1;
       }
 
-      std::println("Imported {} file(s) into Hyprbar's isolated directories. Source files were left unchanged.", files.size());
-      std::println("Keyring credentials, app state, plugin caches, notification history, and clipboard history were not copied.");
+      std::println(
+          "Imported {} file(s) into Hyprbar's isolated directories. Source files were left unchanged.", files.size()
+      );
+      std::println(
+          "Keyring credentials, app state, plugin caches, notification history, and clipboard history were not copied."
+      );
       if (parsed->has("--include-local-plugins")) {
         std::println("Local plugin code was copied; review it before starting Hyprbar.");
       }
