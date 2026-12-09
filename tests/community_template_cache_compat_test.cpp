@@ -37,7 +37,8 @@ namespace {
 
 int main() {
   namespace fs = std::filesystem;
-  const fs::path root = fs::temp_directory_path() / ("hyprbar-community-template-cache-compat-" + std::to_string(::getpid()));
+  const fs::path root =
+      fs::temp_directory_path() / ("hyprbar-community-template-cache-compat-" + std::to_string(::getpid()));
   std::error_code ec;
   fs::remove_all(root, ec);
   const fs::path cache = root / "state" / "hyprbar" / "community-templates";
@@ -57,8 +58,7 @@ int main() {
   constexpr std::string_view legacyMd5 = "28ecde062751f6a0eacfa3b1f10556ff";
   const std::string catalog =
       R"([{"name":"example","files":[{"name":"theme.css","md5":"9c5a16d09d43994cc4f353eb1e223508"}]}])";
-  const std::string metadata =
-      R"({"version":1,"files":{"theme.css":"28ecde062751f6a0eacfa3b1f10556ff"}})";
+  const std::string metadata = R"({"version":1,"files":{"theme.css":"28ecde062751f6a0eacfa3b1f10556ff"}})";
   ok = check(writeFile(cache / "catalog.json", catalog), "failed to write cached catalog") && ok;
   ok = check(writeFile(templateFile, std::string(legacyContents)), "failed to write cached template") && ok;
   ok = check(writeFile(legacyMetadata, metadata), "failed to write legacy metadata") && ok;

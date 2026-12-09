@@ -83,7 +83,8 @@ int main() {
         {}
     );
     ok = expect(waitForState("test/hyprbar-api", "hyprbar_alias"), "Hyprbar plugin API global is unavailable") && ok;
-    ok = expect(waitForState("test/hyprbar-api", "legacy_alias"), "legacy Noctalia plugin API alias is unavailable") && ok;
+    ok = expect(waitForState("test/hyprbar-api", "legacy_alias"), "legacy Noctalia plugin API alias is unavailable")
+        && ok;
   }
 
   {

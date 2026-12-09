@@ -216,7 +216,7 @@ O último comando lista cursores em JSON, sem abrir a interface nem aplicar conf
 
 Se o lançador informar dependência ausente, resolva a dependência indicada no sistema ou selecione um Python compatível; não use caminhos de ambientes Hermes do outro computador. Não execute testes GUI em lote na sessão de trabalho: eles podem abrir janelas. As verificações do código-fonte são documentadas em `BUILDING.md` e no README do aplicativo.
 
-## 10. Migrar uma configuração Noctalia existente
+## 10. Migrar uma configuração existente do projeto de origem
 
 O Hyprbar usa diretórios XDG próprios e não importa a configuração automaticamente. Confira a ajuda e a prévia antes de aplicar:
 

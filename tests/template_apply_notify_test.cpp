@@ -131,10 +131,15 @@ int main() {
   }
   {
     std::ofstream out(root / "state" / "hyprbar" / "settings.toml");
-    out << "[theme.templates]\nenable_builtin_templates = false\n"
+    out
+        << "[theme.templates]\nenable_builtin_templates = false\n"
         << "[theme.templates.user.app-colors]\n"
-        << "input_path = \"" << input.string() << "\"\n"
-        << "output_path = \"" << output.string() << "\"\n";
+        << "input_path = \""
+        << input.string()
+        << "\"\n"
+        << "output_path = \""
+        << output.string()
+        << "\"\n";
   }
   {
     ConfigService config;

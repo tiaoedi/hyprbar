@@ -66,6 +66,7 @@ CPP_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
 FORK_ORIGIN_DESCRIPTIONS = {
     "README.md": "Fork independente baseado no código-fonte do **Noctalia v5.2.1**:",
     "CREDITS.md": "Hyprbar is an independent fork based on the Noctalia v5.2.1 source project",
+    "INSTALACAO-PT-BR.md": "O Hyprbar é um fork independente baseado no Noctalia v5.2.1.",
 }
 
 

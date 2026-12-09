@@ -1,17 +1,13 @@
-#include "util/file_utils.h"
 #include "tests/test_check.h"
+#include "util/file_utils.h"
 
 #include <cstdlib>
 #include <string>
 
 namespace {
-  void set(const char* key, const std::string& value) {
-    TEST_CHECK(::setenv(key, value.c_str(), 1) == 0);
-  }
+  void set(const char* key, const std::string& value) { TEST_CHECK(::setenv(key, value.c_str(), 1) == 0); }
 
-  void unset(const char* key) {
-    TEST_CHECK(::unsetenv(key) == 0);
-  }
+  void unset(const char* key) { TEST_CHECK(::unsetenv(key) == 0); }
 } // namespace
 
 int main() {

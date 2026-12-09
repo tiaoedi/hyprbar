@@ -13,7 +13,8 @@ namespace noctalia::theme {
       const std::optional<GeneratedPalette>& previousPalette, const GeneratedPalette& palette,
       const std::optional<std::string>& previousMode, std::string_view mode
   ) {
-    return !previousPalette.has_value() || *previousPalette != palette
+    return !previousPalette.has_value()
+        || *previousPalette != palette
         || (previousMode.has_value() && *previousMode != mode);
   }
 

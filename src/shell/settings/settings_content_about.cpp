@@ -51,49 +51,61 @@ namespace settings {
         static_cast<int>(std::ceil(logoSize * ctx.contentScale)), true
     );
     section->addChild(ui::row({.justify = FlexJustify::Center}, std::move(logo)));
-    section->addChild(ui::label({
-        .text = std::string(about::productName),
-        .fontSize = Style::fontSizeHeader * scale,
-        .fontWeight = FontWeight::Bold,
-        .color = colorSpecFromRole(ColorRole::OnSurface),
-    }));
-    section->addChild(ui::label({
-        .text = i18n::tr("settings.about.version", "version", noctalia::build_info::displayVersion()),
-        .fontSize = Style::fontSizeBody * scale,
-        .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-    }));
-    section->addChild(ui::label({
-        .text = i18n::tr("settings.about.developer", "name", std::string(about::developer)),
-        .fontSize = Style::fontSizeBody * scale,
-        .color = colorSpecFromRole(ColorRole::OnSurface),
-    }));
+    section->addChild(
+        ui::label({
+            .text = std::string(about::productName),
+            .fontSize = Style::fontSizeHeader * scale,
+            .fontWeight = FontWeight::Bold,
+            .color = colorSpecFromRole(ColorRole::OnSurface),
+        })
+    );
+    section->addChild(
+        ui::label({
+            .text = i18n::tr("settings.about.version", "version", noctalia::build_info::displayVersion()),
+            .fontSize = Style::fontSizeBody * scale,
+            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+        })
+    );
+    section->addChild(
+        ui::label({
+            .text = i18n::tr("settings.about.developer", "name", std::string(about::developer)),
+            .fontSize = Style::fontSizeBody * scale,
+            .color = colorSpecFromRole(ColorRole::OnSurface),
+        })
+    );
     for (const auto& link : about::links) {
-      section->addChild(ui::button({
-          .text = i18n::tr(link.labelKey),
-          .glyph = std::string(link.glyph),
-          .fontSize = Style::fontSizeBody * scale,
-          .glyphSize = Style::fontSizeBody * scale,
-          .variant = ButtonVariant::Ghost,
-          .tooltip = std::string(link.url),
-          .minHeight = Style::controlHeightSm * scale,
-          .paddingV = Style::spaceXs * scale,
-          .paddingH = Style::spaceSm * scale,
-          .radius = Style::scaledRadiusSm(scale),
-          .onClick = [url = std::string(link.url)]() { (void)net::openInBrowser(url); },
-      }));
+      section->addChild(
+          ui::button({
+              .text = i18n::tr(link.labelKey),
+              .glyph = std::string(link.glyph),
+              .fontSize = Style::fontSizeBody * scale,
+              .glyphSize = Style::fontSizeBody * scale,
+              .variant = ButtonVariant::Ghost,
+              .tooltip = std::string(link.url),
+              .minHeight = Style::controlHeightSm * scale,
+              .paddingV = Style::spaceXs * scale,
+              .paddingH = Style::spaceSm * scale,
+              .radius = Style::scaledRadiusSm(scale),
+              .onClick = [url = std::string(link.url)]() { (void)net::openInBrowser(url); },
+          })
+      );
     }
-    section->addChild(ui::label({
-        .text = i18n::tr("settings.about.provenance"),
-        .fontSize = Style::fontSizeBody * scale,
-        .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-        .maxLines = 0,
-    }));
-    section->addChild(ui::label({
-        .text = i18n::tr("settings.about.license"),
-        .fontSize = Style::fontSizeCaption * scale,
-        .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-        .maxLines = 0,
-    }));
+    section->addChild(
+        ui::label({
+            .text = i18n::tr("settings.about.provenance"),
+            .fontSize = Style::fontSizeBody * scale,
+            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+            .maxLines = 0,
+        })
+    );
+    section->addChild(
+        ui::label({
+            .text = i18n::tr("settings.about.license"),
+            .fontSize = Style::fontSizeCaption * scale,
+            .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+            .maxLines = 0,
+        })
+    );
     content.addChild(std::move(section));
   }
 
