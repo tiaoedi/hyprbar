@@ -2,8 +2,9 @@
 
 This guide covers source dependencies, distro-specific package installation, build modes, and install layouts. Hyprbar is
 maintained as an independent Wayland shell. Source compilation and the test suite have been run on Fedora 44 x86_64;
-package/build notes for other distributions are inherited from upstream and are not compatibility claims. No prebuilt RPM
-is currently published. The spec and local RPM build procedure are documented in [`packaging/rpm/README.md`](packaging/rpm/README.md).
+package/build notes for other distributions are inherited from upstream and are not compatibility claims. A prebuilt
+Fedora 44 x86_64 RPM and SHA-256 checksums are published with each release on GitHub Releases. The spec and local RPM
+build procedure are documented in [`packaging/rpm/README.md`](packaging/rpm/README.md).
 
 ## Dependencies
 

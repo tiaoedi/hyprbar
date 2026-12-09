@@ -4,7 +4,7 @@ Hyprbar is independently maintained. Source provenance and inherited attribution
 
 ## Current package status
 
-No prebuilt package or checksum is published yet. The RPM spec targets Fedora 44 x86_64; package build/install verification is tracked separately from the successful source build and test run. Other distributions have not been validated.
+Prebuilt packages and checksums are published on the GitHub Releases page starting with v5.2.1: source tarballs, a Fedora 44 x86_64 RPM, its `.rpm.sha256`, and a combined `SHA256SUMS`. The RPM spec targets Fedora 44 x86_64; package build/install verification is tracked separately from the successful source build and test run. Other distributions have not been validated.
 
 ## Identity
 
