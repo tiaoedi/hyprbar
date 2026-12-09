@@ -22,6 +22,7 @@
 #include <map>
 #include <optional>
 #include <print>
+#include <ranges>
 #include <string>
 #include <string_view>
 #include <unistd.h>
@@ -866,9 +867,9 @@ namespace noctalia::config {
           std::filesystem::remove(path, cleanupError);
           rollbackComplete = rollbackComplete && !cleanupError;
         }
-        for (auto directory = createdDirectories.rbegin(); directory != createdDirectories.rend(); ++directory) {
+        for (const auto& directory : createdDirectories | std::views::reverse) {
           std::error_code cleanupError;
-          std::filesystem::remove(*directory, cleanupError);
+          std::filesystem::remove(directory, cleanupError);
           rollbackComplete = rollbackComplete && !cleanupError;
         }
         if (rollbackComplete) {
