@@ -1,17 +1,17 @@
 # Fedora RPM
 
-Ainda não há RPM pré-compilado nem checksum publicados na [página de Releases](https://github.com/tiaoedi/hyprbar/releases). O spec destina-se ao Fedora 44 x86_64; não há repositório DNF configurado.
+A partir da v5.2.1, há RPM pré-compilado e checksums SHA-256 publicados na [página de Releases](https://github.com/tiaoedi/hyprbar/releases). O spec destina-se ao Fedora 44 x86_64; não há repositório DNF configurado — baixe o arquivo da release e instale com `dnf install` local.
 
 ## Verificação e instalação
 
-Depois de uma release ser publicada, baixe o RPM e o arquivo SHA-256 correspondente da mesma versão. No momento, esses arquivos ainda não existem. Para compilar localmente, use os comandos abaixo.
+Baixe o RPM e os arquivos SHA-256 da mesma versão na página de Releases e verifique assim:
 
 ```sh
 sha256sum -c hyprbar-5.2.1-1.fc44.x86_64.rpm.sha256
 sudo dnf install ./hyprbar-5.2.1-1.fc44.x86_64.rpm
 ```
 
-Os comandos de verificação/instalação acima só se aplicam depois de os artefatos existirem. Releases não serão assinadas por GPG nesta etapa; um SHA-256 pode detectar corrupção acidental, não comprova autoria. O pacote não é instalado no host durante a compilação.
+Releases não são assinadas por GPG nesta etapa; um SHA-256 pode detectar corrupção acidental, não comprova autoria. O pacote não é instalado no host durante a compilação.
 
 ## Reproduzir a compilação
 
@@ -27,5 +27,7 @@ RPM_BUILD_NCPUS=4 rpmbuild -ba packaging/rpm/hyprbar.spec
 ```
 
 O spec usa as macros Meson do Fedora, executa os testes com diretórios HOME/XDG isolados, inclui assets e licenças de dependências vendorizadas e gera completions Bash/Zsh/Fish do executável recém-compilado. Requisitos de bibliotecas compartilhadas são gerados pelo RPM a partir dos binários.
+
+O workflow de release compila o RPM num contêiner Fedora 44 e instala o pacote gerado nesse ambiente como smoke test antes de publicar.
 
 Fedora 44 x86_64 é o único alvo de pacote planejado para esta primeira versão. As dependências listadas para outras distribuições em `BUILDING.md` não foram validadas para o Hyprbar.

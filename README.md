@@ -9,7 +9,7 @@ Fork independente baseado no código-fonte do **Noctalia v5.2.1**: um shell de d
 
 ## Baixar e instalar
 
-O GitHub oferece arquivos ZIP/TAR do código-fonte; consulte [Releases](https://github.com/tiaoedi/hyprbar/releases) para pacotes binários quando houver uma versão publicada. Não há RPM nem checksum de release publicados ainda. Para compilar no Fedora, siga [`INSTALACAO-PT-BR.md`](INSTALACAO-PT-BR.md) e [`BUILDING.md`](BUILDING.md).
+As releases publicadas no GitHub incluem o tarball do código-fonte, o RPM para Fedora 44 x86_64 e os checksums SHA-256; consulte [Releases](https://github.com/tiaoedi/hyprbar/releases). Para verificar o download, confira o `SHA256SUMS` (e, para o RPM, o arquivo `.rpm.sha256`) da mesma versão antes de instalar. Para compilar no Fedora, siga [`INSTALACAO-PT-BR.md`](INSTALACAO-PT-BR.md) e [`BUILDING.md`](BUILDING.md).
 
 Para iniciar automaticamente no Hyprland, adicione `exec-once = hyprbar --daemon` à configuração do compositor. No Niri, consulte [`docs/user/compositor-settings/niri.mdx`](docs/user/compositor-settings/niri.mdx). A documentação complementar está em [`docs/user/getting-started/installation.mdx`](docs/user/getting-started/installation.mdx).
 
@@ -21,7 +21,7 @@ Siga o [guia completo em português](INSTALACAO-PT-BR.md) para instalar o Hyprba
 
 | Ambiente | Verificação deste fork |
 |---|---|
-| Fedora 44 x86_64 | Compilação do código-fonte e suíte de testes verificados; RPM ainda não publicado |
+| Fedora 44 x86_64 | Compilação do código-fonte e suíte de testes verificados; RPM publicado nas releases |
 | Hyprland 0.56.2 | Execução e painéis principais verificados |
 | Niri | Configuração de inicialização validada; execução não verificada |
 | Outros compositores/distribuições | Não verificados |
