@@ -2025,7 +2025,7 @@
             "label": "Témamód megváltozásakor"
           },
           "wallpaper-changed": {
-            "description": "A háttérkép váltásakor futtatandó parancs; megadja a HYPRBAR_WALLPAPER_PATH és a\nHYPRBAR_WALLPAPER_CONNECTOR változókat",
+            "description": "A háttérkép váltásakor futtatandó parancs; megadja a NOCTALIA_WALLPAPER_PATH és a\nNOCTALIA_WALLPAPER_CONNECTOR változókat",
             "label": "Háttérkép változásakor"
           },
           "wifi-disabled": {
@@ -2495,7 +2495,7 @@
           "placeholder": "Város, Ország"
         },
         "location-auto-locate": {
-          "description": "Tartózkodási helyed automatikus meghatározása a the plugin catalog által az IP-címed alapján",
+          "description": "Tartózkodási helyed automatikus meghatározása az IP-címed alapján",
           "label": "Automatikus helymeghatározás (IP)"
         },
         "longitude": {

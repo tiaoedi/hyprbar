@@ -2587,7 +2587,7 @@ namespace {
   };
 
   void registerHyprbarLib(lua_State* L) {
-    luaL_register(L, "hyprbar", kHyprbarBaseLib);
+    luaL_register(L, "noctalia", kHyprbarBaseLib);
     // noctalia.state = { set, get, watch }
     lua_createtable(L, 0, 0);
     luaL_register(L, nullptr, kHyprbarStateLib);

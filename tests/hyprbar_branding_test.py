@@ -15,21 +15,28 @@ ALLOWED_TECHNICAL_TOKENS = re.compile(
     r"(?i)hyprbar-(?:dock|osd)"
     r"|noctalia-greeter(?:-[a-z0-9_-]+)?"
     r"|noctalia-glyph:[a-z0-9_-]*"
-    r"|hyprbar/[a-z0-9_./-]+"
-    r"|hyprbar-dev/[a-z0-9_./-]+"
-    r"|hyprbar\.[a-z0-9_.]+"
-    r"|HYPRBAR_[A-Z0-9_]+"
-    r"|hyprbar:[a-z0-9_-]+"
-    r"|hyprbar\.(?:dev|cachix\.org)(?:/[a-z0-9_./?=&%-]*)?"
-    r"|hyprbar\.(?:css|toml|log)"
-    r"|Hyprbar v5\.2\.1"
-    r"|Hyprbar Greeter"
-    r"|Hyprbar Pywalfox native messaging host"
-    r"|HyprbarTheme"
-    r"|hyprbar-shell"
-    r"|dev\.hyprbar\.[A-Za-z0-9_.]+"
+    r"|noctalia/[a-z0-9_./-]+"
+    r"|noctalia-dev/[a-z0-9_./-]+"
+    r"|noctalia\.[a-z0-9_.]+"
+    r"|NOCTALIA_[A-Z0-9_]+"
+    r"|noctalia:[a-z0-9_-]+"
+    r"|noctalia\.(?:dev|cachix\.org)(?:/[a-z0-9_./?=&%-]*)?"
+    r"|noctalia\.(?:css|toml|log)"
+    r"|import-noctalia"
+    r"|NoctaliaTheme"
+    r"|noctalia-shell"
+    r"|dev\.noctalia\.[A-Za-z0-9_.]+"
 )
-BRAND = re.compile(r"(?i)hyprbar")
+BRAND = re.compile(r"(?i)noctalia")
+# Legal provenance only: exact locale, key and complete value, never a blanket brand exemption.
+ABOUT_PROVENANCE = {
+    ("en.json", "settings.about.provenance"): "Hyprbar is an independent fork based on Noctalia v5.7.0.",
+    ("pt-BR.json", "settings.about.provenance"): "Hyprbar é um fork independente baseado no Noctalia v5.7.0.",
+}
+# Known provider/endpoint attributions are unsupported by the inspected client path.
+LOCATION_SOURCE_CLAIM = re.compile(
+    r"(?i)the plugin catalog|(?:api\.)?noctalia\.dev|https?://|プラグインカタログ"
+)
 SOURCE_COMPATIBILITY_TOKENS = {
     "src/shell/bar/widgets/control_center_widget.h": BRAND,
     "src/config/cli.cpp": BRAND,
@@ -39,11 +46,73 @@ SOURCE_COMPATIBILITY_TOKENS = {
     "src/system/screen_time_service.cpp": BRAND,
     "src/theme/firefox_theme/firefox_theme.cpp": BRAND,
 }
+# Exact legacy literals remain recognized where removing them could break upgrades or external integrations.
+PERSISTENT_COMPATIBILITY_LITERALS = {
+    "src/security/secret_store.cpp": {"noctalia"},
+    "src/theme/community_templates.cpp": {".noctalia-cache.json"},
+    "src/theme/firefox_theme/manifest.cpp": {"Noctalia Pywalfox native messaging host"},
+    # Voter tokens are derived with the upstream catalog's context string.
+    "src/scripting/plugin_recommendations.cpp": {"noctalia-recommend-v1\\0"},
+}
+# The GTK helper recognizes the previous import only to rewrite it to Hyprbar's CSS file.
+TEMPLATE_COMPATIBILITY_REPLACEMENTS = {
+    "gtk/apply.sh": ("(noctalia|hyprbar)", "(hyprbar)"),
+}
 CPP_STRING = re.compile(
     r'R"(?P<delimiter>[^ ()\\]*)\((?P<raw>.*?)\)(?P=delimiter)"|"(?:\\.|[^"\\])*"',
     re.DOTALL,
 )
 CPP_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
+
+
+FORK_ORIGIN_DESCRIPTIONS = {
+    "README.md": "Fork independente baseado no código-fonte do **Noctalia v5.7.0**:",
+    "CREDITS.md": "Hyprbar is an independent fork based on the Noctalia v5.7.0 source project",
+    "INSTALACAO-PT-BR.md": "O Hyprbar é um fork independente baseado no Noctalia v5.7.0.",
+    "UPSTREAM.md": "O Hyprbar é um fork independente do Noctalia",
+}
+
+
+def documentation_prose(text: str) -> str:
+    visible: list[str] = []
+    in_fence = False
+    fence_marker = ""
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        marker = "```" if stripped.startswith("```") else "~~~" if stripped.startswith("~~~") else ""
+        if marker:
+            if not in_fence:
+                in_fence = True
+                fence_marker = marker
+            elif marker == fence_marker:
+                in_fence = False
+                fence_marker = ""
+            continue
+        if in_fence:
+            continue
+        parts = line.split("`")
+        line = "".join(parts[::2])
+        while "](" in line:
+            start = line.find("](")
+            end = line.find(")", start + 2)
+            if end < 0:
+                break
+            line = line[: start + 1] + line[end + 1 :]
+        for scheme in ("https://", "http://"):
+            while scheme in line:
+                start = line.find(scheme)
+                end = start
+                while end < len(line) and not line[end].isspace() and line[end] not in ")>]:":
+                    end += 1
+                line = line[:start] + line[end:]
+        while "<" in line and ">" in line:
+            start = line.find("<")
+            end = line.find(">", start + 1)
+            if end < 0:
+                break
+            line = line[:start] + line[end + 1 :]
+        visible.append(line)
+    return "\n".join(visible)
 
 
 def strings(value: Any, path: str = "") -> list[tuple[str, str]]:
@@ -132,6 +201,12 @@ def font_name_strings(path: Path) -> list[str]:
     return strings
 
 
+def unexpected_translation_branding(filename: str, key_path: str, text: str) -> bool:
+    if ABOUT_PROVENANCE.get((filename, key_path)) == text:
+        return False
+    return BRAND.search(ALLOWED_TECHNICAL_TOKENS.sub("", text)) is not None
+
+
 def main(root: Path) -> int:
     errors: list[str] = []
     translations = root / "assets" / "translations"
@@ -142,27 +217,33 @@ def main(root: Path) -> int:
             errors.append(f"{source.name}: invalid translation JSON: {error}")
             continue
         for key_path, text in strings(document):
-            residual = ALLOWED_TECHNICAL_TOKENS.sub("", text)
-            if BRAND.search(residual):
+            if key_path.endswith(".location-auto-locate.description"):
+                if "ip" not in text.casefold():
+                    errors.append(f"{source.name}:{key_path}: location description must identify IP-based detection")
+                if LOCATION_SOURCE_CLAIM.search(text):
+                    errors.append(f"{source.name}:{key_path}: location description contains an unsupported provider or endpoint claim")
+            if unexpected_translation_branding(source.name, key_path, text):
                 errors.append(f"{source.name}:{key_path}: {text}")
 
     assets = root / "assets"
     for relative in (
-        "freedo.svg",
+        "hyprbar.svg",
+        "hyprbar-wallpaper.svg",
         "hyprbar-wallpaper.png",
-        "fonts/hyprbar-tabler.ttf",
+    ):
+        if not (assets / relative).is_file():
+            errors.append(f"missing Hyprbar asset: {relative}")
+    for relative in (
+        "noctalia.svg",
+        "noctalia-wallpaper.png",
+        "fonts/noctalia-tabler.ttf",
+        "lib/assets/fonts/noctalia-tabler.ttf",
+        "freedo.svg",
         "licenses/GFDL-1.3.txt",
         "licenses/FREEDO-NOTICE.md",
     ):
-        if not (assets / relative).is_file():
-            errors.append(f"missing Hyprbar asset or license notice: {relative}")
-    for relative in (
-        "noctalia.svg",
-        "hyprbar-wallpaper.png",
-        "fonts/hyprbar-tabler.ttf",
-    ):
         if (assets / relative).exists():
-            errors.append(f"obsolete branded asset remains: {relative}")
+            errors.append(f"excluded upstream artwork or obsolete branded asset remains: {relative}")
 
     templates = assets / "templates"
     for source in sorted(templates.rglob("*")):
@@ -173,6 +254,12 @@ def main(root: Path) -> int:
         except (OSError, UnicodeDecodeError) as error:
             errors.append(f"{source.relative_to(root)}: could not read shipped template: {error}")
             continue
+        compatibility = TEMPLATE_COMPATIBILITY_REPLACEMENTS.get(source.relative_to(templates).as_posix())
+        if compatibility is not None:
+            legacy_match, hyprbar_match = compatibility
+            if legacy_match not in text:
+                errors.append(f"{source.relative_to(root)}: legacy GTK import migration matcher is missing")
+            text = text.replace(legacy_match, hyprbar_match, 1)
         if BRAND.search(text):
             errors.append(f"{source.relative_to(root)}: old product branding remains in shipped theme output")
 
@@ -183,19 +270,47 @@ def main(root: Path) -> int:
         encoding="utf-8"
     )
     if 'std::string customImage = defaultCustomImage();' not in control_center_header:
-        errors.append("control-center custom_image must default to bundled Freedo artwork")
-    if 'paths::assetPath("freedo.svg")' not in control_center_source:
-        errors.append("control-center custom_image must resolve Freedo from the installed asset bundle")
+        errors.append("control-center custom_image must retain its configured default")
+    if 'paths::assetPath("hyprbar.svg")' not in control_center_source:
+        errors.append("control-center custom_image must resolve the Hyprbar icon from the installed asset bundle")
     control_center_docs = root / "docs" / "user" / "bar" / "widgets" / "control-center.mdx"
-    if not control_center_docs.is_file() or "bundled Freedo artwork" not in control_center_docs.read_text(encoding="utf-8"):
-        errors.append("control-center docs must describe the bundled Freedo image and override")
-    notice_path = assets / "licenses" / "FREEDO-NOTICE.md"
-    if notice_path.is_file():
-        notice = notice_path.read_text(encoding="utf-8")
-        if "version 1.3" not in notice.lower() or "trademark" not in notice.lower():
-            errors.append("Freedo attribution notice must record its license and trademark status")
+    if not control_center_docs.is_file() or "The bundled Hyprbar icon is used by default." not in control_center_docs.read_text(encoding="utf-8"):
+        errors.append("control-center docs must describe the bundled Hyprbar icon and override")
 
-    font_path = assets / "fonts" / "hyprbar-tabler.ttf"
+    unwanted_artwork = re.compile(r"(?i)freedo|gnu linux-libre|fsfla|gfdl-1\.3")
+    for relative in ("hyprbar.svg", "hyprbar-wallpaper.svg"):
+        path = assets / relative
+        if path.is_file() and unwanted_artwork.search(path.read_text(encoding="utf-8")):
+            errors.append(f"{relative}: excluded mascot artwork/provenance remains")
+    public_docs = list(root.glob("*.md")) + list(root.glob("*.mdx"))
+    for documentation_root in (root / "docs",):
+        public_docs.extend(documentation_root.rglob("*.md"))
+        public_docs.extend(documentation_root.rglob("*.mdx"))
+    public_docs.extend((root / "packaging/rpm/README.md", root / "example.toml"))
+    public_docs = sorted(set(public_docs))
+    for source in public_docs:
+        if not source.is_file():
+            continue
+        try:
+            text = source.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as error:
+            errors.append(f"{source.relative_to(root)}: could not read public documentation: {error}")
+            continue
+        if unwanted_artwork.search(text):
+            errors.append(f"{source.relative_to(root)}: excluded mascot artwork/provenance remains in public docs")
+        allowed_origin = FORK_ORIGIN_DESCRIPTIONS.get(source.relative_to(root).as_posix())
+        if allowed_origin is not None:
+            if text.count(allowed_origin) != 1:
+                errors.append(f"{source.relative_to(root)}: expected exactly one fork-origin description")
+            text = text.replace(allowed_origin, " ", 1)
+        prose = documentation_prose(text)
+        residual = ALLOWED_TECHNICAL_TOKENS.sub("", prose)
+        if BRAND.search(residual):
+            errors.append(f"{source.relative_to(root)}: old product branding remains outside the fork-origin description")
+
+    if not (root / "lib" / "assets" / "fonts" / "hyprbar-tabler.ttf").is_file():
+        errors.append("missing Hyprbar asset: lib/assets/fonts/hyprbar-tabler.ttf")
+    font_path = root / "lib" / "assets" / "fonts" / "hyprbar-tabler.ttf"
     if font_path.is_file():
         try:
             names = font_name_strings(font_path)
@@ -212,12 +327,11 @@ def main(root: Path) -> int:
         except OSError as error:
             errors.append(f"{source.relative_to(root)}: could not read documentation: {error}")
             continue
-        residual = ALLOWED_TECHNICAL_TOKENS.sub("", text)
+        residual = ALLOWED_TECHNICAL_TOKENS.sub("", documentation_prose(text))
         if BRAND.search(residual):
-            errors.append(f"{source.relative_to(root)}: old product branding remains outside documented compatibility identifiers")
+            errors.append(f"{source.relative_to(root)}: old product branding remains outside technical identifiers and code examples")
 
-    source_root = root / "src"
-    for source in sorted(source_root.rglob("*")):
+    for source in sorted([*root.glob("src/**/*"), *root.glob("lib/**/*")]):
         if source.suffix not in {".cpp", ".h", ".hpp"}:
             continue
         relative = str(source.relative_to(root))
@@ -229,6 +343,8 @@ def main(root: Path) -> int:
             errors.append(f"{source.relative_to(root)}: could not read source: {error}")
             continue
         for literal, offset in cpp_string_literals(text):
+            if literal in PERSISTENT_COMPATIBILITY_LITERALS.get(relative, set()):
+                continue
             residual = ALLOWED_TECHNICAL_TOKENS.sub("", literal)
             if compatibility_tokens := SOURCE_COMPATIBILITY_TOKENS.get(relative):
                 residual = compatibility_tokens.sub("", residual)

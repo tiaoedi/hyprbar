@@ -48,8 +48,8 @@ configure_case() {
       ;;
     niri)
       primary_relative=niri/config.kdl
-      theme_relative=niri/noctalia.kdl
-      integration='include "noctalia.kdl"'
+      theme_relative=niri/hyprbar.kdl
+      integration='include "hyprbar.kdl"'
       manual_directive="include \"$XDG_CONFIG_HOME/$theme_relative\""
       ;;
     sway|scroll)

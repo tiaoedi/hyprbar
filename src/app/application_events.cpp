@@ -223,9 +223,9 @@ void Application::onPowerProfileChangedForEvents(const PowerProfilesState& state
     }
     m_hookManager.fire(
         HookKind::PowerProfileChanged,
-        {{"HYPRBAR_POWER_PROFILE", state.activeProfile},
-         {"HYPRBAR_POWER_PROFILE_PREVIOUS", prev},
-         {"HYPRBAR_POWER_PROFILE_ORIGIN", std::string(powerProfileOriginName(origin))}}
+        {{"NOCTALIA_POWER_PROFILE", state.activeProfile},
+         {"NOCTALIA_POWER_PROFILE_PREVIOUS", prev},
+         {"NOCTALIA_POWER_PROFILE_ORIGIN", std::string(powerProfileOriginName(origin))}}
     );
   }
   m_prevPowerProfileActiveForEvents = state.activeProfile;

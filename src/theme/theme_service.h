@@ -46,10 +46,10 @@ namespace noctalia::theme {
     void setAutoCoordinates(std::optional<double> latitude, std::optional<double> longitude);
     void toggleLightDark();
     void cycleMode();
-    ThemeMode configuredMode() const noexcept;
+    [[nodiscard]] ThemeMode configuredMode() const noexcept;
     // Hyprbar's own resolved mode ([theme].shell_mode, or [theme].mode when it follows).
-    bool isLightMode() const noexcept;
-    std::string_view resolvedShellMode() const noexcept;
+    [[nodiscard]] bool isLightMode() const noexcept;
+    [[nodiscard]] std::string_view resolvedShellMode() const noexcept;
     // The resolved [theme].mode, which drives apps.
     std::string_view resolvedMode() const noexcept;
     // True while the palette cross-fades; the live palette is not the resolved theme yet.

@@ -754,10 +754,10 @@
       "greeter-sync": "Greeter",
       "greeter-sync-pending": "Sincronitzant l'aparença amb el greeter. Si apareix una sol·licitud de l'administrador, aprova-la; l'autorització sense contrasenya segueix la política del sistema.",
       "greeter-sync-pending-console": "Sincronitzant l'aparença amb el greeter. Si es requereix autorització, aprova la sol·licitud de polkit a Hyprbar, en una TTY o en una consola.",
-      "greeter-sync-pending-manual": "Els fitxers estan preparats per a la sincronització heretada autenticada. Executa l'assistent d'aplicació posicional en una terminal, conservant HYPRBAR_GREETER_STATE_DIR si fas servir una ruta personalitzada, o configura shell.greeter_sync.privilege_command i torna a sincronitzar.",
+      "greeter-sync-pending-manual": "Els fitxers estan preparats per a la sincronització heretada autenticada. Executa l'assistent d'aplicació posicional en una terminal, conservant NOCTALIA_GREETER_STATE_DIR si fas servir una ruta personalitzada, o configura shell.greeter_sync.privilege_command i torna a sincronitzar.",
       "greeter-sync-success": "Aparença sincronitzada. Els canvis s'apliquen a la següent pantalla d'inici de sessió.",
       "greeter-sync-timeout": "La sincronització amb el greeter continua a l'espera d'autorització. Busca una sol·licitud de polkit en una TTY o consola, activa l'agent de polkit als ajustos de Seguretat, o executa pkexec manualment.",
-      "greeter-sync-timeout-manual": "La sincronització heretada autenticada encara necessita l'aprovació de l'administrador. Executa l'assistent d'aplicació posicional en una terminal i conserva HYPRBAR_GREETER_STATE_DIR si fas servir una ruta personalitzada.",
+      "greeter-sync-timeout-manual": "La sincronització heretada autenticada encara necessita l'aprovació de l'administrador. Executa l'assistent d'aplicació posicional en una terminal i conserva NOCTALIA_GREETER_STATE_DIR si fas servir una ruta personalitzada.",
       "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Aquesta drecera accepta una sola tecla sense modificadors.",
       "keybind-invalid-printable": "Les tecles imprimibles (lletres, números, símbols) requereixen un modificador com Ctrl o Alt.",
@@ -1117,7 +1117,7 @@
       "support-report": "No s'ha pogut desar l'informe d'assistència.",
       "sync-greeter": "No s'ha pogut sincronitzar l'aparença amb el Greeter.",
       "sync-greeter-timeout": "La sincronització amb el greeter continua a l'espera d'autorització. Busca una sol·licitud de polkit en una TTY o consola, activa l'agent de polkit als ajustos de Seguretat, o executa pkexec manualment.",
-      "sync-greeter-timeout-manual": "La sincronització heretada autenticada encara necessita l'aprovació de l'administrador. Executa l'assistent d'aplicació posicional en una terminal i conserva HYPRBAR_GREETER_STATE_DIR si fas servir una ruta personalitzada.",
+      "sync-greeter-timeout-manual": "La sincronització heretada autenticada encara necessita l'aprovació de l'administrador. Executa l'assistent d'aplicació posicional en una terminal i conserva NOCTALIA_GREETER_STATE_DIR si fas servir una ruta personalitzada.",
       "widget": {
         "rename": "No s'ha pogut canviar el nom del widget."
       },
@@ -2064,7 +2064,7 @@
             "label": "En canviar el mode del tema"
           },
           "wallpaper-changed": {
-            "description": "Ordre a executar quan canvia el fons de pantalla; proporciona HYPRBAR_WALLPAPER_PATH i HYPRBAR_WALLPAPER_CONNECTOR",
+            "description": "Ordre a executar quan canvia el fons de pantalla; proporciona NOCTALIA_WALLPAPER_PATH i NOCTALIA_WALLPAPER_CONNECTOR",
             "label": "En canviar el fons de pantalla"
           },
           "wifi-disabled": {
@@ -2574,7 +2574,7 @@
           "placeholder": "Ciutat, País"
         },
         "location-auto-locate": {
-          "description": "Detecta la teva ubicació automàticament a partir de la teva adreça IP mitjançant the plugin catalog",
+          "description": "Detecta la teva ubicació automàticament a partir de la teva adreça IP",
           "label": "Auto-localització (IP)"
         },
         "longitude": {

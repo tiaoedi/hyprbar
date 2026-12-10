@@ -1788,7 +1788,7 @@
             "label": "Przy zmianie motywu"
           },
           "wallpaper-changed": {
-            "description": "Polecenie do uruchomienia gdy zmienia się tapeta; dostarcza HYPRBAR_WALLPAPER_PATH oraz HYPRBAR_WALLPAPER_CONNECTOR",
+            "description": "Polecenie do uruchomienia gdy zmienia się tapeta; dostarcza NOCTALIA_WALLPAPER_PATH oraz NOCTALIA_WALLPAPER_CONNECTOR",
             "label": "Przy zmianie tapety"
           },
           "wifi-disabled": {
@@ -2063,7 +2063,7 @@
           "placeholder": "Miasto, Kraj"
         },
         "location-auto-locate": {
-          "description": "Wykryj swoją lokalizację automatycznie na podstawie twojego adresu IP za pomocą serwisu the plugin catalog",
+          "description": "Wykryj swoją lokalizację automatycznie na podstawie adresu IP",
           "label": "Auto-lokalizacja (IP)"
         },
         "longitude": {

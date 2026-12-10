@@ -1,17 +1,22 @@
 # Credits
 
-Hyprbar is a fork of the Hyprbar v5.2.1 project. Upstream source and contributor credits are preserved below; see `LICENSE` for the upstream license.
+Hyprbar is an independent fork based on the Noctalia v5.7.0 source project, commit
+[`e0a4374110154eda3c0d012f70a4e375f0f33a27`](https://github.com/noctalia-dev/noctalia/commit/e0a4374110154eda3c0d012f70a4e375f0f33a27).
+Upstream source and contributor credits are preserved below; see `LICENSE` for the upstream license.
 
 ## Hyprbar design & branding
 
-- **GNU Linux-libre Freedo** — Official logo cleaned up by Rubén Rodríguez Pérez; the current SVG adds nostrils, open eyes, and a new brush by Islene Calciolari Garcia and Alexandre Oliva. Copyright © 2009 Rubén Rodríguez Pérez and © 2009 FSFLA; licensed under GFDL 1.3-or-later. See [`assets/licenses/FREEDO-NOTICE.md`](assets/licenses/FREEDO-NOTICE.md) and [`assets/licenses/GFDL-1.3.txt`](assets/licenses/GFDL-1.3.txt).
-- **[Tabler Icons](https://tabler.io/icons)** — Icon set used throughout the shell
-- **[Riyan Resdian on Noun Project](https://thenounproject.com/creator/yaicon/)** — Plug icon
+- **Hyprbar icon and wallpaper** — Original vector artwork created for this fork.
+- **[Tabler Icons](https://tabler.io/icons)** — Icon set used throughout the shell (MIT; bundled-font license text is in `lib/assets/fonts/tabler-icons-license.txt`)
+- **Documentation screenshots** — Images retained from the original shell documentation. Screenshots marked `*-v5.png` show an earlier interface, not a current Hyprbar build.
 
-## Preserved upstream design & branding credits
+## Source design and artwork attribution
 
-- **MrDowntempo** — Creator of the original Hyprbar Owl and moon logo
-- **[SaberJ2X](https://www.reddit.com/user/SaberJ64/)** — Creator of Talia, the original upstream mascot
+These are source-attribution acknowledgments: the original project logo and Talia artwork are not bundled as standalone assets, though retained documentation screenshots may show the earlier interface. These credits do not claim endorsement or additional permission.
+
+- **MrDowntempo** — Creator of the original owl and moon logo
+- **[SaberJ2X](https://www.reddit.com/user/SaberJ64/)** — Creator of Talia, the original project mascot
+- **[Riyan Resdian on Noun Project](https://thenounproject.com/creator/yaicon/)** — Plug-icon acknowledgment retained from the source credits; this fork does not include a separate Noun Project plug asset.
 
 ## System Libraries
 
@@ -62,6 +67,12 @@ External tools Hyprbar can integrate with at runtime when present:
 
 - **[ddcutil](https://www.ddcutil.com/)** — External display brightness control
 
+## External services
+
+Hyprbar contacts the endpoints listed in `NETWORK-PRIVACY.md` for community palettes/templates, location lookup,
+public-IP lookup, opt-in telemetry, and Google Calendar OAuth. This repository does not establish who currently operates
+them or how request data is handled; data-retention practices have not been verified.
+
 ## Special Thanks
 
 - The **Wayland** community for building the future of Linux desktop graphics
@@ -70,6 +81,8 @@ External tools Hyprbar can integrate with at runtime when present:
 
 ## License
 
-Hyprbar source code is licensed under the MIT License. The Freedo artwork has its separate GFDL terms above; see [LICENSE](LICENSE) for the upstream code license.
+Hyprbar is distributed under the MIT license. Source code and bundled third-party components retain their individual licenses;
+their license texts are included in `third_party/` and alongside the bundled Tabler font. See [LICENSE](LICENSE) and the
+third-party notices.
 
 Each dependency listed above is governed by its own respective license. Please refer to their individual projects for licensing information.

@@ -47,7 +47,7 @@ pipe_command       = ""     # e.g. "swappy -f -"
 - An existing file gets a numeric suffix (`-1`, `-2`, …) before any mode suffix.
 - `format` only affects the saved file; the clipboard and the pipe always get PNG.
 - JPEG drops transparency. WebP is limited to 16383 pixels per side, which a capture of several large monitors can exceed.
-- While `pipe_command` runs, `HYPRBAR_SCREENSHOT_PATH` holds the generated file path. With `save_to_file = true` the file is written first; otherwise the path is still usable as a target, as in `satty -f - -o "$HYPRBAR_SCREENSHOT_PATH"`.
+- While `pipe_command` runs, `NOCTALIA_SCREENSHOT_PATH` holds the generated file path. With `save_to_file = true` the file is written first; otherwise the path is still usable as a target, as in `satty -f - -o "$NOCTALIA_SCREENSHOT_PATH"`.
 - **Save Folder**, **Filename Pattern** and **File Format** also apply to the editor's **Save** button, even when automatic saving is off.
 
 ## Region selection

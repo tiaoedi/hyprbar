@@ -992,11 +992,11 @@
       "greeter-sync-pending": "Synkroniserar utseendet till inloggningsskärmen. Godkänn eventuell administratörsförfrågan; lösenordsfri auktorisering följer systemets policy.",
       "greeter-sync-pending-console": "Synkroniserar utseendet till inloggningsskärmen. Godkänn vid behov polkit-förfrågan i Hyprbar, på en TTY eller i en konsol.",
       "greeter-sync-pending-legacy": "Synkroniserar via det äldre autentiserade hjälpverktyget. Administratörens godkännande krävs.",
-      "greeter-sync-pending-manual": "Filerna är förberedda för äldre autentiserad synkronisering. Kör hjälpverktyget med positionsargument i en terminal och behåll HYPRBAR_GREETER_STATE_DIR om du använder en egen sökväg, eller konfigurera shell.greeter_sync.privilege_command och synkronisera igen.",
+      "greeter-sync-pending-manual": "Filerna är förberedda för äldre autentiserad synkronisering. Kör hjälpverktyget med positionsargument i en terminal och behåll NOCTALIA_GREETER_STATE_DIR om du använder en egen sökväg, eller konfigurera shell.greeter_sync.privilege_command och synkronisera igen.",
       "greeter-sync-pending-manual-pkexec": "Synkroniserar utseendet till inloggningsskärmen. Om administratörsbehörighet krävs och ingen dialog visas, kör i en terminal: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\".",
       "greeter-sync-success": "Utseendet synkroniserat. Ändringarna gäller nästa inloggningsskärm.",
       "greeter-sync-timeout": "Synkroniseringen väntar fortfarande på auktorisering. Kontrollera en TTY eller konsol efter en polkit-förfrågan, aktivera polkit-agenten i säkerhetsinställningarna eller kör pkexec manuellt.",
-      "greeter-sync-timeout-manual": "Äldre autentiserad synkronisering behöver fortfarande administratörens godkännande. Kör hjälpverktyget med positionsargument i en terminal och behåll HYPRBAR_GREETER_STATE_DIR om du använder en egen sökväg.",
+      "greeter-sync-timeout-manual": "Äldre autentiserad synkronisering behöver fortfarande administratörens godkännande. Kör hjälpverktyget med positionsargument i en terminal och behåll NOCTALIA_GREETER_STATE_DIR om du använder en egen sökväg.",
       "greeter-sync-timeout-manual-pkexec": "Synkroniseringen behöver fortfarande auktorisering. Kör i en terminal: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
       "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Detta kortkommando tillåter en enda tangent utan modifierare.",
@@ -1390,7 +1390,7 @@
       "support-report": "Kunde inte spara supportrapporten.",
       "sync-greeter": "Kunde inte synkronisera utseendet med Hyprbar Greeter.",
       "sync-greeter-timeout": "Synkroniseringen väntar fortfarande på auktorisering. Kontrollera en TTY eller konsol efter en polkit-förfrågan, aktivera polkit-agenten i säkerhetsinställningarna eller kör pkexec manuellt.",
-      "sync-greeter-timeout-manual": "Äldre autentiserad synkronisering behöver fortfarande administratörens godkännande. Kör hjälpverktyget med positionsargument i en terminal och behåll HYPRBAR_GREETER_STATE_DIR om du använder en egen sökväg.",
+      "sync-greeter-timeout-manual": "Äldre autentiserad synkronisering behöver fortfarande administratörens godkännande. Kör hjälpverktyget med positionsargument i en terminal och behåll NOCTALIA_GREETER_STATE_DIR om du använder en egen sökväg.",
       "sync-greeter-timeout-manual-pkexec": "Synkroniseringen behöver fortfarande auktorisering. Kör i en terminal: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
       "widget": {
         "rename": "Kunde inte byta namn på den namngivna widgeten."
@@ -2539,7 +2539,7 @@
             "label": "När temaläget ändras"
           },
           "wallpaper-changed": {
-            "description": "Kommando som körs när bakgrundsbilden ändras; tillhandahåller HYPRBAR_WALLPAPER_PATH och HYPRBAR_WALLPAPER_CONNECTOR",
+            "description": "Kommando som körs när bakgrundsbilden ändras; tillhandahåller NOCTALIA_WALLPAPER_PATH och NOCTALIA_WALLPAPER_CONNECTOR",
             "label": "När bakgrundsbilden ändras"
           },
           "wifi-disabled": {
@@ -3235,7 +3235,7 @@
           "placeholder": "Ort, land"
         },
         "location-auto-locate": {
-          "description": "Bestäm din plats automatiskt från din IP-adress via noctalia.dev",
+          "description": "Bestäm din plats automatiskt från din IP-adress",
           "label": "Automatisk platsbestämning (IP)"
         },
         "longitude": {

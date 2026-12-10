@@ -992,11 +992,11 @@
       "greeter-sync-pending": "Synkroniserer utsjånad til helsaren. Dersom stjornargodkjenning syner seg må du godkjenna; sanning utan passord fylgjer systemreglane.",
       "greeter-sync-pending-console": "Synkroniserer utsjånad til helsaren. Dersom stjornargodkjenning krevst må du godkjenna polkit-meldinga i Hyprbar, i ein TTY eller i konsoll.",
       "greeter-sync-pending-legacy": "Synkroniserer med den godkjende utdaterte hjelparen. Stjornargodkjenning krevst.",
-      "greeter-sync-pending-manual": "Filene ventar for sanna utdatert synkronisering. Køyr stadbunden stadfestinghjelparen i terminal, og haldt HYPRBAR_GREETER_STATE_DIR slikt det er dersom du brukar sjølvvald bane, eller måta til shell.greeter_sync.privilege_command og synkroniser å nyo.",
+      "greeter-sync-pending-manual": "Filene ventar for sanna utdatert synkronisering. Køyr stadbunden stadfestinghjelparen i terminal, og haldt NOCTALIA_GREETER_STATE_DIR slikt det er dersom du brukar sjølvvald bane, eller måta til shell.greeter_sync.privilege_command og synkroniser å nyo.",
       "greeter-sync-pending-manual-pkexec": "Synkroniserer utsjånad til helsaren. Dersom dette krev stjornargodkjenning men leieteksten ikkje kjem opp, må du køyra dette i konsoll: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\".",
       "greeter-sync-success": "Utsjånad synkronisert. Brigde viser neste gong du skriv deg inn.",
       "greeter-sync-timeout": "Helsarsynkroniseringa ventar enno på godkjenning. Sjå i ein TTY eller konsoll for polkit-leietekst, slå på polkitagenten i Tryggleiksinnstillingane, eller køyr pkexec sjølv.",
-      "greeter-sync-timeout-manual": "Den utdaterte helsarsynkroniseringa tarv enno stjornargodkjenning. Køyr stadbunden stadfestinghjelparen i terminal, og haldt HYPRBAR_GREETER_STATE_DIR slikt det er dersom du brukar sjølvvald bane.",
+      "greeter-sync-timeout-manual": "Den utdaterte helsarsynkroniseringa tarv enno stjornargodkjenning. Køyr stadbunden stadfestinghjelparen i terminal, og haldt NOCTALIA_GREETER_STATE_DIR slikt det er dersom du brukar sjølvvald bane.",
       "greeter-sync-timeout-manual-pkexec": "Helsarsynkronisering krev enno godkjenning. Køyr dette i konsoll: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
       "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Snarvegen godtek éin knapp utan hjelpeknappar.",
@@ -1389,7 +1389,7 @@
       "support-report": "Kunne ikkje lagra støtterapport.",
       "sync-greeter": "Kunne ikkje synkronisera utsjånad med Hyprbarhelsaren.",
       "sync-greeter-timeout": "Helsarsynkroniseringa ventar enno på godkjenning. Sjå i ein TTY eller konsoll for polkit-leietekst, slå på polkitagenten i Tryggleiksinnstillingane, eller køyr pkexec sjølv.",
-      "sync-greeter-timeout-manual": "Den utdaterte helsarsynkroniseringa tarv enno stjornargodkjenning. Køyr stadbunden stadfestinghjelparen i terminal, og haldt HYPRBAR_GREETER_STATE_DIR slikt det er dersom du brukar sjølvvald bane",
+      "sync-greeter-timeout-manual": "Den utdaterte helsarsynkroniseringa tarv enno stjornargodkjenning. Køyr stadbunden stadfestinghjelparen i terminal, og haldt NOCTALIA_GREETER_STATE_DIR slikt det er dersom du brukar sjølvvald bane",
       "sync-greeter-timeout-manual-pkexec": "Helsarsynkronisering krev enno godkjenning. Køyr dette i konsoll: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
       "widget": {
         "rename": "Kunne ikkje gjeva eit nytt namn til nøytelen."
@@ -2469,7 +2469,7 @@
             "label": "Ved brigda hammodus"
           },
           "wallpaper-changed": {
-            "description": "Kommandoen som køyrer når bakgrunnsbiletet brigdar; gjev HYPRBAR_WALLPAPER_PATH og HYPRBAR_WALLPAPER_CONNECTOR",
+            "description": "Kommandoen som køyrer når bakgrunnsbiletet brigdar; gjev NOCTALIA_WALLPAPER_PATH og NOCTALIA_WALLPAPER_CONNECTOR",
             "label": "Ved nytt bakgrunnsbilete"
           },
           "wifi-disabled": {
@@ -2971,7 +2971,7 @@
           "placeholder": "By, Land"
         },
         "location-auto-locate": {
-          "description": "Finn staden din automatisk ut frå IP-adressa di med the plugin catalog",
+          "description": "Finn staden din automatisk ut frå IP-adressa di",
           "label": "Finn-stad (IP)"
         },
         "longitude": {

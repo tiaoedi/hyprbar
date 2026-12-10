@@ -197,8 +197,8 @@ namespace {
   void exactIdentityAndValidation() {
     const security::SecretId id{.scope = "calendar", .owner = "personal", .name = "refresh-token"};
     const auto attributes = security::secretStoreAttributes(id);
-    TEST_CHECK(security::SecretStoreSchemaName == "dev.hyprbar.Secret");
-    TEST_CHECK(attributes.application == "hyprbar");
+    TEST_CHECK(security::SecretStoreSchemaName == "dev.noctalia.Secret");
+    TEST_CHECK(attributes.application == "noctalia");
     TEST_CHECK(attributes.scope == "calendar");
     TEST_CHECK(attributes.owner == "personal");
     TEST_CHECK(attributes.name == "refresh-token");

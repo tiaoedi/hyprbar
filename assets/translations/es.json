@@ -874,11 +874,11 @@
       "greeter-sync-pending": "Sincronizando la apariencia con el greeter. Si aparece una solicitud del administrador, acéptala; la autorización sin contraseña sigue la política del sistema.",
       "greeter-sync-pending-console": "Sincronizando la apariencia con el greeter. Si se requiere autorización, aprueba la solicitud de polkit en Hyprbar, en una TTY o en una consola.",
       "greeter-sync-pending-legacy": "Sincronizando a través del asistente autenticado auxiliar antiguo. Se requiere la aprobación del administrador.",
-      "greeter-sync-pending-manual": "Los archivos están preparados para la sincronización heredada autenticada. Ejecuta el asistente de aplicación posicional en una terminal, conservando HYPRBAR_GREETER_STATE_DIR si usas una ruta personalizada, o configura shell.greeter_sync.privilege_command y sincroniza de nuevo.",
+      "greeter-sync-pending-manual": "Los archivos están preparados para la sincronización heredada autenticada. Ejecuta el asistente de aplicación posicional en una terminal, conservando NOCTALIA_GREETER_STATE_DIR si usas una ruta personalizada, o configura shell.greeter_sync.privilege_command y sincroniza de nuevo.",
       "greeter-sync-pending-manual-pkexec": "Sincronizando la apariencia con el greeter. Si se requiere autorización de administrador y no aparece ninguna solicitud, ejecute lo siguiente en una terminal: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\".",
       "greeter-sync-success": "Apariencia sincronizada. Los cambios se aplicarán en la siguiente pantalla de inicio de sesión.",
       "greeter-sync-timeout": "La sincronización con el greeter sigue a la espera de autorización. Busca una solicitud de polkit en una TTY o consola, activa el agente de polkit en los ajustes de Seguridad, o ejecuta pkexec manualmente.",
-      "greeter-sync-timeout-manual": "La sincronización heredada autenticada todavía necesita la aprobación del administrador. Ejecuta el asistente de aplicación posicional en una terminal y conserva HYPRBAR_GREETER_STATE_DIR si usas una ruta personalizada.",
+      "greeter-sync-timeout-manual": "La sincronización heredada autenticada todavía necesita la aprobación del administrador. Ejecuta el asistente de aplicación posicional en una terminal y conserva NOCTALIA_GREETER_STATE_DIR si usas una ruta personalizada.",
       "greeter-sync-timeout-manual-pkexec": "La sincronización del greeter aún requiere autorización. Ejecute lo siguiente en una terminal: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
       "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Este atajo acepta una sola tecla sin modificadores.",
@@ -1246,7 +1246,7 @@
       "support-report": "No se pudo guardar el informe de soporte.",
       "sync-greeter": "No se pudo sincronizar la apariencia con Greeter.",
       "sync-greeter-timeout": "La sincronización con el greeter sigue a la espera de autorización. Busca una solicitud de polkit en una TTY o consola, activa el agente de polkit en los ajustes de Seguridad, o ejecuta pkexec manualmente.",
-      "sync-greeter-timeout-manual": "La sincronización heredada autenticada todavía necesita la aprobación del administrador. Ejecuta el asistente de aplicación posicional en una terminal y conserva HYPRBAR_GREETER_STATE_DIR si usas una ruta personalizada.",
+      "sync-greeter-timeout-manual": "La sincronización heredada autenticada todavía necesita la aprobación del administrador. Ejecuta el asistente de aplicación posicional en una terminal y conserva NOCTALIA_GREETER_STATE_DIR si usas una ruta personalizada.",
       "sync-greeter-timeout-manual-pkexec": "La sincronización del greeter aún requiere autorización. Ejecuta lo siguiente en una terminal: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
       "widget": {
         "rename": "No se pudo renombrar el widget con nombre."
@@ -2254,7 +2254,7 @@
             "label": "Al cambiar el modo de tema"
           },
           "wallpaper-changed": {
-            "description": "Comando a ejecutar cuando cambia el fondo de pantalla; proporciona HYPRBAR_WALLPAPER_PATH y HYPRBAR_WALLPAPER_CONNECTOR",
+            "description": "Comando a ejecutar cuando cambia el fondo de pantalla; proporciona NOCTALIA_WALLPAPER_PATH y NOCTALIA_WALLPAPER_CONNECTOR",
             "label": "Al cambiar el fondo de pantalla"
           },
           "wifi-disabled": {
@@ -2836,7 +2836,7 @@
           "placeholder": "Ciudad, País"
         },
         "location-auto-locate": {
-          "description": "Detectar tu ubicación automáticamente a partir de tu dirección IP mediante the plugin catalog",
+          "description": "Detectar tu ubicación automáticamente a partir de tu dirección IP",
           "label": "Localizar automáticamente (IP)"
         },
         "longitude": {

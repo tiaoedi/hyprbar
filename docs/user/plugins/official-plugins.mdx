@@ -1,8 +1,8 @@
 ---
-title: Upstream official plugins
-description: Plugins supplied by the inherited upstream source and the IPC commands they accept.
+title: Available external plugins
+description: Plugins supplied by the configured external source and the IPC commands they accept.
 sidebar:
-  label: Upstream plugins
+  label: External plugins
   order: 3
 ---
 
@@ -105,7 +105,7 @@ For input reactivity, set `input_devices` to one or more evdev paths or glob pat
 
 Browse [Wallhaven](https://wallhaven.cc), download a wallpaper into your configured wallpaper directory, and apply it to all monitors. A **panel** browser (`browser`) with tag search, category/purity/sort filters, and a thumbnail grid, plus a bar **widget** (`wallhaven`) that toggles the panel. The browser panel defaults to **attached** at the bar; placement is configurable under **Settings → Plugins** (floating + screen position, open-near-click, etc.).
 
-Requires network access (`[shell].offline_mode` must be off). NSFW results require a Wallhaven API key (plugin setting).
+Requires network access. The plugin implementation is not included in this source snapshot, so this repository does not verify which request path it uses or whether it checks `[shell].offline_mode`. That setting gates Hyprbar's shared `HttpClient`; it is not a firewall for arbitrary plugin or external-process traffic. NSFW results require a Wallhaven API key (plugin setting).
 
 | Command                                                          | Effect                              |
 | ---------------------------------------------------------------- | ----------------------------------- |

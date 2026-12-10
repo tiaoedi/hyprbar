@@ -14,9 +14,9 @@ corner_radius_scale   = 1.0          # 0 = square, 1 = default, 2 = extra rounde
 font_family           = ""           # empty = system font (GTK font-name), else sans-serif
 time_format           = "{:%H:%M}"  # default shell UI time format
 date_format           = "%A, %x"    # default shell UI date format
-offline_mode          = false        # block all outgoing HTTP when true
+offline_mode          = false        # block new shared-HttpClient requests; no firewall or cancellation of active transfers
 # panel_anchor_bar   = "main"        # bar panels attach to without a source bar; omit = first enabled bar
-telemetry_enabled     = false        # send an anonymous startup ping
+telemetry_enabled     = false        # opt-in startup telemetry uses a persistent installation ID
 niri_overview_type_to_launch_enabled = false # opt in to type-to-launch from niri overview
 polkit_colorize_icons = false       # tint identified application icons in authentication prompts
 screen_time_colorize_icons = false  # tint application icons in Screen Time
@@ -175,7 +175,7 @@ pure_black_dark = false             # anchor dark surfaces to true black (OLED);
 enable_builtin_templates            = true
 builtin_ids                = []     # opt-in; list ids with: hyprbar theme --list-templates
 enable_community_templates = true
-community_ids              = []     # fetched from api.noctalia.dev/templates, cached locally
+community_ids              = []     # fetched from the configured external service, cached locally
 
 # User-defined templates are declared directly in config.
 # [theme.templates.user.my_app]
@@ -581,7 +581,7 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 # started           = "notify-send 'Hyprbar' 'Shell started'"
 # wallpaper_changed = []
 # colors_changed    = []
-# theme_mode_changed = "notify-send 'Hyprbar' \"Theme mode: $HYPRBAR_THEME_MODE\""
+# theme_mode_changed = "notify-send 'Hyprbar' \"Theme mode: $NOCTALIA_THEME_MODE\""
 # session_locked    = []
 # session_unlocked  = []
 # logging_out       = []
@@ -591,9 +591,9 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 # wifi_disabled     = []
 # bluetooth_enabled  = []
 # bluetooth_disabled = []
-# battery_state_changed   = "notify-send 'Power' \"Battery: $HYPRBAR_BATTERY_STATE\""
-# battery_under_threshold = "notify-send 'Power' \"Battery at ${HYPRBAR_BATTERY_PERCENT}%\""
-# power_profile_changed   = "notify-send 'Power' \"Profile: $HYPRBAR_POWER_PROFILE\""
+# battery_state_changed   = "notify-send 'Power' \"Battery: $NOCTALIA_BATTERY_STATE\""
+# battery_under_threshold = "notify-send 'Power' \"Battery at ${NOCTALIA_BATTERY_PERCENT}%\""
+# power_profile_changed   = "notify-send 'Power' \"Profile: $NOCTALIA_POWER_PROFILE\""
 # [widget.launcher]
 # custom_image = "/path/to/image.png"
 # custom_image_colorize = false

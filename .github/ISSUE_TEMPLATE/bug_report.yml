@@ -12,7 +12,7 @@ body:
       options:
         - label: I have searched existing issues and confirmed this is not a duplicate.
           required: true
-        - label: I reproduced this on the latest release of Hyprbar.
+        - label: I am using the latest available version of Hyprbar.
           required: true
 
   - type: textarea
@@ -61,8 +61,6 @@ body:
 
         If Hyprbar crashed, include the complete output from the terminal where it was started, if available. Do not
         paste only `Segmentation fault`; that does not include the useful diagnostic output.
-
-        If a maintainer asks for an ASan report, follow the [ASan crash-report instructions](https://github.com/hyprbar-dev/hyprbar/blob/main/CONTRIBUTING.md#asan-crash-reports).
 
         Examples:
         - journalctl output

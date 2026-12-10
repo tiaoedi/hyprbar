@@ -134,6 +134,6 @@ expect_config legacy_with_optional \
 
 # Keep a pre-existing upstream include intact while adding Hyprbar's own theme.
 expect_config upstream_compatibility \
-  $'[include.optional]\nfiles = ["hyprbar.toml", "hyprbar.toml"] # keep upstream entry' \
+  $'[include.optional]\nfiles = ["noctalia.toml", "hyprbar.toml"] # keep upstream entry' \
   '[include.optional]' \
-  'files = ["hyprbar.toml"] # keep upstream entry'
+  'files = ["noctalia.toml"] # keep upstream entry'

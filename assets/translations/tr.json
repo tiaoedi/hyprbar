@@ -2098,7 +2098,7 @@
             "label": "Tema Modu Değiştiğinde"
           },
           "wallpaper-changed": {
-            "description": "Duvar kağıdı değiştiğinde çalıştırılacak komut; ortam değişkeni olarak HYPRBAR_WALLPAPER_PATH ve HYPRBAR_WALLPAPER_CONNECTOR sağlar",
+            "description": "Duvar kağıdı değiştiğinde çalıştırılacak komut; ortam değişkeni olarak NOCTALIA_WALLPAPER_PATH ve NOCTALIA_WALLPAPER_CONNECTOR sağlar",
             "label": "Duvar Kağıdı Değiştiğinde"
           },
           "wifi-disabled": {
@@ -2604,7 +2604,7 @@
           "placeholder": "Şehir, Ülke"
         },
         "location-auto-locate": {
-          "description": "the plugin catalog aracılığıyla konumu IP üzerinden otomatik olarak tespit et",
+          "description": "Konumu IP adresi üzerinden otomatik olarak belirle",
           "label": "Otomatik-Konumlandır (IP)"
         },
         "longitude": {

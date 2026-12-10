@@ -2092,7 +2092,7 @@
             "label": "בעת שינוי מצב העיצוב"
           },
           "wallpaper-changed": {
-            "description": "פקודה להרצה בעת שינוי הרקע; מספקת את המשתנים HYPRBAR_WALLPAPER_PATH ו־HYPRBAR_WALLPAPER_CONNECTOR",
+            "description": "פקודה להרצה בעת שינוי הרקע; מספקת את המשתנים NOCTALIA_WALLPAPER_PATH ו־NOCTALIA_WALLPAPER_CONNECTOR",
             "label": "בעת שינוי טפט"
           },
           "wifi-disabled": {
@@ -2602,7 +2602,7 @@
           "placeholder": "עיר, מדינה"
         },
         "location-auto-locate": {
-          "description": "זיהוי המיקום שלך באופן אוטומטי מכתובת ה-IP שלך דרך the plugin catalog",
+          "description": "זיהוי המיקום שלך באופן אוטומטי מכתובת ה-IP שלך",
           "label": "איתור אוטומטי (IP)"
         },
         "longitude": {

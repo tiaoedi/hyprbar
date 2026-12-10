@@ -1807,7 +1807,7 @@
             "label": "Při změně režimu motivu"
           },
           "wallpaper-changed": {
-            "description": "Příkaz spuštěný při změně tapety; poskytuje HYPRBAR_WALLPAPER_PATH a HYPRBAR_WALLPAPER_CONNECTOR",
+            "description": "Příkaz spuštěný při změně tapety; poskytuje NOCTALIA_WALLPAPER_PATH a NOCTALIA_WALLPAPER_CONNECTOR",
             "label": "Při změně tapety"
           },
           "wifi-disabled": {
@@ -2153,7 +2153,7 @@
           "placeholder": "Město, Země"
         },
         "location-auto-locate": {
-          "description": "Automaticky zjistit vaši polohu z IP adresy přes the plugin catalog",
+          "description": "Automaticky zjistit vaši polohu z IP adresy",
           "label": "Automatická lokalizace (IP)"
         },
         "longitude": {

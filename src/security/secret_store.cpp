@@ -533,7 +533,7 @@ namespace security {
 
   SecretStoreAttributes secretStoreAttributes(const SecretId& id) {
     return {
-        .application = "hyprbar",
+        .application = "noctalia",
         .scope = id.scope,
         .owner = id.owner,
         .name = id.name,

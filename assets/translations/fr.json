@@ -2380,7 +2380,7 @@
             "label": "Lors du changement de mode du thème"
           },
           "wallpaper-changed": {
-            "description": "Commande à exécuter lorsque le fond d’écran change; fourni HYPRBAR_WALLPAPER_PATH et HYPRBAR_WALLPAPER_CONNECTOR",
+            "description": "Commande à exécuter lorsque le fond d’écran change; fourni NOCTALIA_WALLPAPER_PATH et NOCTALIA_WALLPAPER_CONNECTOR",
             "label": "Lors du changement de fond d’écran"
           },
           "wifi-disabled": {
@@ -2839,7 +2839,7 @@
           "placeholder": "Ville, Pays"
         },
         "location-auto-locate": {
-          "description": "Détecte vote position automatiquement à partir de votre adresse IP via the plugin catalog",
+          "description": "Détecte votre position automatiquement à partir de votre adresse IP",
           "label": "Localisation automatique (IP)"
         },
         "longitude": {

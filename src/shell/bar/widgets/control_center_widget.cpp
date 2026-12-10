@@ -10,7 +10,7 @@
 
 #include <memory>
 
-std::string ControlCenterWidget::Options::defaultCustomImage() { return paths::assetPath("freedo.svg").string(); }
+std::string ControlCenterWidget::Options::defaultCustomImage() { return paths::assetPath("hyprbar.svg").string(); }
 
 ControlCenterWidget::ControlCenterWidget(wl_output* /*output*/, Options options)
     : m_barGlyphId(std::move(options.glyph)),

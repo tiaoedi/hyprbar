@@ -1901,7 +1901,7 @@
             "label": "Ao cambiar o modo do tema"
           },
           "wallpaper-changed": {
-            "description": "Comando que se executa cando cambia o fondo de pantalla; fornece HYPRBAR_WALLPAPER_PATH e HYPRBAR_WALLPAPER_CONNECTOR",
+            "description": "Comando que se executa cando cambia o fondo de pantalla; fornece NOCTALIA_WALLPAPER_PATH e NOCTALIA_WALLPAPER_CONNECTOR",
             "label": "Ao cambiar o fondo de pantalla"
           },
           "wifi-disabled": {
@@ -2259,7 +2259,7 @@
           "placeholder": "Cidade, país"
         },
         "location-auto-locate": {
-          "description": "Detecta automaticamente a túa localización desde o teu enderezo IP mediante the plugin catalog",
+          "description": "Detecta automaticamente a túa localización desde o teu enderezo IP",
           "label": "Localización automática (IP)"
         },
         "longitude": {

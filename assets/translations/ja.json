@@ -3223,7 +3223,7 @@
           "placeholder": "都市名、国名"
         },
         "location-auto-locate": {
-          "description": "the plugin catalogを利用してIPアドレスから現在地を自動検出",
+          "description": "IPアドレスから現在地を自動検出する",
           "label": "現在地を自動検出（IP）"
         },
         "longitude": {
