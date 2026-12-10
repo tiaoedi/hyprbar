@@ -6,7 +6,7 @@ import cursor_manager as cm
 import struct
 
 # Synthetic test input, independent of the user's installed themes.
-SCRATCH = Path(os.environ.get('TMPDIR', Path.home()/'.cache'/'hrprbar-install-cursor'/'tests'))
+SCRATCH = Path(os.environ.get('TMPDIR', Path.home()/'.cache'/'hyprbar-install-cursor'/'tests'))
 SCRATCH.mkdir(parents=True, exist_ok=True)
 os.environ['TMPDIR'] = str(SCRATCH)
 
@@ -95,7 +95,7 @@ class SettingsTests(unittest.TestCase):
             real.write_text(text)
             config=home/'.config'/'hypr';config.mkdir(parents=True);(config/'hyprland.lua').symlink_to(real)
             gtk=home/'.config'/'gtk-3.0';gtk.mkdir();(gtk/'settings.ini').write_text('[Settings]\ngtk-theme-name=Keep\n')
-            (home/'.Xresources').write_text('Other.value: keep\n')
+            (home/'.Xresources').write_text('Other.value: keep\n! BEGIN hrprbar-install cursor\nXcursor.theme: velho\nXcursor.size: 24\n! END hrprbar-install cursor\n')
             theme=cm.Theme('Novo',home,True,False)
             report=settings.persist(theme,32,home)
             self.assertIn('no_hardware_cursors=1',real.read_text())
@@ -105,7 +105,8 @@ class SettingsTests(unittest.TestCase):
             self.assertEqual(len(report),4)
             self.assertEqual(next(real.parent.glob('*.bak-*')).read_text(),text)
             settings.persist(theme,32,home)
-            self.assertEqual((home/'.Xresources').read_text().count('BEGIN hrprbar-install cursor'),1)
+            self.assertEqual((home/'.Xresources').read_text().count('BEGIN hyprbar-install cursor'),1)
+            self.assertNotIn('hrprbar-install cursor',(home/'.Xresources').read_text())
     def test_exact_sizes(self):
         import settings
         self.assertEqual(settings.snap_size(40,[24,32,48]),32)
@@ -158,7 +159,7 @@ class GuiTests(unittest.TestCase):
         proc=subprocess.run([sys.executable,str(Path(__file__).parent/'app.py'),'--smoke-test'],capture_output=True,text=True,timeout=30)
         self.assertEqual(proc.returncode,0,proc.stderr)
         result=json.loads(proc.stdout)
-        self.assertEqual(result['title'],'hrprbar-install cursor')
+        self.assertEqual(result['title'],'hyprbar-install cursor')
         self.assertGreater(result['rendered'],0)
         self.assertFalse(result['applied'])
         self.assertGreater(result['widgets'],25)

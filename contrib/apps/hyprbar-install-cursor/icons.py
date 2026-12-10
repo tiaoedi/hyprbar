@@ -175,7 +175,7 @@ def install_asset(asset, destination: Path, *, opener=None, scratch: Path | None
     with tempfile.TemporaryDirectory(prefix='icon-download-', dir=scratch or os.environ.get('TMPDIR')) as temporary:
         package = Path(temporary)/asset.name
         digest = hashlib.sha256(); total = 0
-        with online.response_for(Request(asset.url,headers={'User-Agent':'hrprbar-install-cursor'}),asset.repo,opener) as response, package.open('wb') as stream:
+        with online.response_for(Request(asset.url,headers={'User-Agent':'hyprbar-install-cursor'}),asset.repo,opener) as response, package.open('wb') as stream:
             length = response.headers.get('Content-Length')
             if length is not None and (not length.isdigit() or int(length) > online.MAX_DOWNLOAD):
                 raise ValueError('Tamanho HTTP inválido ou excede 64 MiB')
@@ -445,7 +445,7 @@ def apply(theme: Theme, *, home: Path | None = None, runner=None) -> str:
         parser['Settings']['gtk-icon-theme-name'] = theme.name
         out = io.StringIO(); parser.write(out)
         changes[target] = out.getvalue()
-    journal = cfg/'hrprbar-install-cursor/icon-backups'/token
+    journal = cfg/'hyprbar-install-cursor/icon-backups'/token
     journal.mkdir(parents=True, mode=0o700)
     snapshot = {'gsettings_icon_theme': previous, 'paths': aliases}
     (journal/'snapshot.json').write_text(json.dumps(snapshot, ensure_ascii=False, indent=2))

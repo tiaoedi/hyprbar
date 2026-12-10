@@ -22,7 +22,7 @@ class HyprlandDialog:
         self._loading_editor=False
         self.busy=False
         self.window=tk.Toplevel(app.root)
-        self.window.title('Configurar Hyprland — hrprbar-install cursor')
+        self.window.title('Configurar Hyprland — hyprbar-install cursor')
         self.window.geometry('1180x850')
         self.window.minsize(900,650)
         self.window.protocol('WM_DELETE_WINDOW',self.close)
@@ -97,6 +97,8 @@ class HyprlandDialog:
         self.value.trace_add('write',self.value_changed)
         self._poll_palette()
         self.load()
+        self.window.update_idletasks()
+        self.window.minsize(900,max(650,self.window.winfo_reqheight()))
 
     BLUR = 'decoration:blur:enabled'
     GLASS_ON = {BLUR:True, 'decoration:active_opacity':0.9,

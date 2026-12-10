@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-SCRATCH = Path(os.environ.get('TMPDIR', Path.home()/'.cache'/'hrprbar-install-cursor'/'tests'))
+SCRATCH = Path(os.environ.get('TMPDIR', Path.home()/'.cache'/'hyprbar-install-cursor'/'tests'))
 SCRATCH.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault('TMPDIR', str(SCRATCH))
 

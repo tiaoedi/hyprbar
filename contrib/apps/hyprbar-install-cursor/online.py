@@ -96,7 +96,7 @@ def repository(value: str) -> str:
 def latest(value: str, *, opener=None) -> list[Asset]:
     repo = repository(value)
     request = Request(f'https://api.github.com/repos/{repo}/releases/latest', headers={
-        'User-Agent': 'hrprbar-install-cursor', 'Accept': 'application/vnd.github+json',
+        'User-Agent': 'hyprbar-install-cursor', 'Accept': 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28'})
     with response_for(request, None, opener) as response:
         data = response.read(MAX_METADATA + 1)
@@ -173,7 +173,7 @@ def install_asset(asset: Asset, destination: Path, *, opener=None, scratch: Path
     with tempfile.TemporaryDirectory(prefix='cursor-download-', dir=scratch or os.environ.get('TMPDIR')) as temporary:
         package = Path(temporary) / asset.name
         digest = hashlib.sha256()
-        request = Request(asset.url, headers={'User-Agent': 'hrprbar-install-cursor'})
+        request = Request(asset.url, headers={'User-Agent': 'hyprbar-install-cursor'})
         with response_for(request, asset.repo, opener) as response, package.open('wb') as stream:
             length = response.headers.get('Content-Length')
             if length is not None and (not length.isdigit() or int(length) > MAX_DOWNLOAD):

@@ -15,11 +15,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  version:
+    name: VERSION matches RPM spec
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare VERSION with packaging/rpm/hyprbar.spec
+        run: |
+          set -euo pipefail
+          file_version=$(tr -d '[:space:]' < VERSION)
+          spec_version=$(sed -n 's/^Version:[[:space:]]*//p' packaging/rpm/hyprbar.spec | tr -d '[:space:]')
+          if [ "$spec_version" != "$file_version" ]; then
+            printf 'VERSION (%s) != spec Version (%s)\n' "$file_version" "$spec_version" >&2
+            exit 1
+          fi
+
   format:
     name: clang-format
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     container:
-      image: archlinux:latest
+      image: archlinux@sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edc3ada279b0515cdfe567bc
     steps:
       - name: Install tools
         run: |
@@ -35,8 +53,9 @@ jobs:
   build:
     name: Build (debug)
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     container:
-      image: archlinux:latest
+      image: archlinux@sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edc3ada279b0515cdfe567bc
     steps:
       - name: Install dependencies
         run: |
@@ -64,3 +83,92 @@ jobs:
 
       - name: Lint
         run: just lint
+
+  build-release:
+    name: Build (release)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    container:
+      image: archlinux@sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edc3ada279b0515cdfe567bc
+    steps:
+      - name: Install dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            base-devel git meson ninja pkgconf \
+            wayland wayland-protocols \
+            libglvnd freetype2 fontconfig noto-fonts \
+            cairo pango harfbuzz \
+            libxkbcommon glib2 \
+            libsecret libsodium \
+            sdbus-cpp libpipewire wireplumber polkit \
+            pam curl libwebp libjxl libsndfile librsvg \
+            libqalculate libxml2 \
+            md4c tomlplusplus libical \
+            nlohmann-json stb \
+            jemalloc just clang
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build (release, compile only)
+        run: |
+          just configure release
+          just build release
+
+  build-fedora:
+    name: Build and test (Fedora 44)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build and test in Fedora 44 container
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src fedora:44 bash -euc '
+            dnf install -y --setopt=install_weak_deps=False gcc-c++ meson ninja-build pkgconf-pkg-config just git python3 \
+              wayland-devel wayland-protocols-devel \
+              libglvnd-devel freetype-devel fontconfig-devel \
+              cairo-devel pango-devel harfbuzz-devel \
+              libxkbcommon-devel glib2-devel \
+              libsecret-devel libsodium-devel \
+              sdbus-cpp-devel pipewire-devel wireplumber-devel \
+              pam-devel polkit-devel libcurl-devel libwebp-devel libjxl-devel \
+              libsndfile-devel librsvg2-devel libqalculate-devel libxml2-devel \
+              md4c-devel tomlplusplus-devel libical-devel \
+              json-devel stb_image_resize2-devel stb_image_write-devel \
+              jemalloc-devel procps-ng
+            just build debug
+            just test debug --print-errorlogs
+          '
+
+  contrib-python:
+    name: Settings center tests (Python)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run Python suite in Fedora 44 container (Xvfb, unprivileged user)
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src fedora:44 bash -euc '
+            dnf install -y --setopt=install_weak_deps=False \
+              python3 python3-pillow-tk libXcursor \
+              dejavu-sans-fonts liberation-fonts \
+              xorg-x11-server-Xvfb procps-ng lua librsvg2 cairo git \
+              adwaita-cursor-theme >/dev/null
+            id tester >/dev/null 2>&1 || useradd -m tester
+            su tester -c "cd /src && HOME=/home/tester PYTHONDONTWRITEBYTECODE=1 sh contrib/apps/hyprbar-install-cursor/run-tests.sh"
+          '
+
+  contrib-lua:
+    name: Plugin tests (Lua)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run Lua plugin tests in Fedora 44 container
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src fedora:44 bash -euc '
+            dnf install -y -q --setopt=install_weak_deps=False lua >/dev/null
+            sh contrib/plugins/tiaoedi/run-tests.sh
+          '

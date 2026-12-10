@@ -53,6 +53,15 @@ test m=mode *args: (_ensure-configured m)
     fi
     HYPRBAR_ASSETS_DIR="$PWD/assets" meson test -C build-{{m}} {{args}}
 
+# Run the settings-center Python suite (contrib app; needs xvfb, Pillow
+# with ImageTk, lua/luac and an Xcursor theme — see its README).
+test-contrib:
+    sh contrib/apps/hyprbar-install-cursor/run-tests.sh
+
+# Run the bundled plugins' Lua tests (calculator, wellbeing).
+test-plugins:
+    sh contrib/plugins/tiaoedi/run-tests.sh
+
 install m:
     #!/usr/bin/env bash
     set -euo pipefail

@@ -47,7 +47,7 @@ def install_source(source: Source, destination: Path, *, opener=None, scratch: P
         total = 0
         digest = hashlib.sha256()
         open_package = opener or build_opener(RejectRedirect()).open
-        with open_package(Request(artifact.url, headers={'User-Agent': 'hrprbar-install-cursor'}), timeout=20) as response, package.open('wb') as stream:
+        with open_package(Request(artifact.url, headers={'User-Agent': 'hyprbar-install-cursor'}), timeout=20) as response, package.open('wb') as stream:
             if getattr(response, 'status', 200) != 200:
                 raise ValueError('Resposta HTTP não é um pacote completo (200).')
             final_url = response.geturl() if hasattr(response, 'geturl') else None

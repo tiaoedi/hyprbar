@@ -94,11 +94,14 @@ class Installation(ScratchCase):
         native=ctypes.CDLL(None,use_errno=True).renameat2
         native.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint]
         class Race:
-            count=0
+            fired=False
             def __call__(self,a,source,b,target,flags):
-                self.count+=1
-                if self.count==2:
-                    competitor=Path(os.fsdecode(target));competitor.mkdir();(competitor/'keep').write_text('competitor')
+                # Race the second publish (theme B) by target name, not by
+                # call count: unpack/validation may also use renameat2.
+                competitor=Path(os.fsdecode(target))
+                if not self.fired and competitor.name=='B' and competitor.parent==destination:
+                    self.fired=True
+                    competitor.mkdir();(competitor/'keep').write_text('competitor')
                 return native(a,source,b,target,flags)
         with patch('icons.ctypes.CDLL',return_value=types.SimpleNamespace(renameat2=Race())):
             with self.assertRaises(FileExistsError):icons.install(collection,destination)

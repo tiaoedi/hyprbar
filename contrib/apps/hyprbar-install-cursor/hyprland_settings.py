@@ -16,8 +16,12 @@ import tempfile
 import uuid
 import time
 
-BEGIN = '-- hrprbar-settings:begin'
-END = '-- hrprbar-settings:end'
+BEGIN = '-- hyprbar-settings:begin'
+END = '-- hyprbar-settings:end'
+# Spellings written by versions before the hrprbar -> hyprbar rename;
+# recognized on read so existing managed blocks are migrated, not duplicated.
+LEGACY_BEGIN = '-- hrprbar-settings:begin'
+LEGACY_END = '-- hrprbar-settings:end'
 
 
 def run(args):
@@ -29,6 +33,9 @@ def run(args):
 
 def managed_config(original, changes):
     text = original.decode('utf-8')
+    # Migrate a legacy managed block to the current markers;
+    # the strict count checks below still reject duplicated/tampered blocks.
+    text = text.replace(LEGACY_BEGIN, BEGIN).replace(LEGACY_END, END)
     entries = {}
     if BEGIN in text or END in text:
         if text.count(BEGIN)!=1 or text.count(END)!=1:

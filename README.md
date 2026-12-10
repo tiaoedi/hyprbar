@@ -44,21 +44,21 @@ O script compila e instala o Hyprbar e copia os plugins próprios `calculator` e
 
 ## Central de configurações (aplicativo auxiliar)
 
-A nova **Central de configurações do Hyprland** reúne opções da versão em execução, seletor **Efeito de vidro (blur)**, editor Lua avançado com diff/backups, temas de ícones e o **hrprbar-install cursor**. Cursores têm prévias reais, tamanhos disponíveis, instalação local e nove fontes GitHub; ícones têm três fontes GitHub e aplicação separada, além de seis temas GNOME-Look catalogados com estado de segurança explícito — somente NeoLine habilitado para instalação verificada. Ambos aceitam repositório GitHub personalizado. Catálogos externos abrem somente por clique. A interface acompanha a paleta claro/escuro do Hyprbar, sem modificar a barra.
+A nova **Central de configurações do Hyprland** reúne opções da versão em execução, seletor **Efeito de vidro (blur)**, editor Lua avançado com diff/backups, temas de ícones e o **hyprbar-install cursor**. Cursores têm prévias reais, tamanhos disponíveis, instalação local e nove fontes GitHub; ícones têm três fontes GitHub e aplicação separada, além de seis temas GNOME-Look catalogados com estado de segurança explícito — somente NeoLine habilitado para instalação verificada. Ambos aceitam repositório GitHub personalizado. Catálogos externos abrem somente por clique. A interface acompanha a paleta claro/escuro do Hyprbar, sem modificar a barra.
 
 Para baixar e abrir a central, inclusive depois de formatar (com as dependências instaladas):
 
 ```sh
 git clone --branch main https://github.com/tiaoedi/hyprbar.git
 cd hyprbar
-./contrib/apps/hrprbar-install-cursor/run-settings.sh
+./contrib/apps/hyprbar-install-cursor/run-settings.sh
 # Entrada original de cursores:
-./contrib/apps/hrprbar-install-cursor/run.sh
+./contrib/apps/hyprbar-install-cursor/run.sh
 ```
 
 O clone preserva o programa, não seus temas baixados nem configurações pessoais. Antes de formatar, faça um backup separado desses arquivos. Os comandos acima não instalam dependências nem criam atalhos no menu.
 
-É um aplicativo Python/Tkinter independente do núcleo, não instalado pelo instalador principal. Consulte [dependências, instalação segura e limites da troca em aplicativos abertos](contrib/apps/hrprbar-install-cursor/README.md). A aplicação sincroniza as configurações de cursor; alguns aplicativos precisam ser reabertos, sempre com confirmação.
+É um aplicativo Python/Tkinter independente do núcleo, não instalado pelo instalador principal. Consulte [dependências, instalação segura e limites da troca em aplicativos abertos](contrib/apps/hyprbar-install-cursor/README.md). A aplicação sincroniza as configurações de cursor; alguns aplicativos precisam ser reabertos, sempre com confirmação.
 
 ## Instalar o cursor hyprbar-1 em outro PC
 
@@ -103,4 +103,4 @@ O logo fornecido pelo mantenedor (`capa-canal.jpg`) está incorporado em `assets
 
 ## Créditos e licença
 
-O histórico do código-fonte e os créditos de origem estão em [`CREDITS.md`](CREDITS.md). A licença principal é MIT; componentes incluídos em `third_party/` e a fonte Tabler mantêm suas próprias licenças. Consulte [`LICENSE`](LICENSE) e os avisos de cada componente antes de redistribuir.
+O histórico do código-fonte e os créditos de origem estão em [`CREDITS.md`](CREDITS.md); o processo para acompanhar novas versões do upstream está em [`UPSTREAM.md`](UPSTREAM.md). A licença principal é MIT; componentes incluídos em `third_party/` e a fonte Tabler mantêm suas próprias licenças. Consulte [`LICENSE`](LICENSE) e os avisos de cada componente antes de redistribuir.

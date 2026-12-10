@@ -1,16 +1,18 @@
-# hrprbar-install cursor
+# hyprbar-install cursor
 
-Aplicativo nativo Python/Tkinter para visualizar, instalar e trocar temas locais de cursor. Não instala dependências do sistema, não cria serviços e **não modifica o cursor ao abrir, selecionar um tema, mudar tamanho ou executar testes**. Nome solicitado preservado literalmente: `hrprbar-install cursor`.
+Aplicativo nativo Python/Tkinter para visualizar, instalar e trocar temas locais de cursor. Não instala dependências do sistema, não cria serviços e **não modifica o cursor ao abrir, selecionar um tema, mudar tamanho ou executar testes**.
 
 ## Abrir
 
 ```sh
-./contrib/apps/hrprbar-install-cursor/run.sh
+./contrib/apps/hyprbar-install-cursor/run.sh
 ```
 
-Execute a partir da raiz do repositório. Requer Linux, Python 3.10+, Tkinter, Pillow, libXcursor e uma sessão X11/XWayland para a interface. A listagem segura de ícones também requer Linux 5.6+ e uma libc que exponha `openat2`; se indisponível, a leitura de temas é recusada. `PYTHON=/caminho/do/python ./contrib/apps/hrprbar-install-cursor/run.sh` seleciona outro interpretador. O lançador verifica dependências, sem instalar pacotes. Para aplicar são necessários Hyprland com configuração Lua, GSettings, xrdb e D-Bus/systemd do usuário.
+Execute a partir da raiz do repositório. Requer Linux, Python 3.10+, Tkinter, Pillow com ImageTk (no Fedora, o pacote `python3-pillow-tk` além de `python3-pillow`), libXcursor e uma sessão X11/XWayland para a interface. A listagem segura de ícones também requer Linux 5.6+ e uma libc que exponha `openat2`; se indisponível, a leitura de temas é recusada. `PYTHON=/caminho/do/python ./contrib/apps/hyprbar-install-cursor/run.sh` seleciona outro interpretador. O lançador verifica dependências, sem instalar pacotes. Para aplicar são necessários Hyprland com configuração Lua, GSettings, xrdb e D-Bus/systemd do usuário.
 
 Este diretório contém um aplicativo auxiliar independente, não um painel nativo nem um plugin do núcleo do Hyprbar. Não participa da compilação C++/Meson e não é instalado pelo instalador principal. Não inclui temas de cursor de terceiros: lê temas locais e permite baixar pacotes das fontes configuradas por ação explícita. Licença MIT do repositório.
+
+Compatibilidade com o nome antigo: este aplicativo morou em `contrib/apps/hrprbar-install-cursor/` (grafia anterior, sem o “y”). O link simbólico `contrib/apps/hrprbar-install-cursor` continua apontando para cá, para não quebrar atalhos `.desktop` já criados que executem esse caminho absoluto — só o caminho muda de nome, o destino é o mesmo. Blocos já escritos nos arquivos do usuário também são migrados na próxima aplicação: os marcadores `-- hrprbar-settings:` no `hyprland.lua` e `! BEGIN hrprbar-install cursor` no `~/.Xresources` são reconhecidos como legados e reescritos com a grafia nova, sem duplicar blocos.
 
 ## Recuperar depois de formatar
 
@@ -19,9 +21,9 @@ O código da central, dos gerenciadores de cursores/ícones e os testes ficam ne
 ```sh
 git clone --branch main https://github.com/tiaoedi/hyprbar.git
 cd hyprbar
-./contrib/apps/hrprbar-install-cursor/run-settings.sh
+./contrib/apps/hyprbar-install-cursor/run-settings.sh
 # Para abrir somente os cursores:
-./contrib/apps/hrprbar-install-cursor/run.sh
+./contrib/apps/hyprbar-install-cursor/run.sh
 ```
 
 Os lançadores são portáteis: usam `python3` ou o interpretador indicado por `PYTHON`, sem caminhos pessoais nem dependência do Hermes. Para editar/aplicar Lua pela central também é necessário `luac` compatível no PATH para a validação sintática. Para prévias SVG de ícones, librsvg/Cairo são opcionais; os demais formatos não dependem deles. O clone não instala pacotes, não cria atalhos no menu e não aplica configurações automaticamente.
@@ -30,7 +32,7 @@ Os lançadores são portáteis: usam `python3` ou o interpretador indicado por `
 
 ## Central de configurações do Hyprland
 
-A nova entrada **Configurações do Hyprland** (`hrprbar-config`) abre a página inicial da central, com módulos de **Hyprland**, **Temas de ícones…** e **Cursores**. A entrada original `hrprbar-install cursor` continua compatível. No código portátil, execute `./run-settings.sh` neste diretório (ou `./contrib/apps/hrprbar-install-cursor/run-settings.sh` na raiz do repositório), usando `PYTHON` para escolher o interpretador existente. Não instala dependências, serviços ou substitui o painel próprio do Hyprbar.
+A nova entrada **Configurações do Hyprland** (`hyprbar-config`) abre a página inicial da central, com módulos de **Hyprland**, **Temas de ícones…** e **Cursores**. A entrada original `hyprbar-install cursor` continua compatível. No código portátil, execute `./run-settings.sh` neste diretório (ou `./contrib/apps/hyprbar-install-cursor/run-settings.sh` na raiz do repositório), usando `PYTHON` para escolher o interpretador existente. Não instala dependências, serviços ou substitui o painel próprio do Hyprbar.
 
 A navegação mantém somente uma tela visível por vez. **Voltar ao início** aparece na tela de cursores, no módulo Hyprland (inclusive na aba avançada), no gerenciador de ícones e nos catálogos/downloads. O retorno fecha as janelas dos módulos e mostra apenas a página inicial da central. Alterações não salvas no Hyprland exigem confirmação para descarte; cancelar mantém a edição aberta. Operações em andamento bloqueiam o retorno. Fechar normalmente um catálogo restaura somente a tela anterior.
 
@@ -144,12 +146,14 @@ Valida em diretório privado no mesmo filesystem do destino antes de instalar. D
 ## Testes e diagnóstico (somente leitura no desktop)
 
 ```sh
-cd contrib/apps/hrprbar-install-cursor
+cd contrib/apps/hyprbar-install-cursor
 ./run.sh --list
 ./run.sh --smoke-test
 python3 -m unittest -v
+# ou, com exibição virtual reproducível, da raiz do repositório:
+just test-contrib   # roda ./run-tests.sh deste diretório no CI (job contrib-python)
 ```
 
-`--list` retorna JSON. `--smoke-test` constrói a interface, inspeciona widgets, renderiza amostras reais e fecha automaticamente sem aplicar. Precisa do DISPLAY da sessão e de pelo menos um tema Xcursor instalado. O teste GUI é ignorado quando não há DISPLAY. Os testes unitários de arquivos usam imagens sintéticas de teste, sem exigir um tema específico instalado; instalação/persistência usam diretórios temporários isolados em `$TMPDIR` (ou `~/.cache/hrprbar-install-cursor/tests`), nunca a configuração ativa. Testes não executam comandos de aplicação runtime ou reabertura de aplicativos.
+`--list` retorna JSON. `--smoke-test` constrói a interface, inspeciona widgets, renderiza amostras reais e fecha automaticamente sem aplicar. Precisa do DISPLAY da sessão e de pelo menos um tema Xcursor instalado. O teste GUI é ignorado quando não há DISPLAY. Os testes unitários de arquivos usam imagens sintéticas de teste, sem exigir um tema específico instalado; instalação/persistência usam diretórios temporários isolados em `$TMPDIR` (ou `~/.cache/hyprbar-install-cursor/tests`), nunca a configuração ativa. Testes não executam comandos de aplicação runtime ou reabertura de aplicativos.
 
 APIs de referência: documentação oficial Hyprland “Using hyprctl” (`https://wiki.hypr.land/configuring/core/advanced-configuration/using-hyprctl/`) e “Config options” (`https://wiki.hypr.land/configuring/core/config-options/`), com `setcursor` e `cursor.enable_hyprcursor`. A integração é voltada à configuração Lua `~/.config/hypr/hyprland.lua`, não migra automaticamente configurações Hyprland antigas em outra sintaxe. Leitura da API local 0.57.2 verificada; compatibilidade com outras versões precisa de verificação.

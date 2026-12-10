@@ -31,7 +31,7 @@ mkdir -p "$HOME/.local/share/icons"
 cp -aT --no-clobber hyprbar-1 "$HOME/.local/share/icons/hyprbar-1"
 ```
 
-Do not merge with a different existing installation. Select `hyprbar-1` separately in your cursor settings (28 px is available); copying does not activate it or alter desktop configuration. The cursor manager under `../../contrib/apps/hrprbar-install-cursor/` can discover the installed theme. No personal desktop settings or machine-local aliases are included.
+Do not merge with a different existing installation. Select `hyprbar-1` separately in your cursor settings (28 px is available); copying does not activate it or alter desktop configuration. The cursor manager under `../../contrib/apps/hyprbar-install-cursor/` can discover the installed theme. No personal desktop settings or machine-local aliases are included.
 
 ## Install manually
 
