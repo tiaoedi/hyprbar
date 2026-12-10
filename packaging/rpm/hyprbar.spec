@@ -96,6 +96,7 @@ install -D -m 0644 lib/assets/fonts/tabler-icons-license.txt %{buildroot}%{_lice
 %{_bindir}/hyprbar
 %{_libexecdir}/hyprbar/hyprbar-pam-helper
 %{_datadir}/applications/dev.hyprbar.Hyprbar.desktop
+%{_datadir}/applications/dev.hyprbar.Hyprbar.Annotator.desktop
 %{_datadir}/icons/hicolor/scalable/apps/hyprbar.svg
 %{_datadir}/hyprbar/
 %{_datadir}/bash-completion/completions/hyprbar
