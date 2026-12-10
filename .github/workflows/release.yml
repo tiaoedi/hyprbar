@@ -116,7 +116,7 @@ jobs:
           } > release_notes.md
 
       - name: Upload source assets
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
           name: release-assets
           path: |
@@ -191,7 +191,7 @@ jobs:
           ls -lh "./${rpm_file}" "./${rpm_file}.sha256"
 
       - name: Upload RPM assets
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
           name: rpm-assets
           path: |
@@ -208,13 +208,13 @@ jobs:
       contents: write
     steps:
       - name: Download release assets
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           name: release-assets
           path: release-assets
 
       - name: Download RPM assets
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           name: rpm-assets
           path: rpm-assets

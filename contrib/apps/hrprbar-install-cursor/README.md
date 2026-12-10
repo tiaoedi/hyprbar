@@ -8,7 +8,7 @@ Aplicativo nativo Python/Tkinter para visualizar, instalar e trocar temas locais
 ./contrib/apps/hrprbar-install-cursor/run.sh
 ```
 
-Execute a partir da raiz do repositório. Requer Linux, Python 3.10+, Tkinter, Pillow, libXcursor e uma sessão X11/XWayland para a interface. A listagem segura de ícones também requer Linux 5.6+ e uma libc que exponha `openat2`; se indisponível, a leitura de temas é recusada. `PYTHON=/caminho/do/python ./contrib/apps/hrprbar-install-cursor/run.sh` seleciona outro interpretador. O lançador verifica dependências, sem instalar pacotes. Para aplicar são necessários Hyprland com configuração Lua, GSettings, xrdb e D-Bus/systemd do usuário.
+Execute a partir da raiz do repositório. Requer Linux, Python 3.10+, Tkinter, Pillow com ImageTk (no Fedora, o pacote `python3-pillow-tk` além de `python3-pillow`), libXcursor e uma sessão X11/XWayland para a interface. A listagem segura de ícones também requer Linux 5.6+ e uma libc que exponha `openat2`; se indisponível, a leitura de temas é recusada. `PYTHON=/caminho/do/python ./contrib/apps/hrprbar-install-cursor/run.sh` seleciona outro interpretador. O lançador verifica dependências, sem instalar pacotes. Para aplicar são necessários Hyprland com configuração Lua, GSettings, xrdb e D-Bus/systemd do usuário.
 
 Este diretório contém um aplicativo auxiliar independente, não um painel nativo nem um plugin do núcleo do Hyprbar. Não participa da compilação C++/Meson e não é instalado pelo instalador principal. Não inclui temas de cursor de terceiros: lê temas locais e permite baixar pacotes das fontes configuradas por ação explícita. Licença MIT do repositório.
 

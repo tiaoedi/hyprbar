@@ -14,7 +14,7 @@ Hyprbar's architecture is source-derived; the rules below describe this fork's c
 
 - Direct Wayland + OpenGL ES only -- no toolkit overhead
 - Minimal scene graph, domain-specific to shell UI
-- Fedora 44 x86_64 source build/tests were verified; no RPM is published yet, and other targets remain unverified
+- Fedora 44 x86_64 source build/tests were verified and an RPM is published with each release; other targets remain unverified
 
 ## Stack
 

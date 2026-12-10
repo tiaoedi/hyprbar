@@ -15,9 +15,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  version:
+    name: VERSION matches RPM spec
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare VERSION with packaging/rpm/hyprbar.spec
+        run: |
+          set -euo pipefail
+          file_version=$(tr -d '[:space:]' < VERSION)
+          spec_version=$(sed -n 's/^Version:[[:space:]]*//p' packaging/rpm/hyprbar.spec | tr -d '[:space:]')
+          if [ "$spec_version" != "$file_version" ]; then
+            printf 'VERSION (%s) != spec Version (%s)\n' "$file_version" "$spec_version" >&2
+            exit 1
+          fi
+
   format:
     name: clang-format
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     container:
       image: archlinux:latest
     steps:
@@ -35,6 +53,7 @@ jobs:
   build:
     name: Build (debug)
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     container:
       image: archlinux:latest
     steps:
