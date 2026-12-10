@@ -87,7 +87,7 @@ namespace settings {
               .paddingV = Style::spaceXs * scale,
               .paddingH = Style::spaceSm * scale,
               .radius = Style::scaledRadiusSm(scale),
-              .onClick = [url = std::string(link.url)]() { (void)net::openInBrowser(url); },
+              .onClick = [url = std::string(link.url)] { (void)net::openInBrowser(url); },
           })
       );
     }

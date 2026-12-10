@@ -539,7 +539,7 @@ namespace noctalia::config {
       if (ec) {
         return std::unexpected("failed to resolve source directory " + sourceRoot.string() + ": " + ec.message());
       }
-      const auto canonicalFile = std::filesystem::canonical(sourceFile, ec);
+      auto canonicalFile = std::filesystem::canonical(sourceFile, ec);
       if (ec) {
         return std::unexpected("failed to resolve symlink " + sourceFile.string() + ": " + ec.message());
       }
