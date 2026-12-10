@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
-      image: archlinux@sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edcfe567bc
+      image: archlinux@sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edc3ada279b0515cdfe567bc
     steps:
       - name: Install tools
         run: |
@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     container:
-      image: archlinux@sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edcfe567bc
+      image: archlinux@sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edc3ada279b0515cdfe567bc
     steps:
       - name: Install dependencies
         run: |
@@ -89,7 +89,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     container:
-      image: archlinux@sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edcfe567bc
+      image: archlinux@sha256:7ce4d7b3fadf988721f261c0905557907eaa30f6edc3ada279b0515cdfe567bc
     steps:
       - name: Install dependencies
         run: |
