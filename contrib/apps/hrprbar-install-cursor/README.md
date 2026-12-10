@@ -148,6 +148,8 @@ cd contrib/apps/hrprbar-install-cursor
 ./run.sh --list
 ./run.sh --smoke-test
 python3 -m unittest -v
+# ou, com exibição virtual reproducível, da raiz do repositório:
+just test-contrib   # roda ./run-tests.sh deste diretório no CI (job contrib-python)
 ```
 
 `--list` retorna JSON. `--smoke-test` constrói a interface, inspeciona widgets, renderiza amostras reais e fecha automaticamente sem aplicar. Precisa do DISPLAY da sessão e de pelo menos um tema Xcursor instalado. O teste GUI é ignorado quando não há DISPLAY. Os testes unitários de arquivos usam imagens sintéticas de teste, sem exigir um tema específico instalado; instalação/persistência usam diretórios temporários isolados em `$TMPDIR` (ou `~/.cache/hrprbar-install-cursor/tests`), nunca a configuração ativa. Testes não executam comandos de aplicação runtime ou reabertura de aplicativos.
