@@ -78,8 +78,8 @@ int main() {
 
   const std::string migratedMetadata = readFile(currentMetadata);
   ok = check(!migratedMetadata.empty(), "Hyprbar metadata file was not written from the legacy cache") && ok;
-  ok = check(migratedMetadata.find("theme.css") != std::string::npos, "legacy file entry was not preserved") && ok;
-  ok = check(migratedMetadata.find(legacyMd5) != std::string::npos, "legacy file checksum was not preserved") && ok;
+  ok = check(migratedMetadata.contains("theme.css"), "legacy file entry was not preserved") && ok;
+  ok = check(migratedMetadata.contains(legacyMd5), "legacy file checksum was not preserved") && ok;
   ok = check(fs::exists(legacyMetadata), "legacy metadata was removed before migration was verified") && ok;
   ok = check(readFile(templateFile) == legacyContents, "cached template contents were overwritten") && ok;
 
