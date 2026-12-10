@@ -1,9 +1,9 @@
 ---
 title: Gerenciador de cursores
-description: Visualizar, instalar e trocar temas com o aplicativo auxiliar hrprbar-install cursor.
+description: Visualizar, instalar e trocar temas com o aplicativo auxiliar hyprbar-install cursor.
 ---
 
-O `hrprbar-install cursor` é um aplicativo auxiliar independente em `contrib/apps/hrprbar-install-cursor`, não um painel do núcleo nem um plugin. Não é instalado pelo instalador principal do Hyprbar. A nova central **Configurações do Hyprland** abre por `./contrib/apps/hrprbar-install-cursor/run-settings.sh`; a entrada original de cursores continua disponível.
+O `hyprbar-install cursor` é um aplicativo auxiliar independente em `contrib/apps/hyprbar-install-cursor`, não um painel do núcleo nem um plugin. Não é instalado pelo instalador principal do Hyprbar. A nova central **Configurações do Hyprland** abre por `./contrib/apps/hyprbar-install-cursor/run-settings.sh`; a entrada original de cursores continua disponível.
 
 A central reúne cursores, temas de ícones e o explorador das opções da versão do Hyprland em execução. Há busca por categoria, valores atuais/padrão e confirmação do diff. Booleanos usam **Ativado/Desativado**. Uma única ação, **Aplicar e recarregar**, inclui o valor do editor, cria backup, salva, recarrega o Lua completo e verifica os valores escalares em execução. Não é necessário preparar ou salvar em botões separados. O editor avançado abre o Lua ativo completo para monitores, atalhos, regras, animações e inicialização; não são formulários dedicados. A confirmação alerta sobre a execução de Lua/hooks; a validação sintática não comprova efeitos arbitrários do código. Falhas distinguem o arquivo salvo de opções efetivamente aplicadas.
 
@@ -18,7 +18,7 @@ Os catálogos de cursores e ícones também têm atalhos externos para Flaticon,
 Na raiz do repositório:
 
 ```sh
-./contrib/apps/hrprbar-install-cursor/run.sh
+./contrib/apps/hyprbar-install-cursor/run.sh
 ```
 
 Requer Linux, Python 3.10+, Tkinter, Pillow, libXcursor e sessão X11/XWayland. O lançador verifica dependências e não instala pacotes. Se necessário, selecione um Python compatível com a variável `PYTHON`.
@@ -31,4 +31,4 @@ Somente **Aplicar tema**, após confirmação, altera configurações. A aplica�
 
 Não há garantia de atualização imediata dos cursores em aplicativos já abertos. Caches, sandboxes e escalas de monitores podem produzir diferenças. O relatório separa configuração verificada de aparência ainda não confirmada. A reabertura assistida de navegadores nativos compatíveis é opcional, exige confirmação e pode perder formulários não salvos; nunca reinicia a sessão inteira.
 
-Consulte o README em `contrib/apps/hrprbar-install-cursor/README.md` para limites, backups e testes. Execute `./run.sh --list` para JSON e `./run.sh --smoke-test` para verificar a interface sem aplicar um tema.
+Consulte o README em `contrib/apps/hyprbar-install-cursor/README.md` para limites, backups e testes. Execute `./run.sh --list` para JSON e `./run.sh --smoke-test` para verificar a interface sem aplicar um tema.

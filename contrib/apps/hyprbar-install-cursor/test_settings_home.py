@@ -27,7 +27,7 @@ class HomeTests(unittest.TestCase):
         home.home_button.invoke()
         self.assertFalse(cursor.winfo_manager())
         self.assertTrue(home.home.winfo_manager())
-        self.assertEqual(root.title(), 'hrprbar-config — Central de configurações')
+        self.assertEqual(root.title(), 'hyprbar-config — Central de configurações')
         app.operation.assert_not_called()
 
     def test_navigation_is_ignored_during_writes(self):

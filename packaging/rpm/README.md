@@ -4,11 +4,11 @@ A partir da v5.2.1, há RPM pré-compilado e checksums SHA-256 publicados na [p�
 
 ## Verificação e instalação
 
-Baixe o RPM e os arquivos SHA-256 da mesma versão na página de Releases e verifique assim:
+Baixe o RPM e os arquivos SHA-256 da mesma versão na página de Releases e verifique assim (substitua `<versão>` pela versão da release baixada, por exemplo `5.2.1.1`):
 
 ```sh
-sha256sum -c hyprbar-5.2.1-1.fc44.x86_64.rpm.sha256
-sudo dnf install ./hyprbar-5.2.1-1.fc44.x86_64.rpm
+sha256sum -c hyprbar-<versão>-1.fc44.x86_64.rpm.sha256
+sudo dnf install ./hyprbar-<versão>-1.fc44.x86_64.rpm
 ```
 
 Releases não são assinadas por GPG nesta etapa; um SHA-256 pode detectar corrupção acidental, não comprova autoria. O pacote não é instalado no host durante a compilação.

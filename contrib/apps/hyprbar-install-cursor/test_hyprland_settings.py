@@ -44,11 +44,16 @@ class PersistenceTests(unittest.TestCase):
             self.assertIn(b'["general.border_size"] = 3',second)
             self.assertIn(b'["input.follow_mouse"] = true',second)
             self.assertEqual(second.count(m.BEGIN.encode()),1)
+            legacy=first.replace(m.BEGIN.encode(),m.LEGACY_BEGIN.encode()).replace(m.END.encode(),m.LEGACY_END.encode())
+            migrated=m.managed_config(legacy, {'input:follow_mouse':True})
+            self.assertEqual(migrated.count(m.BEGIN.encode()),1)
+            self.assertNotIn(m.LEGACY_BEGIN.encode(),migrated)
+            self.assertIn(b'["general.border_size"] = 3',migrated)
             backup=doc.save(second)
             self.assertTrue(link.is_symlink());self.assertEqual(backup.read_bytes(),b'-- original\nhl.config({})\n')
             self.assertEqual(target.stat().st_mode & 0o777,0o640)
             self.assertEqual(target.read_bytes(),second)
-            with self.assertRaises(ValueError):m.managed_config(b'-- hrprbar-settings:begin\n',{})
+            with self.assertRaises(ValueError):m.managed_config(b'-- hyprbar-settings:begin\n',{})
             with self.assertRaises(ValueError):m.managed_config(second+b'print(1)\n',{})
 
     def test_readback_failure_restores_original_from_backup(self):
@@ -88,7 +93,7 @@ class PersistenceTests(unittest.TestCase):
     def test_managed_block_rejects_tampering_and_dangerous_names(self):
         import hyprland_settings as m
         valid=m.managed_config(b'-- base\n',{'general:border_size':3})
-        for data in (valid+valid,valid.replace(b'= 3',b'= 4'),b'-- hrprbar-settings:end\n-- hrprbar-settings:begin\n',valid.replace(b'-- valores: {',b'-- valores: broken{')):
+        for data in (valid+valid,valid.replace(b'= 3',b'= 4'),b'-- hyprbar-settings:end\n-- hyprbar-settings:begin\n',valid.replace(b'-- valores: {',b'-- valores: broken{')):
             with self.assertRaises(ValueError):m.managed_config(data,{})
         for name in ('debug:manual_crash','debug.manual_crash','bad"name'):
             with self.assertRaises(ValueError):m.managed_config(b'-- base\n',{name:1})

@@ -156,7 +156,7 @@ jobs:
               xorg-x11-server-Xvfb procps-ng lua librsvg2 cairo git \
               adwaita-cursor-theme >/dev/null
             id tester >/dev/null 2>&1 || useradd -m tester
-            su tester -c "cd /src && HOME=/home/tester PYTHONDONTWRITEBYTECODE=1 sh contrib/apps/hrprbar-install-cursor/run-tests.sh"
+            su tester -c "cd /src && HOME=/home/tester PYTHONDONTWRITEBYTECODE=1 sh contrib/apps/hyprbar-install-cursor/run-tests.sh"
           '
 
   contrib-lua:

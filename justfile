@@ -56,7 +56,7 @@ test m=mode *args: (_ensure-configured m)
 # Run the settings-center Python suite (contrib app; needs xvfb, Pillow
 # with ImageTk, lua/luac and an Xcursor theme — see its README).
 test-contrib:
-    sh contrib/apps/hrprbar-install-cursor/run-tests.sh
+    sh contrib/apps/hyprbar-install-cursor/run-tests.sh
 
 # Run the bundled plugins' Lua tests (calculator, wellbeing).
 test-plugins:

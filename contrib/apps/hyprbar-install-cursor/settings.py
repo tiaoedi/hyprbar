@@ -129,8 +129,8 @@ def persist(theme, size: int, home: Path, config_home: Path | None = None, *, xc
         out=io.StringIO();parser.write(out);changes[path]=out.getvalue()
     path=(home/'.Xresources').resolve()
     resources=path.read_text() if path.exists() else ''
-    resources=re.sub(r'(?ms)^! BEGIN hrprbar-install cursor\n.*?^! END hrprbar-install cursor\n?','',resources)
-    resources+='\n! BEGIN hrprbar-install cursor\nXcursor.theme: '+theme.name+'\nXcursor.size: '+str(size)+'\n! END hrprbar-install cursor\n'
+    resources=re.sub(r'(?ms)^! BEGIN (?:hrprbar|hyprbar)-install cursor\n.*?^! END (?:hrprbar|hyprbar)-install cursor\n?','',resources)
+    resources+='\n! BEGIN hyprbar-install cursor\nXcursor.theme: '+theme.name+'\nXcursor.size: '+str(size)+'\n! END hyprbar-install cursor\n'
     changes[path]=resources
     backups=[];written=[]
     try:

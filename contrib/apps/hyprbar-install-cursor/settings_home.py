@@ -8,7 +8,7 @@ from tkinter import ttk
 from app import App
 from navigation import HOME_LABEL
 
-TITLE = 'hrprbar-config — Central de configurações'
+TITLE = 'hyprbar-config — Central de configurações'
 
 
 class SettingsHome:
@@ -85,7 +85,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=TITLE)
     parser.add_argument('--smoke-test', action='store_true', help='Construir a central sem aplicar alterações')
     args = parser.parse_args()
-    root = tk.Tk(className='hrprbar-config')
+    root = tk.Tk(className='hyprbar-config')
     app = App(root, smoke=args.smoke_test)
     home = SettingsHome(app)
     if args.smoke_test:

@@ -16,7 +16,7 @@ import settings
 import palette
 from navigation import add_home_button
 
-TITLE = 'hrprbar-install cursor'
+TITLE = 'hyprbar-install cursor'
 SHAPES = [('left_ptr','Ponteiro'),('hand2','Link'),('xterm','Texto'),('watch','Ocupado'),('crosshair','Precisão'),('fleur','Mover'),('sb_h_double_arrow','Horizontal'),('sb_v_double_arrow','Vertical')]
 
 
@@ -347,7 +347,7 @@ def main() -> None:
     args=parser.parse_args()
     if args.list:
         print(json.dumps([{'name':t.name,'path':str(t.path),'xcursor':t.xcursor,'hyprcursor':t.hyprcursor} for t in cm.discover()],ensure_ascii=False,indent=2));return
-    root=tk.Tk(className='hrprbar-install-cursor');app=App(root,args.smoke_test)
+    root=tk.Tk(className='hyprbar-install-cursor');app=App(root,args.smoke_test)
     if args.smoke_test:
         import time
         deadline=time.monotonic()+20

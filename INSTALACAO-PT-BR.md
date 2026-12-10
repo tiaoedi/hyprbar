@@ -60,7 +60,7 @@ Esse exemplo é INI: não cole essa linha dentro de um arquivo Lua. Se seu Hyprl
 
 ## 3. Central, gerenciador de cursores e gerenciador de ícones
 
-São módulos do mesmo aplicativo auxiliar Python/Tkinter, em [`contrib/apps/hrprbar-install-cursor/`](contrib/apps/hrprbar-install-cursor/), não três instalações independentes. Não participam da compilação C++ e não são instalados pelo script do núcleo.
+São módulos do mesmo aplicativo auxiliar Python/Tkinter, em [`contrib/apps/hyprbar-install-cursor/`](contrib/apps/hyprbar-install-cursor/), não três instalações independentes. Não participam da compilação C++ e não são instalados pelo script do núcleo.
 
 Dependências: Python 3.10+, Tkinter, Pillow e libXcursor. A interface precisa de uma sessão X11/XWayland; o módulo Hyprland requer `hyprctl`, configuração Lua compatível e `luac` no PATH. A aplicação de cursores também usa GSettings, `xrdb` e D-Bus/systemd do usuário. As prévias SVG de ícones usam librsvg/Cairo quando disponíveis. A descoberta segura de ícones requer Linux 5.6+ e uma libc que exponha `openat2`; ter somente o kernel adequado não garante esse suporte.
 
@@ -79,7 +79,7 @@ python3 -c 'import tkinter, PIL, ctypes.util; assert ctypes.util.find_library("X
 Abra a central:
 
 ```sh
-./contrib/apps/hrprbar-install-cursor/run-settings.sh
+./contrib/apps/hyprbar-install-cursor/run-settings.sh
 ```
 
 Na central, escolha:
@@ -91,12 +91,12 @@ Na central, escolha:
 Para abrir somente os cursores:
 
 ```sh
-./contrib/apps/hrprbar-install-cursor/run.sh
+./contrib/apps/hyprbar-install-cursor/run.sh
 ```
 
-Se usar outro Python já preparado, indique `PYTHON=/caminho/do/python` antes de um desses comandos. Os lançadores verificam dependências e não instalam pacotes. Mantenha o clone no disco: esses comandos executam os arquivos dele. Não recriam automaticamente os atalhos locais `hrprbar-config`, `hrprbar-install-cursor` ou as entradas do menu do computador antigo.
+Se usar outro Python já preparado, indique `PYTHON=/caminho/do/python` antes de um desses comandos. Os lançadores verificam dependências e não instalam pacotes. Mantenha o clone no disco: esses comandos executam os arquivos dele. Não recriam automaticamente os atalhos locais `hyprbar-config`, `hyprbar-install-cursor` ou as entradas do menu do computador antigo.
 
-Detalhes de uso, segurança, requisitos e limites: [`contrib/apps/hrprbar-install-cursor/README.md`](contrib/apps/hrprbar-install-cursor/README.md).
+Detalhes de uso, segurança, requisitos e limites: [`contrib/apps/hyprbar-install-cursor/README.md`](contrib/apps/hyprbar-install-cursor/README.md).
 
 ## 4. Instalar o tema de cursor hyprbar-1
 
@@ -209,7 +209,7 @@ Não copie configurações completas do computador antigo por cima das novas sem
 ```sh
 hyprbar --version
 hyprbar msg plugins list
-./contrib/apps/hrprbar-install-cursor/run.sh --list
+./contrib/apps/hyprbar-install-cursor/run.sh --list
 ```
 
 O último comando lista cursores em JSON, sem abrir a interface nem aplicar configurações. Abrir a central e seus módulos também não aplica mudanças automaticamente. Instalar um pacote/tema, selecionar uma opção e aplicar uma configuração são etapas diferentes.
