@@ -29,10 +29,11 @@ namespace {
   public:
     FakeBattery(
         sdbus::IConnection& connection, std::string path, std::string nativePath, std::string model, bool powerSupply,
-        bool registerChargeMethod
+        bool registerChargeMethod, bool unregisterBeforeFirstIntrospection
     )
         : connection(connection), path(std::move(path)), nativePath(std::move(nativePath)), model(std::move(model)),
-          powerSupply(powerSupply), chargeMethodRegistered(registerChargeMethod) {
+          powerSupply(powerSupply), chargeMethodRegistered(registerChargeMethod),
+          unregisterBeforeFirstIntrospection(unregisterBeforeFirstIntrospection) {
       registerObject();
     }
 
@@ -107,6 +108,7 @@ namespace {
     void reappearWithChargeMethod() {
       object.reset();
       chargeMethodRegistered = true;
+      unregisterBeforeFirstIntrospection = false;
       registerObject();
     }
 
@@ -179,6 +181,7 @@ namespace {
     bool present = true;
     mutable std::mutex stateMutex;
     bool chargeMethodRegistered = true;
+    bool unregisterBeforeFirstIntrospection = false;
     bool thresholdSupported = true;
     bool thresholdEnabled = false;
     std::uint32_t supportedSettings = 3;
@@ -219,7 +222,8 @@ namespace {
       const std::string path = "/org/freedesktop/UPower/devices/battery_" + id;
       batteries.push_back(
           std::make_unique<FakeBattery>(
-              *connection, path, "HYPRBAR_TEST_" + id, std::move(model), powerSupply, registerChargeMethod
+              *connection, path, "HYPRBAR_TEST_" + id, std::move(model), powerSupply, registerChargeMethod,
+              unregisterBeforeFirstIntrospection
           )
       );
       {
@@ -324,7 +328,7 @@ int main() {
   auto& bat0 = fake.addBattery("BAT0", "Primary Battery");
   auto& bat1 = fake.addBattery("BAT1", "Secondary Battery");
   auto& mouse = fake.addBattery("MOUSE0", "Wireless Mouse", false, false);
-  auto& retryBattery = fake.addBattery("RETRY", "Retry Battery", false, true, false);
+  auto& retryBattery = fake.addBattery("RETRY", "Retry Battery", false, true, true, true);
   auto& unsupportedMethod = fake.addBattery("NO_METHOD", "No Method Battery", false, true, false);
 
   {
@@ -332,8 +336,6 @@ int main() {
     UPowerService capabilityService(capabilityBus);
     const auto* retryInfo = findBattery(capabilityService, retryBattery.path);
     TEST_CHECK(retryInfo != nullptr && !retryInfo->chargeLimit.methodAvailable);
-    fake.removeBattery(retryBattery);
-    drainUntil(capabilityBus, [&]() { return findBattery(capabilityService, retryBattery.path) == nullptr; });
     retryBattery.reappearWithChargeMethod();
     retryBattery.emitChanged();
     drainUntil(capabilityBus, [&] {

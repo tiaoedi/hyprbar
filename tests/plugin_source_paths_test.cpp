@@ -23,8 +23,7 @@ int main() {
 
   const std::filesystem::path stateRoot = "/tmp/hyprbar-path-test-state/hyprbar";
   TEST_CHECK(
-      scripting::plugin_paths::localSourceRoot()
-      == std::filesystem::path("/tmp/hyprbar-path-test-data/hyprbar/plugins")
+      scripting::plugin_paths::localSourceRoot() == std::filesystem::path("/tmp/hyprbar-path-test-data/hyprbar/plugins")
   );
   TEST_CHECK(scripting::plugin_paths::sourceStorageRoot(gitSource) == stateRoot / "plugins/sources/official");
   TEST_CHECK(scripting::plugin_paths::gitRepoRoot(gitSource) == stateRoot / "plugins/sources/official/repo");

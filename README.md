@@ -1,96 +1,106 @@
-<p align="center">
-  <img src="assets/freedo.svg" alt="Freedo, the GNU Linux-libre mascot" width="180" />
-</p>
-
-The Freedo artwork is separately licensed under GFDL 1.3-or-later and is a trademark of GNU Linux-libre. See
-[`assets/licenses/FREEDO-NOTICE.md`](assets/licenses/FREEDO-NOTICE.md). The notice must be clarified with FSFLA before
-public redistribution of builds carrying the mark.
-
-## Features
-
-- Multi-monitor bars, taskbar, workspaces, tray, media, network, battery, brightness, weather, clipboard, and custom widgets.
-- Dock, launcher, control center, notifications, wallpaper picker, OSDs, lock screen, session panel, and desktop widgets.
-- TOML configuration with hot reload, GUI-managed overrides, themes, templates, and runtime IPC.
-- Wayland integration for layer-shell, session lock, idle behavior, clipboard, foreign toplevels, workspaces, and fractional scaling.
-- Compositor integrations including Niri, Hyprland, Sway, Scroll, Mango, Labwc, and dwl, with capabilities depending on compositor protocols and IPC.
-
 # Hyprbar
 
-Hyprbar is a native Wayland desktop shell for people who want a polished, configurable Linux desktop without stitching together a separate bar, launcher, notification daemon, lock screen, wallpaper tool, and settings UI.
+![Ícone do Hyprbar](assets/hyprbar.svg)
 
-It provides the shell layer around your compositor: bars, widgets, dock, launcher, control center, notifications, wallpaper, lock screen, session actions, clipboard history, OSDs, tray integration, and desktop widgets. The project is built directly on Wayland and OpenGL ES with no Qt or GTK dependency, so the UI, rendering, configuration, and IPC model are designed as one cohesive shell instead of a collection of unrelated panels and scripts.
+Fork independente baseado no código-fonte do **Noctalia v5.7.0**: um shell de desktop nativo para Wayland, com barra, widgets, dock, launcher, notificações, controles de sessão e seletor de papéis de parede. O Hyprbar é mantido por `tiaoedi` e não é endossado pelos mantenedores originais.
 
-## Why Hyprbar?
+- Desenvolvedor: `sebastao .o santana` (GitHub: [@tiaoedi](https://github.com/tiaoedi))
+- YouTube: [Linux Livre](https://www.youtube.com/@linuxlivre9008)
 
-Most Wayland setups leave the desktop shell to a stack of small tools: one bar, another launcher, another notification daemon, a lock screen, a wallpaper daemon, scripts for session actions, and separate config formats for each piece. That can be flexible, but it also makes a complete desktop feel fragile and hard to keep visually consistent.
+## Baixar e instalar
 
-Hyprbar solves that by providing one configurable shell layer that owns the common desktop surfaces and services while still fitting into compositor-driven Wayland workflows. It is meant for users who want the control of a custom desktop environment with fewer moving parts and a consistent UI.
+As releases publicadas no GitHub incluem o tarball do código-fonte, o RPM para Fedora 44 x86_64 e os checksums SHA-256; consulte [Releases](https://github.com/tiaoedi/hyprbar/releases). Para verificar o download, confira o `SHA256SUMS` (e, para o RPM, o arquivo `.rpm.sha256`) da mesma versão antes de instalar. Para compilar no Fedora, siga [`INSTALACAO-PT-BR.md`](INSTALACAO-PT-BR.md) e [`BUILDING.md`](BUILDING.md).
 
-Configuration and feature references are in [`docs/user/`](docs/user/). Plugin scripts retain the upstream `hyprbar.*`
-runtime API namespace for compatibility; see the plugin documentation before reusing upstream plugins.
+Para iniciar automaticamente no Hyprland, adicione `exec-once = hyprbar --daemon` à configuração do compositor. No Niri, consulte [`docs/user/compositor-settings/niri.mdx`](docs/user/compositor-settings/niri.mdx). A documentação complementar está em [`docs/user/getting-started/installation.mdx`](docs/user/getting-started/installation.mdx).
 
-## License and attribution
+## Instalação em outro PC: Hyprbar e aplicativos auxiliares
 
-- Multi-monitor bars with configurable widgets, taskbar, workspaces, system tray, media, network, battery, brightness, weather, clipboard, and custom script-backed widgets.
-- Dock, launcher, control center, notification toasts/history, wallpaper picker, OSD overlays, lock screen, session panel, and desktop widgets.
-- TOML configuration with hot reload, GUI-managed overrides, theme/palette support, template application, and IPC for runtime control.
-- Direct Wayland integration for layer-shell, session lock, idle behavior, clipboard, foreign toplevels, workspaces, fractional scaling, and compositor-specific workspace backends where needed.
+Siga o [guia completo em português](INSTALACAO-PT-BR.md) para instalar o Hyprbar, os plugins próprios, a central de configurações, os gerenciadores de ícones/cursores, o tema `hyprbar-1`, os ícones, a fonte e a extensão **Hyprbar · Nova aba**. Também estão documentadas as integrações opcionais de cores para Chrome/Brave e GTK4. O guia separa dependências, instalação, abertura e aplicação de configurações, e informa quais adaptações locais ainda exigem backup separado. Baixar o repositório não restaura automaticamente todo o desktop nem instala todos os auxiliares.
 
-## Wayland Compositor Support
+## Compatibilidade verificada
 
-Hyprbar supports Wayland compositors that provide the layer-shell protocols it needs for shell surfaces. Workspace integration works through compositor-native backends where needed, or through `ext-workspace-v1` on compositors that implement it.
+| Ambiente | Verificação deste fork |
+|---|---|
+| Fedora 44 x86_64 | Compilação do código-fonte e suíte de testes verificados; RPM publicado nas releases |
+| Hyprland 0.56.2 | Execução verificada na base 5.2.1; revalidação na 5.7.0.1 pendente |
+| Niri | Configuração de inicialização validada; execução não verificada |
+| Outros compositores/distribuições | Não verificados |
 
-Current compositor integrations include Niri, Hyprland, Sway, Scroll, Mango, Labwc, dwl, and other compatible Wayland compositors. Other compositors may run Hyprbar but can have reduced workspace, window, output, or session-action integration depending on the protocols and IPC they expose.
+É necessário iniciar em uma sessão Wayland com suporte EGL/GLES. Áudio depende de PipeWire/WirePlumber; recursos opcionais podem depender de serviços disponíveis na sessão. A compatibilidade efetiva varia conforme os protocolos e recursos oferecidos pelo compositor.
 
-## Scope
+## Integrações externas
 
-Hyprbar is a desktop shell, not a full desktop environment. It provides the visual and service layer around your Wayland compositor; window management, compositor configuration, and standalone desktop applications belong elsewhere, and non-essential features live in plugins. See [SCOPE.md](SCOPE.md) for what the project takes on and declines.
+O Hyprbar usa integrações externas para alguns recursos opcionais, como catálogos de paletas e templates, localização, consulta de IP público e OAuth do Google Calendar. A telemetria é opt-in (`telemetry_enabled = false` por padrão). Os serviços externos, seus operadores e o tratamento dos dados não são verificados por este repositório; consulte [`NETWORK-PRIVACY.md`](NETWORK-PRIVACY.md) para os endpoints e detalhes técnicos. Nenhuma política externa é apresentada como política do Hyprbar. `offline_mode = true` bloqueia novos pedidos pelo cliente HTTP compartilhado do Hyprbar, mas não cancela transferências já em andamento e não é firewall: navegador, outros processos e caminhos arbitrários de plugins podem continuar usando a rede. Caches locais ainda podem ser lidos. Veja `NETWORK-PRIVACY.md` e a documentação de [localização](docs/user/services/location.mdx), [calendário](docs/user/services/calendar.mdx) e [configuração](docs/user/configuration/shell.mdx).
 
-## Build from source
+## Instalação completa (Hyprbar + plugins próprios)
 
-Source dependencies, distro-specific package commands, build modes, and install layouts live in [BUILDING.md](BUILDING.md).
+Depois de instalar as dependências indicadas em [`BUILDING.md`](BUILDING.md), na raiz do repositório execute:
 
-## Configuration
+```sh
+./tools/install-with-community-plugins.sh
+```
 
-A ready-to-use starting config with all defaults is at [example.toml](example.toml). The full configuration reference lives in the [documentation site](https://docs.noctalia.dev/hyprbar/). The source MDX files are in [`docs/user/`](docs/user/); sync them to a local docs checkout with `tools/sync-docs.sh`.
+O script compila e instala o Hyprbar e copia os plugins próprios `calculator` e `wellbeing` para o diretório do usuário. Ele não sobrescreve plugins já existentes, não ativa atalhos/configurações e não instala os catálogos externos; consulte **Configurações → Plugins** para ativar plugins e gerenciar as fontes oficial/community.
 
-## Contributing
+## Central de configurações (aplicativo auxiliar)
 
-Developer notes, code style, contribution rules, testing, project layout, and debugging commands live in [CONTRIBUTING.md](CONTRIBUTING.md). The architecture and its invariants are described in [ARCHITECTURE.md](ARCHITECTURE.md).
+A nova **Central de configurações do Hyprland** reúne opções da versão em execução, seletor **Efeito de vidro (blur)**, editor Lua avançado com diff/backups, temas de ícones e o **hyprbar-install cursor**. Cursores têm prévias reais, tamanhos disponíveis, instalação local e nove fontes GitHub; ícones têm três fontes GitHub e aplicação separada, além de seis temas GNOME-Look catalogados com estado de segurança explícito — somente NeoLine habilitado para instalação verificada. Ambos aceitam repositório GitHub personalizado. Catálogos externos abrem somente por clique. A interface acompanha a paleta claro/escuro do Hyprbar, sem modificar a barra.
 
-See [MAINTAINERS.md](MAINTAINERS.md) for trusted release signers and the signature policy.
+Para baixar e abrir a central, inclusive depois de formatar (com as dependências instaladas):
 
-Bug reports, fixes, documentation updates, themes, and configuration examples are welcome. For general help and design discussion, join the community on [Discord](https://discord.noctalia.dev).
+```sh
+git clone --branch main https://github.com/tiaoedi/hyprbar.git
+cd hyprbar
+./contrib/apps/hyprbar-install-cursor/run-settings.sh
+# Entrada original de cursores:
+./contrib/apps/hyprbar-install-cursor/run.sh
+```
 
-## Credits
+O clone preserva o programa, não seus temas baixados nem configurações pessoais. Antes de formatar, faça um backup separado desses arquivos. Os comandos acima não instalam dependências nem criam atalhos no menu.
 
-Thank you to the [contributors](https://github.com/hyprbar-dev/hyprbar/graphs/contributors) and community members who test Hyprbar, report issues, share configurations, and help shape the project.
+É um aplicativo Python/Tkinter independente do núcleo, não instalado pelo instalador principal. Consulte [dependências, instalação segura e limites da troca em aplicativos abertos](contrib/apps/hyprbar-install-cursor/README.md). A aplicação sincroniza as configurações de cursor; alguns aplicativos precisam ser reabertos, sempre com confirmação.
 
-## Donations
+## Instalar o cursor hyprbar-1 em outro PC
 
-Donations are appreciated but completely optional.
+O tema `hyprbar-1` está incluído neste repositório, com Xcursor e Hyprcursor, fontes SVG, licença e prévia. Para instalar em outro PC Linux ou depois de formatar:
 
-<p>
-  <a href="https://www.buymeacoffee.com/hyprbar">
-    <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFF59B?style=for-the-badge&logo=buymeacoffee&logoColor=070722&labelColor=FFF59B" alt="Buy Me a Coffee">
-  </a>
-  <a href="https://ko-fi.com/hyprbardev">
-    <img src="https://img.shields.io/badge/Ko--fi-FFF59B?style=for-the-badge&logo=kofi&logoColor=070722&labelColor=FFF59B" alt="Ko-fi">
-  </a>
-</p>
+```sh
+git clone --branch main https://github.com/tiaoedi/hyprbar.git
+cd hyprbar
+mkdir -p "$HOME/.local/share/icons"
+if [ -e "$HOME/.local/share/icons/hyprbar-1" ] || [ -L "$HOME/.local/share/icons/hyprbar-1" ]; then
+    printf '%s\n' 'hyprbar-1 já existe; nenhuma cópia foi realizada.'
+else
+    cp -aT --no-clobber tools/hyprbar-cursors/hyprbar-1 "$HOME/.local/share/icons/hyprbar-1"
+fi
+```
 
-## License
+Se já tiver clonado o repositório, use a pasta existente em vez de repetir `git clone` e `cd hyprbar`.
 
-MIT License. See [LICENSE](LICENSE) for details.
+Depois, selecione **hyprbar-1** nas configurações de cursor do desktop ou na central acima. Escolha **28 px** para usar o tamanho recomendado aqui; o tema também oferece 24, 32, 40, 48 e 64 px. Copiar instala apenas o tema: não o ativa, não compila o Hyprbar e não transfere configurações pessoais. Alguns aplicativos abertos podem precisar ser reabertos para atualizar o cursor. Não use `sudo`.
 
-## Packaging
+Os arquivos ficam em [`tools/hyprbar-cursors/hyprbar-1/`](tools/hyprbar-cursors/hyprbar-1/), e os detalhes em [`tools/hyprbar-cursors/README.md`](tools/hyprbar-cursors/README.md).
 
-Distro packaging notes (description, deps, install layout, Meson options) live in [PACKAGING.md](PACKAGING.md).
+## Compilar do código-fonte
 
-## Star History
+Consulte [`BUILDING.md`](BUILDING.md) para dependências e instruções por distribuição. Exemplo:
 
-<p align="center">
-  <a href="https://noctalia.dev/shell">
-    <img src="https://api.noctalia.dev/stars-animated/hyprbar" alt="Star History" />
-  </a>
-</p>
+```sh
+git clone --depth 1 https://github.com/tiaoedi/hyprbar.git
+cd hyprbar
+just configure release
+just build release
+sudo just install release
+```
+
+Para migrar uma configuração existente, consulte a ajuda do importador de compatibilidade antes de aplicar qualquer cópia. Alguns identificadores históricos de configuração, plugins e integrações são mantidos para compatibilidade; a identidade, os caminhos novos e o desenvolvimento do projeto são próprios do Hyprbar.
+
+## Sobre o Hyprbar
+
+Abra **Configurações → Sobre** para ver a versão instalada, o desenvolvedor e os links do GitHub e do canal Linux Livre. Também é possível abrir a seção com `hyprbar msg settings-open about`.
+
+O logo fornecido pelo mantenedor (`capa-canal.jpg`) está incorporado em `assets/hyprbar.svg`, sem depender de um caminho pessoal. O mesmo asset é usado pelo ícone do aplicativo, pela seção Sobre e pelo logo padrão da Central de Controle; um `custom_image` configurado continua tendo prioridade.
+
+## Créditos e licença
+
+O histórico do código-fonte e os créditos de origem estão em [`CREDITS.md`](CREDITS.md); o processo para acompanhar novas versões do upstream está em [`UPSTREAM.md`](UPSTREAM.md). A licença principal é MIT; componentes incluídos em `third_party/` e a fonte Tabler mantêm suas próprias licenças. Consulte [`LICENSE`](LICENSE) e os avisos de cada componente antes de redistribuir.

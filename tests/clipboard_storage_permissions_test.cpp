@@ -509,8 +509,7 @@ int main() {
   TEST_CHECK(security::initializeSecurityPrimitives());
 
   const auto serial = std::chrono::steady_clock::now().time_since_epoch().count();
-  static const fs::path root =
-      fs::temp_directory_path() / ("hyprbar-clipboard-storage-test-" + std::to_string(serial));
+  static const fs::path root = fs::temp_directory_path() / ("hyprbar-clipboard-storage-test-" + std::to_string(serial));
   fs::remove_all(root);
   fs::create_directories(root);
   // TEST_CHECK exits through std::exit, which runs this, so a failed check does not leave the

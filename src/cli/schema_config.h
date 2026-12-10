@@ -78,22 +78,44 @@ namespace noctalia::cli {
       false,
   };
 
-  inline constexpr std::array kConfigImportHyprbarFlags{
-      Flag{"--config-dir", {}, "<dir>", "Hyprbar configuration source directory", {}, {}, false, false},
-      Flag{"--state-dir", {}, "<dir>", "Hyprbar state source directory", {}, {}, false, false},
-      Flag{"--data-dir", {}, "<dir>", "Hyprbar data source directory", {}, {}, false, false},
+  inline constexpr std::array kConfigImportNoctaliaFlags{
+      Flag{"--config-dir", {}, "<dir>", "Legacy configuration source directory", {}, {}, false, false},
+      Flag{"--state-dir", {}, "<dir>", "Legacy state source directory", {}, {}, false, false},
+      Flag{"--data-dir", {}, "<dir>", "Legacy data source directory", {}, {}, false, false},
       Flag{"--apply", {}, {}, "Write the import into isolated Hyprbar directories", {}, {}, false, false},
-      Flag{"--include-local-plugins", {}, {}, "Copy local plugin code from the Hyprbar data directory", {}, {}, false, false},
-      Flag{"--include-plugin-data", {}, {}, "Copy persistent plugin data from the Hyprbar state directory", {}, {}, false, false},
+      Flag{
+          "--include-local-plugins",
+          {},
+          {},
+          "Copy local plugin code from the legacy data directory",
+          {},
+          {},
+          false,
+          false
+      },
+      Flag{
+          "--include-plugin-data",
+          {},
+          {},
+          "Copy persistent plugin data from the legacy state directory",
+          {},
+          {},
+          false,
+          false
+      },
   };
-  inline constexpr Command kConfigImportHyprbarCmd{
+  inline constexpr Command kConfigImportNoctaliaCmd{
       "import-noctalia",
-      "Import Hyprbar configuration",
-      "Previews the files to import by default. Pass --apply to write them. Existing target files are never overwritten.\n"
-      "Only config TOML files and state/settings.toml are imported by default; app state, notification/clipboard history, and keyring credentials are not copied.\n"
-      "Local plugin code and persistent plugin data may be sensitive and are excluded unless their respective --include flags are passed. Imported plugin settings may activate remote plugins on startup; review the files before launching Hyprbar.",
+      "Import existing configuration",
+      "Previews the files to import by default. Pass --apply to write them. Existing target files are never "
+      "overwritten.\n"
+      "Only config TOML files and state/settings.toml are imported by default; app state, notification/clipboard "
+      "history, and keyring credentials are not copied.\n"
+      "Local plugin code and persistent plugin data may be sensitive and are excluded unless their respective "
+      "--include flags are passed. Imported plugin settings may activate remote plugins on startup; review the files "
+      "before launching Hyprbar.",
       {},
-      kConfigImportHyprbarFlags,
+      kConfigImportNoctaliaFlags,
       {},
       {},
       false,
@@ -120,11 +142,7 @@ namespace noctalia::cli {
   };
 
   inline constexpr std::array kConfigSubcommands{
-      kConfigExportCmd,
-      kConfigImportHyprbarCmd,
-      kConfigReplayReportCmd,
-      kConfigSettingsCountCmd,
-      kConfigValidateCmd,
+      kConfigExportCmd, kConfigImportNoctaliaCmd, kConfigReplayReportCmd, kConfigSettingsCountCmd, kConfigValidateCmd,
   };
   inline constexpr Command kConfigCmd{
       "config", "Validate, export, and import configuration", {}, {}, {}, {}, kConfigSubcommands, false,

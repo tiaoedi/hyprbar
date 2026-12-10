@@ -14,9 +14,9 @@ Hooks do not replace Hyprbar's built-in behavior. For example, external or IPC-i
 | Key                                        | When it fires                                                                                                                                                                                                                                                                                                                                               |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `started`                                  | Once after Hyprbar finishes startup (IPC ready).                                                                                                                                                                                                                                                                                                           |
-| `wallpaper_changed`                        | After a persisted wallpaper path change is applied. Sets `HYPRBAR_WALLPAPER_PATH` and `HYPRBAR_WALLPAPER_CONNECTOR` (for example `DP-1`; empty when the change is not tied to a live connector).                                                                                                                                                          |
+| `wallpaper_changed`                        | After a persisted wallpaper path change is applied. Sets `NOCTALIA_WALLPAPER_PATH` and `NOCTALIA_WALLPAPER_CONNECTOR` (for example `DP-1`; empty when the change is not tied to a live connector).                                                                                                                                                          |
 | `colors_changed`                           | After the theme palette is resolved and terminal templates are updated.                                                                                                                                                                                                                                                                                     |
-| `theme_mode_changed`                       | After theme templates are applied, when the resolved [`[theme].mode`](/hyprbar/theming/#mode) changes between `light` and `dark`. This is the app-facing mode, so it ignores [`shell_mode`](/hyprbar/theming/#shell_mode). Sets `HYPRBAR_THEME_MODE`, `HYPRBAR_THEME_MODE_PREVIOUS`, and `HYPRBAR_THEME_MODE_CONFIGURED` (`dark`, `light`, or `auto`). |
+| `theme_mode_changed`                       | After theme templates are applied, when the resolved [`[theme].mode`](/hyprbar/theming/#mode) changes between `light` and `dark`. This is the app-facing mode, so it ignores [`shell_mode`](/hyprbar/theming/#shell_mode). Sets `NOCTALIA_THEME_MODE`, `NOCTALIA_THEME_MODE_PREVIOUS`, and `NOCTALIA_THEME_MODE_CONFIGURED` (`dark`, `light`, or `auto`). |
 | `session_locked`                           | When the compositor confirms the session lock.                                                                                                                                                                                                                                                                                                              |
 | `session_unlocked`                         | When the session leaves the locked state.                                                                                                                                                                                                                                                                                                                   |
 | `logging_out`                              | Immediately before the session panel runs the logout sequence.                                                                                                                                                                                                                                                                                              |
@@ -27,8 +27,8 @@ Hooks do not replace Hyprbar's built-in behavior. For example, external or IPC-i
 | `battery_charging`                         | When the battery enters charging after the previous tracked battery hook state was not charging. Intermediate UPower states do not retrigger it.                                                                                                                                                                                                            |
 | `battery_discharging`                      | When the battery enters discharging after the previous tracked battery hook state was not discharging. Intermediate UPower states do not retrigger it.                                                                                                                                                                                                      |
 | `battery_plugged`                          | When the battery enters fully charged or pending charge after the previous tracked battery hook state was not plugged. Intermediate UPower states do not retrigger it.                                                                                                                                                                                      |
-| `battery_percentage_changed`               | When the normalized whole battery percentage changes. Sets `HYPRBAR_BATTERY_STATE` (`charging`, `discharging`, `empty`, `fully_charged`, `pending_charge`, `pending_discharge`, or `unknown`) and `HYPRBAR_BATTERY_PERCENT`.                                                                                                                              |
-| `power_profile_changed`                    | When the active UPower power profile changes (for example `performance`, `balanced`, or `power-saver`). Sets `HYPRBAR_POWER_PROFILE`, `HYPRBAR_POWER_PROFILE_PREVIOUS`, and `HYPRBAR_POWER_PROFILE_ORIGIN` (`hyprbar` or `external`).                                                                                                                   |
+| `battery_percentage_changed`               | When the normalized whole battery percentage changes. Sets `NOCTALIA_BATTERY_STATE` (`charging`, `discharging`, `empty`, `fully_charged`, `pending_charge`, `pending_discharge`, or `unknown`) and `NOCTALIA_BATTERY_PERCENT`.                                                                                                                              |
+| `power_profile_changed`                    | When the active UPower power profile changes (for example `performance`, `balanced`, or `power-saver`). Sets `NOCTALIA_POWER_PROFILE`, `NOCTALIA_POWER_PROFILE_PREVIOUS`, and `NOCTALIA_POWER_PROFILE_ORIGIN` (`hyprbar` or `external`).                                                                                                                   |
 
 ## Battery hooks
 
@@ -38,7 +38,7 @@ Battery hook values are exposed as environment variables, not positional argumen
 
 ```toml
 [hooks]
-battery_percentage_changed = "notify-send 'Battery' \"$HYPRBAR_BATTERY_PERCENT% ($HYPRBAR_BATTERY_STATE)\""
+battery_percentage_changed = "notify-send 'Battery' \"$NOCTALIA_BATTERY_PERCENT% ($NOCTALIA_BATTERY_STATE)\""
 ```
 
 To run an action only when the battery is discharging and has just crossed below a threshold, store the previous percentage in a small script:
@@ -60,8 +60,8 @@ state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/hyprbar"
 state_file="$state_dir/battery-percent"
 
 # Hyprbar provides these values whenever battery_percentage_changed fires.
-percent="${HYPRBAR_BATTERY_PERCENT:-}"
-battery_state="${HYPRBAR_BATTERY_STATE:-unknown}"
+percent="${NOCTALIA_BATTERY_PERCENT:-}"
+battery_state="${NOCTALIA_BATTERY_STATE:-unknown}"
 
 # Ignore the event if the percentage is missing or not a whole number.
 [[ "$percent" =~ ^[0-9]+$ ]] || exit 0
@@ -87,11 +87,11 @@ fi
 
 ## Wallpaper hooks
 
-Wallpaper hook values are exposed as environment variables, not positional arguments. `HYPRBAR_WALLPAPER_PATH` is the applied path, and `HYPRBAR_WALLPAPER_CONNECTOR` is the output connector for that wallpaper change. When multiple outputs change, the hook runs once per changed connector.
+Wallpaper hook values are exposed as environment variables, not positional arguments. `NOCTALIA_WALLPAPER_PATH` is the applied path, and `NOCTALIA_WALLPAPER_CONNECTOR` is the output connector for that wallpaper change. When multiple outputs change, the hook runs once per changed connector.
 
 ```toml
 [hooks]
-wallpaper_changed = "logger -t hyprbar-hooks \"Wallpaper on $HYPRBAR_WALLPAPER_CONNECTOR: $HYPRBAR_WALLPAPER_PATH\""
+wallpaper_changed = "logger -t hyprbar-hooks \"Wallpaper on $NOCTALIA_WALLPAPER_CONNECTOR: $NOCTALIA_WALLPAPER_PATH\""
 ```
 
 ## Examples
@@ -102,12 +102,12 @@ wallpaper_changed = "logger -t hyprbar-hooks \"Wallpaper on $HYPRBAR_WALLPAPER_C
 started = "systemctl --user start hyprbar-ready.target"
 
 # Log wallpaper changes with the connector-specific payload.
-wallpaper_changed = "logger -t hyprbar-hooks \"wallpaper: $HYPRBAR_WALLPAPER_CONNECTOR $HYPRBAR_WALLPAPER_PATH\""
+wallpaper_changed = "logger -t hyprbar-hooks \"wallpaper: $NOCTALIA_WALLPAPER_CONNECTOR $NOCTALIA_WALLPAPER_PATH\""
 colors_changed = [
   "systemctl --user reload foot-server.service",
   "logger -t hyprbar-hooks 'palette colors changed'",
 ]
-theme_mode_changed = "logger -t hyprbar-hooks \"mode: $HYPRBAR_THEME_MODE\""
+theme_mode_changed = "logger -t hyprbar-hooks \"mode: $NOCTALIA_THEME_MODE\""
 
 # Combine normal shell commands with Hyprbar IPC commands.
 session_locked = [
@@ -137,8 +137,8 @@ bluetooth_disabled = "logger -t hyprbar-hooks 'Bluetooth powered off'"
 battery_charging           = "logger -t hyprbar-hooks 'Battery charging'"
 battery_discharging        = "logger -t hyprbar-hooks 'Battery discharging'"
 battery_plugged            = "logger -t hyprbar-hooks 'Battery plugged'"
-battery_percentage_changed = "logger -t hyprbar-hooks \"Battery: $HYPRBAR_BATTERY_STATE $HYPRBAR_BATTERY_PERCENT%\""
-power_profile_changed   = "logger -t hyprbar-hooks \"Power profile: $HYPRBAR_POWER_PROFILE_PREVIOUS -> $HYPRBAR_POWER_PROFILE ($HYPRBAR_POWER_PROFILE_ORIGIN)\""
+battery_percentage_changed = "logger -t hyprbar-hooks \"Battery: $NOCTALIA_BATTERY_STATE $NOCTALIA_BATTERY_PERCENT%\""
+power_profile_changed   = "logger -t hyprbar-hooks \"Power profile: $NOCTALIA_POWER_PROFILE_PREVIOUS -> $NOCTALIA_POWER_PROFILE ($NOCTALIA_POWER_PROFILE_ORIGIN)\""
 
 # Quick test while developing a hook; not needed for Hyprbar's own notifications.
 # started = "notify-send 'Hyprbar hook' 'started fired'"

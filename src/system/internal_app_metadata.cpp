@@ -13,7 +13,7 @@ namespace internal_apps {
             .appId = "dev.hyprbar.Hyprbar",
             .windowTitle = "Hyprbar Settings",
             .displayName = "Hyprbar",
-            .iconAssetPath = "freedo.svg",
+            .iconAssetPath = "hyprbar.svg",
         },
     };
 

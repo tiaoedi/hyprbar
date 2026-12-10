@@ -40,6 +40,6 @@ Turning on `custom_schedule` without a valid `sunset` **and** `sunrise` is a con
 `sunset`/`sunrise` used to schedule day and night on their own whenever coordinates were unavailable. They now require `custom_schedule = true`. Hyprbar migrates existing configs that relied on the old behavior (times set and no coordinate source) by turning `custom_schedule` on for you. For your own config file it warns and asks you to add the key; times saved from Settings get the key written for you once.
 :::
 
-When `auto_locate = true`, location lookup goes through `noctalia.dev` to resolve approximate coordinates from your IP address. See the [Hyprbar privacy policy](https://noctalia.dev/privacy) for how this service is handled.
+Hyprbar requests approximate coordinates from the configured external location service; the destination receives the request's source IP. When `address` is used, Hyprbar URL-encodes and sends the address text to the configured geocoding endpoint. These endpoints are retained integrations; this repository does not establish their current operator or data handling. Data-retention practices have not been verified.
 
 Location resolution runs independently of Weather - `auto_locate` and `address` work even when Weather is disabled, so Night Light and Theme `auto` get real coordinates on their own.

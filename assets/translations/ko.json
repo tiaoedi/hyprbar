@@ -2242,7 +2242,7 @@
             "label": "테마 모드 변경 시"
           },
           "wallpaper-changed": {
-            "description": "배경 화면이 변경될 때 실행할 명령어. HYPRBAR_WALLPAPER_PATH 및 HYPRBAR_WALLPAPER_CONNECTOR를 제공합니다",
+            "description": "배경 화면이 변경될 때 실행할 명령어. NOCTALIA_WALLPAPER_PATH 및 HYPRBAR_WALLPAPER_CONNECTOR를 제공합니다",
             "label": "배경 화면 변경 시"
           },
           "wifi-disabled": {
@@ -2747,7 +2747,7 @@
           "placeholder": "도시, 국가"
         },
         "location-auto-locate": {
-          "description": "the plugin catalog를 통해 IP 주소에서 자동으로 위치 감지",
+          "description": "IP 주소를 기반으로 위치를 자동으로 감지",
           "label": "자동 위치 감지 (IP)"
         },
         "longitude": {

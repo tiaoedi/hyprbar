@@ -13,8 +13,8 @@ std::string_view hookKindKey(HookKind kind) {
 }
 
 int main() {
-  constexpr const char* kPathName = "HYPRBAR_WALLPAPER_PATH";
-  constexpr const char* kConnectorName = "HYPRBAR_WALLPAPER_CONNECTOR";
+  constexpr const char* kPathName = "NOCTALIA_WALLPAPER_PATH";
+  constexpr const char* kConnectorName = "NOCTALIA_WALLPAPER_CONNECTOR";
 
   HookManager hooks;
   HooksConfig config;

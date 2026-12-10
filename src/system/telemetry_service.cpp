@@ -124,7 +124,7 @@ void TelemetryService::maybeSend(
       {"ui", {{"scaleRatio", config.config().accessibility.uiScale}}},
   };
 
-  kLog.info("sending anonymous ping");
+  kLog.info("sending startup telemetry");
   httpClient.post("https://api.noctalia.dev/ping", payload.dump(), "application/json", [](bool success) {
     if (success) {
       kLog.debug("ping sent");

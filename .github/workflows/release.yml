@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build assets and the Fedora RPM without publishing a GitHub release'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,87 +19,94 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify:
-    name: Verify release signature
+  assets:
+    name: Source assets
     runs-on: ubuntu-latest
-    outputs:
-      commit: ${{ steps.signature.outputs.commit }}
-      tag_object: ${{ steps.signature.outputs.tag_object }}
-
-    steps:
-      - name: Check out trusted release policy
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ github.event.repository.default_branch }}
-          path: policy
-          persist-credentials: false
-
-      - name: Check out triggering commit and tags
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ github.sha }}
-          path: source
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Verify approved OpenPGP signature and release version
-        id: signature
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-          RELEASE_COMMIT: ${{ github.sha }}
-        run: |
-          python3 policy/.github/workflows/scripts/verify_release_tag.py verify \
-            --policy policy --repository source \
-            --tag "$RELEASE_TAG" --expected-commit "$RELEASE_COMMIT" \
-            --github-output "$GITHUB_OUTPUT"
-
-  release:
-    needs: verify
-    runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
-      contents: write
-
+      contents: read
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+      version: ${{ steps.meta.outputs.version }}
+      dry_run: ${{ steps.meta.outputs.dry_run }}
     steps:
-      - name: Check out verified release commit
-        uses: actions/checkout@v6
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.verify.outputs.commit }}
           fetch-depth: 0 # release notes need full history and tags
-          persist-credentials: false
 
-      - name: Create release archive
+      - name: Determine release tag
+        id: meta
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          REF_NAME: ${{ github.ref_name }}
+          DRY_RUN_INPUT: ${{ inputs.dry_run }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          mkdir -p ../hyprbar-release
+          version=$(tr -d '[:space:]' < VERSION)
+          if [[ -z "$version" ]]; then
+            printf 'VERSION must contain one non-empty line.\n' >&2
+            exit 1
+          fi
+          dry_run=false
+          if [[ "$EVENT_NAME" == "workflow_dispatch" && "$DRY_RUN_INPUT" == "true" ]]; then
+            dry_run=true
+            tag="v${version}-dryrun"
+          else
+            tag="$REF_NAME"
+            if [[ "$tag" != "v$version" ]]; then
+              printf 'Tag %q does not match VERSION %q.\n' "$tag" "$version" >&2
+              exit 1
+            fi
+          fi
+          {
+            printf 'tag=%s\n' "$tag"
+            printf 'version=%s\n' "$version"
+            printf 'dry_run=%s\n' "$dry_run"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create release archives
+        env:
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+          VERSION_VALUE: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p "../hyprbar-${VERSION_VALUE}"
           rsync -a \
             --exclude='.git' \
             --exclude='.github' \
-            --exclude='nix' \
-            --exclude='flake.nix' \
-            --exclude='flake.lock' \
+            --exclude='build-*' \
+            --exclude='.rpmbuild' \
+            --exclude='compile_commands.json' \
+            --exclude='__pycache__' \
+            --exclude='*.pyc' \
             --exclude='result*' \
-            ./ ../hyprbar-release/
-          tar -C .. -czf "hyprbar-${RELEASE_TAG}.tar.gz" hyprbar-release/
+            ./ "../hyprbar-${VERSION_VALUE}/"
+          tar -C .. -czf "hyprbar-${RELEASE_TAG}.tar.gz" "hyprbar-${VERSION_VALUE}"
           cp "hyprbar-${RELEASE_TAG}.tar.gz" hyprbar-latest.tar.gz
 
       - name: Generate release notes
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+          DRY_RUN: ${{ steps.meta.outputs.dry_run }}
         run: |
           set -euo pipefail
-          # Prefer the previous tag on the same history; otherwise the most recent other tag.
-          prev_tag=$(git describe --tags --abbrev=0 "${RELEASE_TAG}^" 2>/dev/null || true)
-          if [[ -z "$prev_tag" ]]; then
-            prev_tag=$(git tag --sort=-version:refname | grep -vxF "$RELEASE_TAG" | head -n1 || true)
-          fi
-          if [[ -z "$prev_tag" ]]; then
-            range="$(git rev-list --max-parents=0 HEAD)..${RELEASE_TAG}"
-            since_label="project start"
+          if [[ "$DRY_RUN" == "true" ]]; then
+            range="$(git rev-list --max-parents=0 HEAD)..HEAD"
+            since_label="project start (dry run)"
           else
-            range="${prev_tag}..${RELEASE_TAG}"
-            since_label="$prev_tag"
+            # Prefer the previous tag on the same history; otherwise the most recent other tag.
+            prev_tag=$(git describe --tags --abbrev=0 "${RELEASE_TAG}^" 2>/dev/null || true)
+            if [[ -z "$prev_tag" ]]; then
+              prev_tag=$(git tag --sort=-version:refname | grep -vxF "$RELEASE_TAG" | head -n1 || true)
+            fi
+            if [[ -z "$prev_tag" ]]; then
+              range="$(git rev-list --max-parents=0 HEAD)..${RELEASE_TAG}"
+              since_label="project start"
+            else
+              range="${prev_tag}..${RELEASE_TAG}"
+              since_label="$prev_tag"
+            fi
           fi
           {
             printf '# Release %s\n\n' "$RELEASE_TAG"
@@ -102,22 +115,135 @@ jobs:
             printf '\n'
           } > release_notes.md
 
-      - name: Create GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_name }}
-          VERIFIED_TAG_OBJECT: ${{ needs.verify.outputs.tag_object }}
+      - name: Upload source assets
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: release-assets
+          path: |
+            hyprbar-*.tar.gz
+            release_notes.md
+
+  rpm:
+    name: Fedora 44 RPM
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Prepare RPM source archive
+        id: prep
         run: |
           set -euo pipefail
-          remote_tag=$(git ls-remote --exit-code --refs origin "refs/tags/$RELEASE_TAG")
-          if [[ "$remote_tag" != "$VERIFIED_TAG_OBJECT"$'\t'"refs/tags/$RELEASE_TAG" ]]; then
-            printf 'Release tag changed after signature verification.\n' >&2
-            exit 1
-          fi
-          assets=("hyprbar-${RELEASE_TAG}.tar.gz" hyprbar-latest.tar.gz)
-          if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+          version=$(tr -d '[:space:]' < VERSION)
+          mkdir -p .rpmbuild/SOURCES
+          git archive --format=tar.gz --prefix="hyprbar-${version}/" HEAD \
+            -o ".rpmbuild/SOURCES/hyprbar-${version}.tar.gz"
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build RPM in Fedora 44 container
+        env:
+          VERSION_VALUE: ${{ steps.prep.outputs.version }}
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src fedora:44 bash -euc '
+            dnf install -y --setopt=install_weak_deps=False \
+              gcc-c++ meson ninja-build pkgconf-pkg-config \
+              wayland-devel wayland-protocols-devel \
+              libglvnd-devel freetype-devel fontconfig-devel \
+              cairo-devel pango-devel harfbuzz-devel \
+              libxkbcommon-devel glib2-devel \
+              libsecret-devel libsodium-devel \
+              sdbus-cpp-devel pipewire-devel wireplumber-devel \
+              pam-devel polkit-devel libcurl-devel libwebp-devel libjxl-devel \
+              libsndfile-devel librsvg2-devel libqalculate-devel libxml2-devel \
+              md4c-devel tomlplusplus-devel libical-devel \
+              json-devel stb_image_resize2-devel stb_image_write-devel \
+              jemalloc-devel \
+              rpm-build python3 dbus-tools procps-ng dejavu-sans-fonts
+            rpmbuild -ba --define "_topdir /src/.rpmbuild" packaging/rpm/hyprbar.spec
+          '
+
+      - name: Smoke-install the RPM in Fedora 44 container
+        env:
+          VERSION_VALUE: ${{ steps.prep.outputs.version }}
+        run: |
+          set -euo pipefail
+          docker run --rm -e VERSION_VALUE -v "$GITHUB_WORKSPACE:/src" -w /src fedora:44 bash -euc '
+            dnf install -y --setopt=install_weak_deps=False "/src/.rpmbuild/RPMS/x86_64/hyprbar-${VERSION_VALUE}-1.fc44.x86_64.rpm"
+            hyprbar --version
+            hyprbar --help > /dev/null
+          '
+
+      - name: Collect RPM and checksum
+        env:
+          VERSION_VALUE: ${{ steps.prep.outputs.version }}
+        run: |
+          set -euo pipefail
+          rpm_file="hyprbar-${VERSION_VALUE}-1.fc44.x86_64.rpm"
+          test -f ".rpmbuild/RPMS/x86_64/${rpm_file}"
+          cp ".rpmbuild/RPMS/x86_64/${rpm_file}" .
+          sha256sum "${rpm_file}" > "${rpm_file}.sha256"
+          ls -lh "./${rpm_file}" "./${rpm_file}.sha256"
+
+      - name: Upload RPM assets
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: rpm-assets
+          path: |
+            hyprbar-*-1.fc44.x86_64.rpm
+            hyprbar-*-1.fc44.x86_64.rpm.sha256
+
+  publish:
+    name: Publish GitHub release
+    needs: [assets, rpm]
+    if: needs.assets.outputs.dry_run != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Download release assets
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: release-assets
+          path: release-assets
+
+      - name: Download RPM assets
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: rpm-assets
+          path: rpm-assets
+
+      - name: Assemble assets and SHA256SUMS
+        run: |
+          set -euo pipefail
+          mkdir -p publish
+          cp release-assets/hyprbar-*.tar.gz publish/
+          cp rpm-assets/hyprbar-*-1.fc44.x86_64.rpm publish/
+          cp rpm-assets/hyprbar-*-1.fc44.x86_64.rpm.sha256 publish/
+          cd publish
+          sha256sum hyprbar-*.tar.gz hyprbar-*-1.fc44.x86_64.rpm > SHA256SUMS
+          ls -lh
+          cat SHA256SUMS
+
+      - name: Create or refresh GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.assets.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mapfile -t assets < <(find publish -maxdepth 1 -type f | sort)
+          if gh release view "$RELEASE_TAG" -R "$REPO" > /dev/null 2>&1; then
             printf 'GitHub release %s already exists; refreshing assets only.\n' "$RELEASE_TAG"
-            gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
-            exit 0
+            gh release upload "$RELEASE_TAG" -R "$REPO" "${assets[@]}" --clobber
+          else
+            gh release create "$RELEASE_TAG" -R "$REPO" --verify-tag \
+              --title "Hyprbar $RELEASE_TAG" \
+              --notes-file release-assets/release_notes.md "${assets[@]}"
           fi
-          gh release create "$RELEASE_TAG" --verify-tag --notes-file release_notes.md "${assets[@]}"

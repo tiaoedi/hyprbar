@@ -126,7 +126,8 @@ namespace {
 
 int main(const int argc, char** argv) {
   TEST_CHECK(argc == 2);
-  ::setenv("HYPRBAR_ASSETS_DIR", argv[1], 1);
+  ::setenv("HYPRBAR_APP_ASSETS_DIR", argv[1], 1);
+  ::setenv("HYPRBAR_LIBRARY_ASSETS_DIR", (std::filesystem::path(argv[1]).parent_path() / "lib" / "assets").c_str(), 1);
   checkSystemLayerKeepsBuiltinDefaults();
   checkFirstSystemBaseIsMostImportant();
   checkRepeatedSystemBaseKeepsFirstPosition();

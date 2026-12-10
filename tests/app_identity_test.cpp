@@ -111,15 +111,15 @@ namespace {
     TEST_CHECK(unresolved.icon.empty() && unresolved.exec.empty());
 
     const auto running =
-        app_identity::resolveRunningApps(std::array<std::string, 2>{noctalia.id, luciole.id}, shellOnly);
+        app_identity::resolveRunningApps(std::array<std::string, 2>{hyprbar.id, luciole.id}, shellOnly);
     TEST_CHECK(running.size() == 2);
-    TEST_CHECK(running[0].entry.id == noctalia.id && running[1].entry.id == luciole.id);
-    TEST_CHECK(running[0].entry.icon == noctalia.icon && running[1].entry.icon.empty());
+    TEST_CHECK(running[0].entry.id == hyprbar.id && running[1].entry.id == luciole.id);
+    TEST_CHECK(running[0].entry.icon == hyprbar.icon && running[1].entry.icon.empty());
 
     const auto installed = std::array<DesktopEntry, 2>{hyprbar, luciole};
     const auto matched = app_identity::findDesktopEntry(luciole.id, installed, shellOnly);
     TEST_CHECK(matched && matched->id == luciole.id && matched->icon == luciole.icon);
-    TEST_CHECK(!app_identity::findDesktopEntry(noctalia.id, std::array<DesktopEntry, 1>{luciole}));
+    TEST_CHECK(!app_identity::findDesktopEntry(hyprbar.id, std::array<DesktopEntry, 1>{luciole}));
 
     auto terminal = issueEntry("terminal", "Terminal", "terminal");
     terminal.startupWmClass = "dev.hyprbar.Terminal";

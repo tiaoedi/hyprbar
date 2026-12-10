@@ -434,9 +434,9 @@ void SetupWizardPanel::create() {
 }
 
 void SetupWizardPanel::doLayout(Renderer& renderer, float width, float height) {
-  if (m_logo != nullptr && m_logo->loadState() == ImageLoadState::Empty) {
+  if (m_logo != nullptr && !m_logo->hasImage()) {
     m_logo->setSourceFile(
-        renderer, paths::assetPath("noctalia.svg").string(), {.targetSize = 48 * static_cast<int>(contentScale())}
+        renderer, paths::assetPath("hyprbar.svg").string(), {.targetSize = 48 * static_cast<int>(contentScale())}
     );
   }
   if (m_root != nullptr) {

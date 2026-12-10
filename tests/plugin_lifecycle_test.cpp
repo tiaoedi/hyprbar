@@ -82,8 +82,8 @@ int main() {
         "noctalia.state.set('legacy_alias', true)\n",
         {}
     );
-    ok = expect(waitForState("test/hyprbar-api", "hyprbar_alias"), "Hyprbar plugin API global is unavailable") && ok;
-    ok = expect(waitForState("test/hyprbar-api", "legacy_alias"), "legacy Hyprbar plugin API alias is unavailable") && ok;
+    TEST_CHECK(waitForState("test/hyprbar-api", "hyprbar_alias"));
+    TEST_CHECK(waitForState("test/hyprbar-api", "legacy_alias"));
   }
 
   {

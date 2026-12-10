@@ -205,14 +205,14 @@ namespace {
     std::error_code ec;
     std::filesystem::remove(outPath, ec);
 
-    ::setenv("HYPRBAR_WALLPAPER_PATH", "/tmp/hyprbar test/wallpaper.png", 1);
-    ::setenv("HYPRBAR_WALLPAPER_CONNECTOR", "DP-1", 1);
+    ::setenv("NOCTALIA_WALLPAPER_PATH", "/tmp/hyprbar test/wallpaper.png", 1);
+    ::setenv("NOCTALIA_WALLPAPER_CONNECTOR", "DP-1", 1);
 
-    const std::string command = R"(printf '%s\n%s' "$HYPRBAR_WALLPAPER_PATH" "$HYPRBAR_WALLPAPER_CONNECTOR" > )"
+    const std::string command = R"(printf '%s\n%s' "$NOCTALIA_WALLPAPER_PATH" "$NOCTALIA_WALLPAPER_CONNECTOR" > )"
         + shellQuote(outPath.string());
     const bool launched = process::runAsync(command);
-    ::unsetenv("HYPRBAR_WALLPAPER_PATH");
-    ::unsetenv("HYPRBAR_WALLPAPER_CONNECTOR");
+    ::unsetenv("NOCTALIA_WALLPAPER_PATH");
+    ::unsetenv("NOCTALIA_WALLPAPER_CONNECTOR");
     TEST_CHECK(launched);
 
     std::string contents;

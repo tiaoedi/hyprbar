@@ -1,8 +1,8 @@
 Name:           hyprbar
-Version:        5.2.1
+Version:        5.7.0.1
 Release:        1%{?dist}
 Summary:        A customizable desktop shell for Wayland
-License:        MIT AND Apache-2.0 AND GFDL-1.3-or-later
+License:        MIT AND Apache-2.0
 Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  gcc-c++
@@ -42,8 +42,8 @@ BuildRequires:  stb_image_write-devel
 BuildRequires:  jemalloc-devel
 
 %description
-Hyprbar is a customizable desktop shell for Wayland, based on the Hyprbar
-upstream project. It provides panels, a launcher, notifications, wallpaper
+Hyprbar is an independent Wayland desktop shell fork based on the Noctalia
+v5.7.0 source. It provides panels, a launcher, notifications, wallpaper
 controls, settings, and other shell features.
 
 %prep
@@ -56,12 +56,17 @@ controls, settings, and other shell features.
 %check
 mkdir -p _test-home/config _test-home/state _test-home/data _test-home/cache _test-runtime
 chmod 0700 _test-home _test-home/config _test-home/state _test-home/data _test-home/cache _test-runtime
-HOME="$PWD/_test-home" XDG_CONFIG_HOME="$PWD/_test-home/config" XDG_STATE_HOME="$PWD/_test-home/state" XDG_DATA_HOME="$PWD/_test-home/data" XDG_CACHE_HOME="$PWD/_test-home/cache" XDG_RUNTIME_DIR="$PWD/_test-runtime" %meson_test
+HYPRBAR_APP_ASSETS_DIR="$PWD/assets" HYPRBAR_LIBRARY_ASSETS_DIR="$PWD/lib/assets" \
+HOME="$PWD/_test-home" \
+XDG_CONFIG_HOME="$PWD/_test-home/config" \
+XDG_STATE_HOME="$PWD/_test-home/state" \
+XDG_DATA_HOME="$PWD/_test-home/data" \
+XDG_CACHE_HOME="$PWD/_test-home/cache" \
+XDG_RUNTIME_DIR="$PWD/_test-runtime" \
+%meson_test
 
 %install
 %meson_install
-install -D -m 0644 assets/licenses/GFDL-1.3.txt %{buildroot}%{_licensedir}/%{name}/GFDL-1.3.txt
-install -D -m 0644 assets/licenses/FREEDO-NOTICE.md %{buildroot}%{_licensedir}/%{name}/FREEDO-NOTICE.md
 
 %{buildroot}%{_bindir}/hyprbar completions bash > bash-completion
 %{buildroot}%{_bindir}/hyprbar completions zsh > zsh-completion
@@ -71,25 +76,27 @@ install -D -m 0644 zsh-completion %{buildroot}%{_datadir}/zsh/site-functions/_hy
 install -D -m 0644 fish-completion %{buildroot}%{_datadir}/fish/vendor_completions.d/hyprbar.fish
 
 install -D -m 0644 LICENSE %{buildroot}%{_licensedir}/%{name}/LICENSE
-install -D -m 0644 third_party/wuffs/LICENSE-MIT %{buildroot}%{_licensedir}/%{name}/wuffs-LICENSE-MIT
-install -D -m 0644 third_party/wuffs/LICENSE-APACHE %{buildroot}%{_licensedir}/%{name}/wuffs-LICENSE-APACHE
+install -D -m 0644 lib/third_party/wuffs/LICENSE-MIT %{buildroot}%{_licensedir}/%{name}/wuffs-LICENSE-MIT
+install -D -m 0644 lib/third_party/wuffs/LICENSE-APACHE %{buildroot}%{_licensedir}/%{name}/wuffs-LICENSE-APACHE
 install -D -m 0644 third_party/material_color_utilities/LICENSE %{buildroot}%{_licensedir}/%{name}/material-color-utilities-LICENSE
 install -D -m 0644 third_party/luau/lua_LICENSE.txt %{buildroot}%{_licensedir}/%{name}/luau-lua_LICENSE.txt
 install -D -m 0644 third_party/luau/LICENSE.txt %{buildroot}%{_licensedir}/%{name}/luau-LICENSE.txt
 install -D -m 0644 third_party/fzy/LICENSE %{buildroot}%{_licensedir}/%{name}/fzy-LICENSE
+install -D -m 0644 lib/assets/fonts/tabler-icons-license.txt %{buildroot}%{_licensedir}/%{name}/tabler-icons-LICENSE.txt
 
 %files
 %license %{_licensedir}/%{name}/LICENSE
-%license %{_licensedir}/%{name}/GFDL-1.3.txt
-%license %{_licensedir}/%{name}/FREEDO-NOTICE.md
 %license %{_licensedir}/%{name}/wuffs-LICENSE-MIT
 %license %{_licensedir}/%{name}/wuffs-LICENSE-APACHE
 %license %{_licensedir}/%{name}/material-color-utilities-LICENSE
 %license %{_licensedir}/%{name}/luau-lua_LICENSE.txt
 %license %{_licensedir}/%{name}/luau-LICENSE.txt
 %license %{_licensedir}/%{name}/fzy-LICENSE
+%license %{_licensedir}/%{name}/tabler-icons-LICENSE.txt
 %{_bindir}/hyprbar
+%{_libexecdir}/hyprbar/hyprbar-pam-helper
 %{_datadir}/applications/dev.hyprbar.Hyprbar.desktop
+%{_datadir}/icons/hicolor/scalable/apps/hyprbar.svg
 %{_datadir}/hyprbar/
 %{_datadir}/bash-completion/completions/hyprbar
 %{_datadir}/zsh/site-functions/_hyprbar

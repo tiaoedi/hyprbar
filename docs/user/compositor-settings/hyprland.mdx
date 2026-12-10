@@ -5,9 +5,6 @@ sidebar:
   order: 5
 ---
 
-import ImageLightbox from '../../../../components/ImageLightbox.astro';
-import blur1 from '../../assets/hyprland-blur/hyprland-blur-1-v5.png';
-
 Add the following settings to your Hyprland Lua configuration file (usually found at `~/.config/hypr/hyprland.lua`).
 
 ## Autostart Hyprbar
@@ -114,8 +111,6 @@ hl.layer_rule({
 ## Blur
 
 Enable blur for Hyprbar's bar, panels, dock, and notifications.
-
-<ImageLightbox src={blur1} alt="Blurred Hyprbar surfaces" />
 
 ```lua
 hl.layer_rule({

@@ -246,8 +246,7 @@ int main() {
   // drops the key again and the legacy-config warning will be back.
   const std::filesystem::path customScheduleRoot = root / "custom-schedule-case";
   writeFile(
-      customScheduleRoot / "config" / "hyprbar" / "config.toml",
-      "[location]\nsunset = \"20:30\"\nsunrise = \"07:30\"\n"
+      customScheduleRoot / "config" / "hyprbar" / "config.toml", "[location]\nsunset = \"20:30\"\nsunrise = \"07:30\"\n"
   );
   ::setenv("HYPRBAR_CONFIG_HOME", (customScheduleRoot / "config").c_str(), 1);
   ::setenv("XDG_STATE_HOME", (customScheduleRoot / "state").c_str(), 1);

@@ -115,7 +115,7 @@ namespace scripting {
         || encodeToken(bytes.bytes()) != secret) {
       return std::nullopt;
     }
-    constexpr char prefix[] = "hyprbar-recommend-v1\0";
+    constexpr char prefix[] = "noctalia-recommend-v1\0";
     std::string message(prefix, sizeof(prefix) - 1);
     message += key;
     std::array<std::uint8_t, crypto_auth_hmacsha256_BYTES> digest{};

@@ -13,7 +13,7 @@
 
 namespace security {
 
-  inline constexpr std::string_view SecretStoreSchemaName = "dev.hyprbar.Secret";
+  inline constexpr std::string_view SecretStoreSchemaName = "dev.noctalia.Secret";
 
   struct SecretId {
     std::string scope;
