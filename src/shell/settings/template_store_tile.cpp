@@ -1,5 +1,6 @@
 #include "shell/settings/template_store_tile.h"
 
+#include "render/scene/tooltip_content.h"
 #include "ui/builders.h"
 #include "ui/controls/checkbox.h"
 #include "ui/controls/label.h"
@@ -14,9 +15,9 @@ namespace settings {
     setAlign(FlexAlign::Center);
     setGap(Style::spaceXs * scale);
     setPadding(Style::spaceXs * scale, Style::spaceSm * scale);
-    setFill(colorSpecFromRole(ColorRole::SurfaceVariant, 0.45F));
-    setBorder(colorSpecFromRole(ColorRole::Outline, Style::disabledOutlineAlpha), Style::borderWidth * scale);
-    setRadius(Style::scaledRadiusMd(scale));
+    setFill(colorSpecFromRole(ColorRole::SurfaceContainerLow));
+    setBorder(colorSpecFromRole(ColorRole::OutlineVariant, Style::disabledOutlineAlpha), Style::borderWidth * scale);
+    setStyleRadius(Style::radiusMd, scale);
 
     addChild(
         ui::checkbox({
@@ -50,25 +51,57 @@ namespace settings {
         })
     );
     addChild(std::move(text));
+    addChild(
+        ui::button({
+            .out = &m_readmeButton,
+            .glyph = "external-link",
+            .glyphSize = Style::fontSizeBody * scale,
+            .controlHeight = Style::controlHeightSm * scale,
+            .variant = ButtonVariant::Ghost,
+            .width = Style::controlHeightSm * scale,
+            .height = Style::controlHeightSm * scale,
+            .visible = false,
+            .participatesInLayout = false,
+            .configure = [](Button& button) {
+              button.setHitTestVisible(false);
+              button.setTabStop(false);
+            },
+        })
+    );
   }
 
   void TemplateStoreTile::bind(
-      std::string_view name, std::string_view category, bool enabled, bool selected, bool hovered,
+      std::string_view name, std::string_view category, bool enabled, bool selected, bool hovered, bool hasReadme,
       std::function<void(bool enabled)> onToggle
   ) {
-    m_nameLabel->setText(std::string(name));
-    m_categoryLabel->setText(std::string(category));
+    m_nameLabel->setText(name);
+    m_categoryLabel->setText(category);
 
     const bool hasCategory = !category.empty();
     m_categoryLabel->setVisible(hasCategory);
     m_categoryLabel->setParticipatesInLayout(hasCategory);
+    m_readmeButton->setVisible(hasReadme);
+    m_readmeButton->setParticipatesInLayout(hasReadme);
+    // A click toggles the template, so the grid selection marks where Enter acts: the focus ring, with the
+    // highlight fill unless the template is enabled (chosen).
+    const bool resting = !enabled && !selected && !hovered;
+    const auto state = selected && !enabled
+        ? highlightedItemColors()
+        : itemStateColors(
+              enabled, hovered,
+              {colorSpecFromRole(ColorRole::SurfaceContainerLow), colorSpecFromRole(ColorRole::OnSurface)}
+          );
+    auto readmePalette = Button::defaultPalette(ButtonVariant::Ghost);
+    readmePalette.normal.label = state.label;
+    readmePalette.hover.bg = colorSpecFromRole(ColorRole::Surface);
+    readmePalette.hover.label = colorSpecFromRole(ColorRole::OnSurface);
+    m_readmeButton->setCustomPalette(readmePalette);
 
     if (m_checkbox != nullptr) {
       m_checkbox->setOnChange(nullptr);
       m_checkbox->setChecked(enabled);
       m_checkbox->setCheckedColors(
-          colorSpecFromRole(ColorRole::Surface), colorSpecFromRole(ColorRole::OnPrimary),
-          colorSpecFromRole(ColorRole::Primary)
+          colorSpecFromRole(ColorRole::Surface), state.label, colorSpecFromRole(ColorRole::Primary)
       );
       m_checkbox->setOnChange([onToggle = std::move(onToggle)](bool next) {
         if (onToggle) {
@@ -77,24 +110,35 @@ namespace settings {
       });
     }
 
-    // Same palette as built-in template Button::ButtonPalette (normal / hover).
-    const float borderWidth = Style::borderWidth * m_scale;
-    if (enabled) {
-      setFill(colorSpecFromRole(ColorRole::Primary));
-      setBorder(colorSpecFromRole(ColorRole::Primary, 0.9F), borderWidth);
-      m_nameLabel->setColor(colorSpecFromRole(ColorRole::OnPrimary));
-      m_categoryLabel->setColor(colorSpecFromRole(ColorRole::OnPrimary, 0.75F));
-    } else if (hovered || selected) {
-      setFill(colorSpecFromRole(ColorRole::Hover));
-      setBorder(colorSpecFromRole(ColorRole::Hover), borderWidth);
-      m_nameLabel->setColor(colorSpecFromRole(ColorRole::OnHover));
-      m_categoryLabel->setColor(colorSpecFromRole(ColorRole::OnHover, 0.75F));
+    setFill(state.fill);
+    if (selected) {
+      setBorder(focusRingColorSpec(), Style::focusRingWidth * m_scale);
     } else {
-      setFill(colorSpecFromRole(ColorRole::SurfaceVariant, 0.45F));
-      setBorder(colorSpecFromRole(ColorRole::Outline, Style::disabledOutlineAlpha), borderWidth);
-      m_nameLabel->setColor(colorSpecFromRole(ColorRole::OnSurface));
-      m_categoryLabel->setColor(colorSpecFromRole(ColorRole::OnSurfaceVariant));
+      setBorder(
+          resting ? colorSpecFromRole(ColorRole::OutlineVariant, Style::disabledOutlineAlpha) : state.fill,
+          Style::borderWidth * m_scale
+      );
     }
+    m_nameLabel->setColor(state.label);
+    m_categoryLabel->setColor(resting ? colorSpecFromRole(ColorRole::OnSurfaceVariant) : state.label);
+  }
+
+  void TemplateStoreTile::setReadmeHovered(bool hovered) { m_readmeButton->setHoveredVisual(hovered); }
+
+  bool TemplateStoreTile::hitTestReadme(float cellWidth, float cellHeight, float scale, float localX, float localY) {
+    const auto insets = readmeTooltipAnchorInsets(cellWidth, cellHeight, scale);
+    return localX >= insets.left
+        && localX < cellWidth - insets.right
+        && localY >= insets.top
+        && localY < cellHeight - insets.bottom;
+  }
+
+  TooltipAnchorInsets TemplateStoreTile::readmeTooltipAnchorInsets(float cellWidth, float cellHeight, float scale) {
+    const float size = Style::controlHeightSm * scale;
+    const float inset = Style::spaceSm * scale;
+    const float left = Style::rtl() ? inset : cellWidth - inset - size;
+    const float top = (cellHeight - size) * 0.5F;
+    return TooltipAnchorInsets{.top = top, .right = cellWidth - left - size, .bottom = top, .left = left};
   }
 
 } // namespace settings

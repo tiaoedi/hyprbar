@@ -15,7 +15,7 @@ public:
   struct Options {
     [[nodiscard]] static std::string defaultCustomImage();
 
-    std::string glyph = "noctalia";
+    std::string glyph = "hyprbar";
     std::string customImage = defaultCustomImage();
     bool customImageColorize = false;
   };

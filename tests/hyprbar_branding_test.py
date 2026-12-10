@@ -12,7 +12,7 @@ from typing import Any
 
 
 ALLOWED_TECHNICAL_TOKENS = re.compile(
-    r"(?i)noctalia-(?:dock|osd)"
+    r"(?i)hyprbar-(?:dock|osd)"
     r"|noctalia-greeter(?:-[a-z0-9_-]+)?"
     r"|noctalia-glyph:[a-z0-9_-]*"
     r"|noctalia/[a-z0-9_./-]+"
@@ -30,8 +30,8 @@ ALLOWED_TECHNICAL_TOKENS = re.compile(
 BRAND = re.compile(r"(?i)noctalia")
 # Legal provenance only: exact locale, key and complete value, never a blanket brand exemption.
 ABOUT_PROVENANCE = {
-    ("en.json", "settings.about.provenance"): "Hyprbar is an independent fork based on Noctalia v5.2.1.",
-    ("pt-BR.json", "settings.about.provenance"): "Hyprbar é um fork independente baseado no Noctalia v5.2.1.",
+    ("en.json", "settings.about.provenance"): "Hyprbar is an independent fork based on Noctalia v5.7.0.",
+    ("pt-BR.json", "settings.about.provenance"): "Hyprbar é um fork independente baseado no Noctalia v5.7.0.",
 }
 # Known provider/endpoint attributions are unsupported by the inspected client path.
 LOCATION_SOURCE_CLAIM = re.compile(
@@ -51,6 +51,8 @@ PERSISTENT_COMPATIBILITY_LITERALS = {
     "src/security/secret_store.cpp": {"noctalia"},
     "src/theme/community_templates.cpp": {".noctalia-cache.json"},
     "src/theme/firefox_theme/manifest.cpp": {"Noctalia Pywalfox native messaging host"},
+    # Voter tokens are derived with the upstream catalog's context string.
+    "src/scripting/plugin_recommendations.cpp": {"noctalia-recommend-v1\\0"},
 }
 # The GTK helper recognizes the previous import only to rewrite it to Hyprbar's CSS file.
 TEMPLATE_COMPATIBILITY_REPLACEMENTS = {
@@ -64,9 +66,9 @@ CPP_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
 
 
 FORK_ORIGIN_DESCRIPTIONS = {
-    "README.md": "Fork independente baseado no código-fonte do **Noctalia v5.2.1**:",
-    "CREDITS.md": "Hyprbar is an independent fork based on the Noctalia v5.2.1 source project",
-    "INSTALACAO-PT-BR.md": "O Hyprbar é um fork independente baseado no Noctalia v5.2.1.",
+    "README.md": "Fork independente baseado no código-fonte do **Noctalia v5.7.0**:",
+    "CREDITS.md": "Hyprbar is an independent fork based on the Noctalia v5.7.0 source project",
+    "INSTALACAO-PT-BR.md": "O Hyprbar é um fork independente baseado no Noctalia v5.7.0.",
     "UPSTREAM.md": "O Hyprbar é um fork independente do Noctalia",
 }
 
@@ -228,7 +230,6 @@ def main(root: Path) -> int:
         "hyprbar.svg",
         "hyprbar-wallpaper.svg",
         "hyprbar-wallpaper.png",
-        "fonts/hyprbar-tabler.ttf",
     ):
         if not (assets / relative).is_file():
             errors.append(f"missing Hyprbar asset: {relative}")
@@ -236,6 +237,7 @@ def main(root: Path) -> int:
         "noctalia.svg",
         "noctalia-wallpaper.png",
         "fonts/noctalia-tabler.ttf",
+        "lib/assets/fonts/noctalia-tabler.ttf",
         "freedo.svg",
         "licenses/GFDL-1.3.txt",
         "licenses/FREEDO-NOTICE.md",
@@ -306,7 +308,9 @@ def main(root: Path) -> int:
         if BRAND.search(residual):
             errors.append(f"{source.relative_to(root)}: old product branding remains outside the fork-origin description")
 
-    font_path = assets / "fonts" / "hyprbar-tabler.ttf"
+    if not (root / "lib" / "assets" / "fonts" / "hyprbar-tabler.ttf").is_file():
+        errors.append("missing Hyprbar asset: lib/assets/fonts/hyprbar-tabler.ttf")
+    font_path = root / "lib" / "assets" / "fonts" / "hyprbar-tabler.ttf"
     if font_path.is_file():
         try:
             names = font_name_strings(font_path)
@@ -327,8 +331,7 @@ def main(root: Path) -> int:
         if BRAND.search(residual):
             errors.append(f"{source.relative_to(root)}: old product branding remains outside technical identifiers and code examples")
 
-    source_root = root / "src"
-    for source in sorted(source_root.rglob("*")):
+    for source in sorted([*root.glob("src/**/*"), *root.glob("lib/**/*")]):
         if source.suffix not in {".cpp", ".h", ".hpp"}:
             continue
         relative = str(source.relative_to(root))

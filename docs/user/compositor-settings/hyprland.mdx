@@ -41,6 +41,7 @@ hl.config({
 
     blur = {
       enabled = true,
+      xray = true,
       size = 3,
       passes = 2,
       vibrancy = 0.1696,
@@ -76,6 +77,7 @@ hl.bind(mainMod .. "+Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 hl.bind(mainMod .. "+S", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 hl.bind(mainMod .. "+comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
+hl.bind("ALT + SHIFT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold reverse"))
 
 -- Media keys
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"))
@@ -88,24 +90,58 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"))
 hl.window_rule({
     match = { class = "dev.hyprbar.Hyprbar" },
     float = true,
-    size = { 1080, 920 },
+    size = "monitor_w*0.5625 monitor_h*0.85",
+})
+```
+
+## Layer Animations
+
+Disable Hyprland's built-in layer animations for Hyprbar. Hyprbar animates its own surfaces; Hyprland's `layersIn`/`layersOut` animations run on top of them and cause visual glitches, such as a panel tearing when it is reopened while still closing. Add this rule even if you do not use blur.
+
+```lua
+hl.layer_rule({
+  name = "hyprbar-no-anim",
+  match = {
+    namespace = "^hyprbar-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
+  },
+  no_anim = true,
 })
 ```
 
 ## Blur
 
 Enable blur for Hyprbar's bar, panels, dock, and notifications.
-We also disable Hyprland's built-in layer animations for Hyprbar so they do not interfere with Hyprbar's own animations.
 
 ```lua
 hl.layer_rule({
-  name = "hyprbar",
+  name = "hyprbar-blur",
   match = {
     namespace = "^hyprbar-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
   },
-  no_anim = true,
   ignore_alpha = 0.5,
   blur = true,
   blur_popups = true,
 })
 ```
+
+## Permissions
+
+If you use Hyprland's [permission system](https://wiki.hypr.land/configuring/core/advanced-configuration/permissions/) (`ecosystem.enforce_permissions = true`), allow Hyprbar to capture the screen and to connect its virtual keyboard. Without these rules, Hyprland asks for permission or denies access, depending on your other rules.
+
+- `screencopy` is used for screenshots and lock screen desktop capture.
+- `keyboard` is used for clipboard and launcher auto-paste. Hyprland names Hyprbar's virtual keyboard `hl-virtual-keyboard-hyprbar`.
+
+```lua
+hl.config({
+  ecosystem = {
+    enforce_permissions = true,
+  },
+})
+
+hl.permission("^/usr/bin/hyprbar$", "screencopy", "allow")
+hl.permission("^hl-virtual-keyboard-hyprbar$", "keyboard", "allow")
+```
+
+If Hyprbar is installed somewhere else, for example `/usr/local/bin/hyprbar`, change the binary path to match. Run `readlink -f "$(command -v hyprbar)"` to find the path. If you have a catch-all `keyboard` rule such as `hl.permission(".*", "keyboard", "deny")`, keep it after the Hyprbar rule.
+
+Hyprland does not reload permission rules on config reload. Restart Hyprland after you change them.

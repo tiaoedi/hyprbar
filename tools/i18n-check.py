@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Static i18n checks for noctalia.
+Static i18n checks for hyprbar.
 
   1) Missing keys (always on): every i18n::tr / i18n::trp string literal key must exist
      in assets/translations/en.json. Exit 1 when any are missing.
@@ -11,7 +11,7 @@ Static i18n checks for noctalia.
      string construction (e.g. prefix + variable) are reported separately as "possibly
      dynamic". Use --fail-on-unused to exit 1.
 
-  3) --raw: flag likely user-visible string literals in src/ui/ and src/shell/ that are
+  3) --raw: flag likely user-visible string literals in lib/ui/ and src/shell/ that are
      not wrapped in i18n::tr. Two tiers:
        (a) setter calls: setText, setPlaceholder, setTitle, … (always included)
        (b) any multi-word "…" literal in real code (add --setters-only to skip this tier)
@@ -41,8 +41,8 @@ from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TRANSLATIONS = ROOT / "assets" / "translations" / "en.json"
-DEFAULT_SRC = ROOT / "src"
-DEFAULT_RAW_ROOTS = ("src/ui", "src/shell")
+DEFAULT_SRC_ROOTS = (ROOT / "src", ROOT / "lib")
+DEFAULT_RAW_ROOTS = ("lib/ui", "src/shell")
 
 # i18n::tr("a.b.c", ...) or i18n::tr("a.b.c")
 TR_RE = re.compile(r'i18n::tr\s*\(\s*"([^"]+)"')
@@ -79,7 +79,7 @@ RAW_UI_LITERAL_RE = re.compile(
 HAS_I18N = re.compile(r"i18n::tr(?:p)?\s*\(")
 IGNORE_LINE_MARK = re.compile(r"//\s*check-i18n:ignore-line\b|//\s*i18n:ignore-line\b")
 SKIP_LINE_HINT = re.compile(
-    r"(assert\s*\(|static_assert\s*\(|\bkLog\w*\.|\buiAssert|\bLogger\b|\bstd::cerr\b|\bspdlog::|\bNOCTALIA_DEBUG\b|\bthrow\b)",
+    r"(assert\s*\(|static_assert\s*\(|\bkLog\w*\.|\buiAssert|\bLogger\b|\bstd::cerr\b|\bspdlog::|\bHYPRBAR_DEBUG\b|\bthrow\b)",
 )
 
 # Any "..." literal on a code line (after stripping // comments); used for wide scan
@@ -155,14 +155,14 @@ def _ascii_letter_count(s: str) -> int:
 
 
 def is_placeholder_or_internal_literal(s: str) -> bool:
-    """Non–user-copy literals (empty, gauges, paths, noctalia: commands, etc.)."""
+    """Non–user-copy literals (empty, gauges, paths, hyprbar: commands, etc.)."""
     t = s.strip()
     if not t:
         return True
     low = t.lower()
     if low in _IGNORE_LITERAL_LOWER:
         return True
-    if low.startswith("noctalia:"):
+    if low.startswith("hyprbar:"):
         return True
     # digits / percent / separators only (e.g. "660", "0%", "100%")
     if re.fullmatch(r"[\d.\s%+-]+", t):
@@ -381,13 +381,19 @@ def main() -> int:
         default=DEFAULT_TRANSLATIONS,
         help="Path to translations JSON (default: en.json)",
     )
-    ap.add_argument("--src", type=Path, default=DEFAULT_SRC, help="Root for i18n key scan (default: src/)")
+    ap.add_argument(
+        "--src",
+        type=Path,
+        nargs="+",
+        default=list(DEFAULT_SRC_ROOTS),
+        help="Roots for i18n key scan (default: src/ lib/)",
+    )
     ap.add_argument(
         "--raw-roots",
         nargs="*",
         metavar="REL_PATH",
         default=list(DEFAULT_RAW_ROOTS),
-        help="Repo-relative dirs for raw UI literal scan (default: src/ui src/shell)",
+        help="Repo-relative dirs for raw UI literal scan (default: lib/ui src/shell)",
     )
     ap.add_argument(
         "--exclude",
@@ -434,7 +440,8 @@ def main() -> int:
     all_key_prefixes: set[str] = set()
     raw_hits: list[tuple[Path, int, str, str]] = []
 
-    for path in iter_source_files(args.src, (".cpp", ".h"), excludes):
+    source_files = (path for src in args.src for path in iter_source_files(src, (".cpp", ".h"), excludes))
+    for path in source_files:
         try:
             text = path.read_text(encoding="utf-8")
         except OSError as e:

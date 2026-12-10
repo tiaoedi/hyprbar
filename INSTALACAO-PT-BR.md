@@ -1,6 +1,6 @@
 # Instalar o Hyprbar e seus aplicativos auxiliares em outro PC
 
-Este guia reúne a instalação do Hyprbar e dos auxiliares distribuídos neste repositório. Não é um backup do computador nem um instalador de todos os programas pessoais. O Hyprbar é um fork independente baseado no Noctalia v5.2.1.
+Este guia reúne a instalação do Hyprbar e dos auxiliares distribuídos neste repositório. Não é um backup do computador nem um instalador de todos os programas pessoais. O Hyprbar é um fork independente baseado no Noctalia v5.7.0.
 
 ## 1. Preparar o sistema e baixar uma única vez
 

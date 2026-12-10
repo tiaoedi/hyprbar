@@ -11,7 +11,7 @@ Prebuilt packages and checksums are published on the GitHub Releases page starti
 | Field | Hyprbar value |
 |---|---|
 | Package | `hyprbar` |
-| Version base | `5.2.1.1` — upstream version `5.2.1` plus Hyprbar revision `1` (see [`UPSTREAM.md`](UPSTREAM.md)) |
+| Version base | `5.7.0.1` — upstream version `5.7.0` plus Hyprbar revision `1` (see [`UPSTREAM.md`](UPSTREAM.md)) |
 | Executable | `hyprbar` |
 | Desktop entry | `dev.hyprbar.Hyprbar.desktop` |
 | Icon | `hyprbar` (original Hyprbar vector artwork) |
@@ -30,7 +30,7 @@ Build with Meson and Ninja as described in [`BUILDING.md`](BUILDING.md). Distrib
 <prefix>/share/icons/hicolor/scalable/apps/hyprbar.svg
 ```
 
-The runtime also supports a portable bundle containing `hyprbar` and `assets/`. Asset lookup is implemented in `src/core/files/resource_paths.cpp`; `HYPRBAR_ASSETS_DIR` is the explicit asset-root override. Confirm this lookup and the staged install tree whenever asset names or Meson install rules change.
+The runtime also supports a portable bundle containing `hyprbar` and `assets/`. Asset lookup is implemented in `lib/core/files/resource_paths.cpp`; `HYPRBAR_APP_ASSETS_DIR` and `HYPRBAR_LIBRARY_ASSETS_DIR` are the explicit asset-root overrides. Confirm this lookup and the staged install tree whenever asset names or Meson install rules change.
 
 The RPM spec generates Bash, Zsh, and Fish completions from the freshly built executable. Its `%check` uses isolated HOME/XDG directories. See [`packaging/rpm/README.md`](packaging/rpm/README.md) for source archive and build commands.
 

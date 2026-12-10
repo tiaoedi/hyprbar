@@ -1100,7 +1100,6 @@
         },
         "picker": {
           "empty": "لم يتم العثور على ودجت",
-          "instance-description": "ودجت مسمّاة من النوع \"{type}\"",
           "instance-toggle": "ودجت مسمّى",
           "placeholder": "البحث في ودجت..."
         },
@@ -1114,9 +1113,6 @@
           "groups": {
             "actions": "الإجراءات",
             "behavior": "السلوك",
-            "grouping": "التجميع",
-            "presentation": "العرض",
-            "runtime": "وقت التشغيل",
             "taskbar": {
               "grouping": "التجميع",
               "windows": "النوافذ",
@@ -1189,7 +1185,7 @@
         "name-label": "الاسم",
         "name-placeholder": "سلوك الخمول",
         "resume-command-label": "أمر الاستئناف",
-        "resume-command-placeholder": "noctalia:dpms-on",
+        "resume-command-placeholder": "hyprbar:dpms-on",
         "summary": "{name} · {seconds} ثانية",
         "summary-disabled-timeout": "{name} · المهلة معطلة",
         "timeout-label": "ثواني المهلة",
@@ -1404,10 +1400,6 @@
       "orientation": {
         "horizontal": "أفقي",
         "vertical": "رأسي"
-      },
-      "panel-bar-alignment": {
-        "centered": "متمركز",
-        "near-trigger": "بالقرب من المشغّل"
       },
       "panel-position": {
         "auto": "متابعة الشريط"
@@ -2042,10 +2034,6 @@
         "main-axis-padding": {
           "description": "الهامش الداخلي عبر المحور الرئيسي للمنصة"
         },
-        "monitors": {
-          "description": "اختر الشاشات التي تظهر عليها المنصة (اتركه فارغاً للكل)",
-          "label": "الشاشات"
-        },
         "pinned-apps": {
           "description": "معرفات عناصر سطح المكتب للتطبيقات المثبتة بالمنصة",
           "label": "التطبيقات المثبتة"
@@ -2371,10 +2359,6 @@
           "description": "إظهار إدخالات إجراءات التطبيقات بجانب التطبيقات في النتائج",
           "label": "إظهار إجراءات التطبيقات"
         },
-        "launcher-app-grid": {
-          "description": "إظهار شبكة من أيقونات التطبيقات مع تسميات أسفلها عندما تكون النتائج تطبيقات فقط",
-          "label": "عرض شبكة التطبيقات"
-        },
         "launcher-app-origin-indicator": {
           "description": "إظهار مؤشرات أصل الحزمة على نتائج التطبيق",
           "label": "إظهار مؤشرات أصل التطبيق"
@@ -2414,6 +2398,10 @@
         "launcher-global-windows": {
           "description": "إظهار النوافذ المفتوحة أيضاً في البحث غير المسبوق",
           "label": "النوافذ في البحث العام"
+        },
+        "launcher-grid": {
+          "description": "إظهار شبكة من أيقونات التطبيقات مع تسميات أسفلها عندما تكون النتائج تطبيقات فقط",
+          "label": "عرض شبكة التطبيقات"
         },
         "launcher-pinned-apps": {
           "description": "معرّفات إدخالات سطح المكتب للتطبيقات المثبتة في المشغل؛ تظهر أولاً عند فتح المشغل",
@@ -2589,10 +2577,7 @@
         "calendar-edit": {
           "button": "تعديل",
           "button-reconnect": "إعادة الاتصال",
-          "button-retry": "إعادة المحاولة",
-          "description": "تحديث حساب التقويم هذا",
-          "description-locked": "رمز التحديث موجود في حلقة المفاتيح مقفلة؛ افتح حلقة المفاتيح وأعد المحاولة",
-          "description-reconnect": "مصادقة Google مفقودة؛ أعد الاتصال بهذا الحساب"
+          "button-retry": "إعادة المحاولة"
         },
         "calendar-event-date-format": {
           "description": "تنسيق التاريخ الذي يظهر أعلى قائمة الأحداث في طرق عرض التقويم",
@@ -2902,7 +2887,7 @@
           "label": "الكتابة للتشغيل"
         },
         "offline-mode": {
-          "description": "حظر الطلبات الجديدة عبر عميل HTTP المشترك في Hyprbar؛ ليس جدارًا ناريًا.",
+          "description": "حظر جميع طلبات الشبكة الصادرة",
           "label": "وضع عدم الاتصال"
         },
         "osd-background-opacity": {
@@ -3090,8 +3075,8 @@
           "label": "Greeter"
         },
         "telemetry": {
-          "description": "عند تفعيلها، ترسل بيانات بدء التشغيل مع معرّف تثبيت مستمر.",
-          "label": "قياس بدء التشغيل"
+          "description": "إرسال إشارة مجهولة عند بدء التشغيل تتضمن معلومات النظام والإصدار",
+          "label": "إرسال بينج مجهول عند بدء التشغيل"
         },
         "time-format": {
           "description": "صيغة الوقت الافتراضية لواجهة الغلاف",
@@ -3884,10 +3869,6 @@
         "show-all-outputs": {
           "description": "تضمين النوافذ من كل الشاشات في هذا الودجت.",
           "label": "إظهار كل الشاشات"
-        },
-        "show-all-workspaces": {
-          "description": "إظهار مساحات العمل من كل شاشة على هذا الودجت",
-          "label": "إظهار جميع الشاشات"
         },
         "show-caps-lock": {
           "description": "إظهار حالة قفل الأحرف الكبيرة",

@@ -41,14 +41,12 @@ jobs:
     steps:
       - name: Install tools
         run: |
-          pacman -Syu --noconfirm --needed git just clang22
+          pacman -Syu --noconfirm --needed git just clang
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Check formatting
-        env:
-          PATH: /usr/lib/llvm22/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-        run: just format-check
+        run: just format-code-check
 
   build:
     name: Build (debug)

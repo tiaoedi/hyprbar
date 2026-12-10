@@ -1,9 +1,10 @@
 #include "app/main_loop.h"
 
 #include "app/application.h"
-#include "app/poll_source.h"
 #include "core/deferred_call.h"
 #include "core/log.h"
+#include "core/poll_source.h"
+#include "core/scoped_timer.h"
 #include "shell/bar/bar.h"
 #include "wayland/surface.h"
 #include "wayland/wayland_connection.h"
@@ -77,10 +78,6 @@ namespace {
     double mainThreadCpuStartMs = 0.0;
     std::unordered_map<std::string, SourceIdleProfile> sources;
   };
-
-  float elapsedSince(std::chrono::steady_clock::time_point start) {
-    return std::chrono::duration<float, std::milli>(std::chrono::steady_clock::now() - start).count();
-  }
 
   bool idleProfileEnabled() {
     static const bool enabled = [] {
@@ -604,6 +601,14 @@ void MainLoop::run() {
       logSlowMainLoopOperation(ms, "wl_display_dispatch_pending took {:.1F}ms after read", ms);
     } else {
       logSlowMainLoopOperation(ms, "wl_display_dispatch_pending took {:.1F}ms after poll", ms);
+    }
+
+    // The compositor closed the socket. libwayland reports EOF as EPIPE only when its input buffer is empty;
+    // a trailing partial message makes wl_display_read_events succeed forever and the loop spins on POLLHUP.
+    // Everything readable was consumed and dispatched above, so treat the hangup as the disconnect it is.
+    if ((pollFds[0].revents & (POLLHUP | POLLERR)) != 0) {
+      handleWaylandDisconnect(m_wayland, "Wayland socket hangup", EPIPE);
+      return;
     }
 
     // Dispatch only sources that actually woke: an fd reported revents, or the

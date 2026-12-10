@@ -12,15 +12,6 @@
 
 namespace {
 
-  [[nodiscard]] const WaylandOutput* findOutput(const WaylandConnection& wayland, wl_output* output) {
-    for (const auto& entry : wayland.outputs()) {
-      if (entry.output == output) {
-        return &entry;
-      }
-    }
-    return nullptr;
-  }
-
   void flipRgbaHorizontal(ScreencopyImage& image) {
     if (image.width <= 0 || image.height <= 0 || image.rgba.empty()) {
       return;
@@ -172,23 +163,20 @@ namespace {
     }
   }
 
-  [[nodiscard]] bool captureNeedsOutputTransform(const ScreencopyImage& image, const WaylandOutput& output) {
-    if (output.transform == WL_OUTPUT_TRANSFORM_NORMAL) {
+  bool captureNeedsOutputTransform(const ScreencopyImage& image, const WaylandOutput& output) {
+    if (output.effectiveTransform() == WL_OUTPUT_TRANSFORM_NORMAL) {
       return false;
     }
 
     const bool dimsMatchLogical = image.width == output.logicalWidth && image.height == output.logicalHeight;
     const bool dimsMatchPhysical =
         output.width > 0 && output.height > 0 && image.width == output.width && image.height == output.height;
-    if (dimsMatchLogical && !dimsMatchPhysical) {
-      return false;
-    }
-    return true;
+    return !dimsMatchLogical || dimsMatchPhysical;
   }
 
   void orientCaptureToLogical(ScreencopyImage& image, const WaylandOutput& output) {
     const std::int32_t transform =
-        captureNeedsOutputTransform(image, output) ? output.transform : WL_OUTPUT_TRANSFORM_NORMAL;
+        captureNeedsOutputTransform(image, output) ? output.effectiveTransform() : WL_OUTPUT_TRANSFORM_NORMAL;
     screencopy::orientCaptureForTransform(image, transform);
   }
 
@@ -245,9 +233,7 @@ namespace screencopy {
         },
     };
     const wayland::DispatchResult waitResult =
-        wayland::dispatchUntil(targets, captureDeadline, [&finished, &capture]() {
-          return finished || !capture.busy();
-        });
+        wayland::dispatchUntil(targets, captureDeadline, [&finished, &capture] { return finished || !capture.busy(); });
     if (waitResult.status != wayland::DispatchStatus::Completed) {
       capture.cancelInFlight();
       if (waitResult.status == wayland::DispatchStatus::TimedOut) {
@@ -274,7 +260,7 @@ namespace screencopy {
   }
 
   bool orientCaptureNative(ScreencopyImage& image, const WaylandConnection& wayland, wl_output* output) {
-    const WaylandOutput* out = findOutput(wayland, output);
+    const WaylandOutput* out = wayland.findOutputByWl(output);
     if (out == nullptr) {
       return false;
     }

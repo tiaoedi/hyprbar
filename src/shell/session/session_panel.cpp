@@ -5,13 +5,14 @@
 #include "core/input/keybind_matcher.h"
 #include "core/log.h"
 #include "i18n/i18n.h"
+#include "render/scene/input_dispatcher.h"
 #include "shell/panel/panel_manager.h"
+#include "shell/session/countdown_ring.h"
 #include "shell/session/session_action_meta.h"
 #include "shell/session/session_action_runner.h"
 #include "ui/builders.h"
 #include "ui/controls/box.h"
 #include "ui/controls/button.h"
-#include "ui/controls/countdown_ring.h"
 #include "ui/controls/flex.h"
 #include "ui/controls/grid_view.h"
 #include "ui/palette.h"
@@ -30,7 +31,7 @@ namespace {
   constexpr Logger kLog("session");
   constexpr float kCountdownScrimAlpha = 0.58F;
 
-  [[nodiscard]] ButtonVariant buttonVariantFor(SessionActionButtonVariant variant) {
+  ButtonVariant buttonVariantFor(SessionActionButtonVariant variant) {
     switch (variant) {
     case SessionActionButtonVariant::Default:
       return ButtonVariant::Default;
@@ -198,9 +199,10 @@ Button* SessionPanel::createActionButton(const SessionPanelActionConfig& cfg, st
       .paddingV = Style::spaceMd * scale,
       .paddingH = Style::spaceMd * scale,
       .gap = Style::spaceSm * scale,
-      .radius = Style::scaledRadiusLg(scale),
+      .styleRadius = Style::radiusLg,
+      .styleRadiusScale = scale,
       .flexGrow = 1.0F,
-      .onClick = [this, index]() { armEntry(index); },
+      .onClick = [this, index] { armEntry(index); },
       .configure =
           [](Button& control) {
             control.setDirection(FlexDirection::Vertical);
@@ -227,7 +229,8 @@ void SessionPanel::attachCountdownOverlay(Button& button, ActionCountdownOverlay
 
   auto scrim = ui::box({
       .out = &overlay.scrim,
-      .radius = Style::scaledRadiusLg(scale),
+      .styleRadius = Style::radiusLg,
+      .styleRadiusScale = scale,
       .participatesInLayout = false,
       .configure = [](Box& box) { box.setZIndex(0); },
   });
@@ -325,8 +328,13 @@ void SessionPanel::executeEntry(std::size_t index) {
   const SessionPanelActionConfig cfg = m_visibleEntries[index];
   m_actionQueued = true;
   m_pendingCountdown.reset();
-  DeferredCall::callLater([actionRunner, cfg]() {
-    PanelManager::instance().closePanel(/*animateClose=*/false);
+  DeferredCall::callLater([actionRunner, cfg] {
+    auto& manager = PanelManager::instance();
+    if (cfg.action == "lock" || cfg.action == "lock_and_suspend") {
+      manager.closePanelForCapture([actionRunner, cfg] { actionRunner->invoke(cfg); });
+      return;
+    }
+    manager.closePanel(/*animateClose=*/false);
     actionRunner->invoke(cfg);
   });
 }
@@ -432,7 +440,7 @@ void SessionPanel::layoutCountdownOverlays(Renderer& renderer) {
   }
 }
 
-void SessionPanel::onFrameTick(float deltaMs) {
+void SessionPanel::onFrameTick(float deltaMs, Renderer& /*renderer*/) {
   if (!m_pendingCountdown.has_value()) {
     return;
   }
@@ -453,7 +461,9 @@ void SessionPanel::onFrameTick(float deltaMs) {
   PanelManager::instance().refresh();
 }
 
-bool SessionPanel::handleGlobalKey(std::uint32_t sym, std::uint32_t modifiers, bool pressed, bool preedit) {
+bool SessionPanel::handleGlobalKey(
+    std::uint32_t sym, std::uint32_t modifiers, bool pressed, bool preedit, bool /*repeat*/
+) {
   if (!pressed || preedit) {
     return false;
   }
@@ -561,7 +571,7 @@ void SessionPanel::updateSelectionVisuals() {
     }
     const bool countdownActive = m_pendingCountdown.has_value() && m_pendingCountdown->index == i;
     if (countdownActive) {
-      button->setSelected(false);
+      button->setKeyboardFocusHint(false);
       button->setHoveredVisual(false);
       button->setPressedVisual(true);
       continue;
@@ -569,8 +579,10 @@ void SessionPanel::updateSelectionVisuals() {
 
     button->setHoveredVisual(false);
     button->setPressedVisual(false);
-    const bool keyboardSelected = m_selectedIndex.has_value() && i == *m_selectedIndex;
-    button->setSelected(keyboardSelected);
+    // A click arms the entry too, so the cursor shows only while the keyboard drives it.
+    const bool keyboardSelected =
+        m_selectedIndex.has_value() && i == *m_selectedIndex && InputDispatcher::keyboardModality();
+    button->setKeyboardFocusHint(keyboardSelected);
   }
 }
 

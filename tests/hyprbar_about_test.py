@@ -41,8 +41,8 @@ class AboutIntegrationTest(unittest.TestCase):
 
     def test_about_translations_credit_origin_and_mit(self) -> None:
         for filename, title, provenance in (
-            ("en.json", "About", "Hyprbar is an independent fork based on Noctalia v5.2.1."),
-            ("pt-BR.json", "Sobre", "Hyprbar é um fork independente baseado no Noctalia v5.2.1."),
+            ("en.json", "About", "Hyprbar is an independent fork based on Noctalia v5.7.0."),
+            ("pt-BR.json", "Sobre", "Hyprbar é um fork independente baseado no Noctalia v5.7.0."),
         ):
             document = json.loads((ROOT / "assets/translations" / filename).read_text())
             self.assertTrue("about" in document["settings"], f"{filename}: About translations are missing")
@@ -66,14 +66,14 @@ class AboutIntegrationTest(unittest.TestCase):
         assert check is not None
         key = "settings.about.provenance"
         for filename, text in (
-            ("en.json", "Hyprbar is an independent fork based on Noctalia v5.2.1."),
-            ("pt-BR.json", "Hyprbar é um fork independente baseado no Noctalia v5.2.1."),
+            ("en.json", "Hyprbar is an independent fork based on Noctalia v5.7.0."),
+            ("pt-BR.json", "Hyprbar é um fork independente baseado no Noctalia v5.7.0."),
         ):
             self.assertFalse(check(filename, key, text))
             self.assertTrue(check(filename, "settings.window.title", text))
             self.assertTrue(check(filename, "settings.about.developer-profile", "Noctalia"))
             self.assertTrue(check(filename, key, text + " Welcome to Noctalia!"))
-            self.assertTrue(check(filename, key, text.replace("v5.2.1", "v5.3.0")))
+            self.assertTrue(check(filename, key, text.replace("v5.7.0", "v5.3.0")))
             self.assertTrue(check("fr.json", key, text))
         self.assertFalse(check("en.json", "settings.window.title", "Hyprbar"))
         self.assertFalse(check("en.json", "settings.window.title", "noctalia-shell"))

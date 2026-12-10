@@ -3,10 +3,11 @@
 #include "cli/help.h"
 #include "cli/parse.h"
 #include "cli/schema_config.h"
+#include "config/config_merge.h"
 #include "config/config_service.h"
 #include "config/config_validate.h"
+#include "config/toml.h" // IWYU pragma: keep
 #include "core/log.h"
-#include "core/toml.h" // IWYU pragma: keep
 #include "shell/settings/settings_registry.h"
 #include "util/file_utils.h"
 #include "util/string_utils.h"
@@ -18,6 +19,7 @@
 #include <expected>
 #include <filesystem>
 #include <fstream>
+#include <initializer_list>
 #include <iterator>
 #include <map>
 #include <optional>
@@ -26,6 +28,7 @@
 #include <string>
 #include <string_view>
 #include <unistd.h>
+#include <utility>
 #include <vector>
 
 namespace noctalia::config {
@@ -81,10 +84,12 @@ namespace noctalia::config {
           cli::kConfigSettingsCountCmd, "hyprbar config settings-count",
           std::span<char* const>{argv + 3, static_cast<std::size_t>(argc - 3)}
       );
-      if (!parsed)
+      if (!parsed) {
         return 1;
-      if (parsed->helpRequested)
+      }
+      if (parsed->helpRequested) {
         return 0;
+      }
 
       setLogLevel(LogLevel::Warn);
       ConfigService configService;
@@ -213,6 +218,36 @@ namespace noctalia::config {
       const std::filesystem::path configDir = configHome / "hyprbar";
       const std::filesystem::path stateDir = stateHome / "hyprbar";
 
+      // Validate the whole report before --force deletes anything.
+      std::vector<std::pair<std::filesystem::path, std::string>> configFiles;
+      if (options.flattened) {
+        const auto merged = report["merged_config"]["content"].value<std::string>();
+        if (!merged.has_value()) {
+          std::println(stderr, "error: report has no [merged_config].content");
+          return 1;
+        }
+        configFiles.emplace_back(configDir / "config.toml", *merged);
+      } else if (const auto* sources = report["config_sources"].as_array(); sources != nullptr) {
+        std::size_t fallbackIndex = 0;
+        for (const auto& sourceNode : *sources) {
+          const auto* source = sourceNode.as_table();
+          if (source == nullptr) {
+            continue;
+          }
+          const auto content = (*source)["content"].value<std::string>();
+          if (!content.has_value()) {
+            continue;
+          }
+
+          const auto relative = safeRelativePath(*source, "config_" + std::to_string(fallbackIndex++) + ".toml");
+          if (!relative.has_value()) {
+            std::println(stderr, "error: report contains an unsafe config source path");
+            return 1;
+          }
+          configFiles.emplace_back(configDir / *relative, *content);
+        }
+      }
+
       if (options.force) {
         std::error_code ec;
         std::filesystem::remove_all(configHome, ec);
@@ -227,16 +262,14 @@ namespace noctalia::config {
         }
       }
 
-      if (options.flattened) {
-        const auto merged = report["merged_config"]["content"].value<std::string>();
-        if (!merged.has_value()) {
-          std::println(stderr, "error: report has no [merged_config].content");
-          return 1;
-        }
-        if (auto written = writeTextFile(configDir / "config.toml", *merged); !written) {
+      for (const auto& [path, content] : configFiles) {
+        if (auto written = writeTextFile(path, content); !written) {
           std::println(stderr, "error: {}", written.error());
           return 1;
         }
+      }
+
+      if (options.flattened) {
         std::error_code ec;
         std::filesystem::create_directories(stateDir, ec);
         if (ec) {
@@ -244,31 +277,6 @@ namespace noctalia::config {
           return 1;
         }
       } else {
-        const auto* sources = report["config_sources"].as_array();
-        if (sources != nullptr) {
-          std::size_t fallbackIndex = 0;
-          for (const auto& sourceNode : *sources) {
-            const auto* source = sourceNode.as_table();
-            if (source == nullptr) {
-              continue;
-            }
-            const auto content = (*source)["content"].value<std::string>();
-            if (!content.has_value()) {
-              continue;
-            }
-
-            const auto relative = safeRelativePath(*source, "config_" + std::to_string(fallbackIndex++) + ".toml");
-            if (!relative.has_value()) {
-              std::println(stderr, "error: report contains an unsafe config source path");
-              return 1;
-            }
-            if (auto written = writeTextFile(configDir / *relative, *content); !written) {
-              std::println(stderr, "error: {}", written.error());
-              return 1;
-            }
-          }
-        }
-
         const auto* state = report["state_settings"].as_table();
         bool stateExists = state != nullptr;
         if (state != nullptr) {
@@ -332,10 +340,12 @@ namespace noctalia::config {
           cli::kConfigValidateCmd, "hyprbar config validate",
           std::span<char* const>{argv + 3, static_cast<std::size_t>(argc - 3)}
       );
-      if (!parsed)
+      if (!parsed) {
         return 1;
-      if (parsed->helpRequested)
+      }
+      if (parsed->helpRequested) {
         return 0;
+      }
       const std::string pathArg =
           parsed->positionals.empty() ? std::string{} : std::string(parsed->positionals.front());
 
@@ -350,7 +360,7 @@ namespace noctalia::config {
         if (const std::string stateDir = FileUtils::stateDir(); !stateDir.empty()) {
           settingsPath = stateDir + "/settings.toml";
         }
-        diagnostics = validateConfigSources(configDir, settingsPath);
+        diagnostics = validateConfigSources(configDir, systemConfigDirs(), settingsPath);
       } else {
         std::error_code ec;
         const std::filesystem::path inputPath(pathArg);
@@ -360,7 +370,7 @@ namespace noctalia::config {
           return 1;
         }
         if (std::filesystem::is_directory(status)) {
-          diagnostics = validateConfigSources(pathArg, {});
+          diagnostics = validateConfigSources(pathArg, {}, {});
         } else if (std::filesystem::is_regular_file(status)) {
           diagnostics = validateConfigFile(pathArg);
         } else {
@@ -408,12 +418,20 @@ namespace noctalia::config {
           cli::kConfigExportCmd, "hyprbar config export",
           std::span<char* const>{argv + 3, static_cast<std::size_t>(argc - 3)}
       );
-      if (!parsed)
+      if (!parsed) {
         return 1;
-      if (parsed->helpRequested)
+      }
+      if (parsed->helpRequested) {
         return 0;
+      }
       const std::string_view mode =
           parsed->positionals.empty() ? std::string_view{"merged"} : parsed->positionals.front();
+      const auto credentials =
+          noctalia::config::credentialExportModeFromString(parsed->valueOr("--credentials", "keep"));
+      if (!credentials) {
+        std::println(stderr, "error: expected --credentials keep, omit, or blank");
+        return 1;
+      }
 
       const std::string configDir = FileUtils::configDir();
       std::string settingsPath;
@@ -424,9 +442,9 @@ namespace noctalia::config {
       std::string error;
       std::string content;
       if (mode == "merged") {
-        content = ConfigService::buildMergedUserConfigFromSources(configDir, settingsPath, &error);
+        content = ConfigService::buildMergedUserConfigFromSources(configDir, settingsPath, &error, *credentials);
       } else if (mode == "full") {
-        content = ConfigService::buildEffectiveConfigFromSources(configDir, settingsPath, &error);
+        content = ConfigService::buildEffectiveConfigFromSources(configDir, settingsPath, &error, *credentials);
       } else {
         std::println(stderr, "error: expected merged or full");
         return 1;
@@ -478,7 +496,7 @@ namespace noctalia::config {
       } else if (const char* home = std::getenv("HOME"); home != nullptr && home[0] != '\0') {
         base = std::filesystem::path(home) / fallback;
       }
-      return base.empty() ? std::filesystem::path{} : base / "noctalia";
+      return base.empty() ? std::filesystem::path{} : base / "hyprbar";
     }
 
     bool isWithin(const std::filesystem::path& child, const std::filesystem::path& parent) {
@@ -694,10 +712,12 @@ namespace noctalia::config {
           cli::kConfigImportNoctaliaCmd, "hyprbar config import-noctalia",
           std::span<char* const>{argv + 3, static_cast<std::size_t>(argc - 3)}
       );
-      if (!parsed)
+      if (!parsed) {
         return 1;
-      if (parsed->helpRequested)
+      }
+      if (parsed->helpRequested) {
         return 0;
+      }
 
       auto sourceConfig = absolutePath(
           parsed->value("--config-dir").empty() ? defaultNoctaliaDir("XDG_CONFIG_HOME", ".config")
@@ -903,23 +923,29 @@ namespace noctalia::config {
       return argc < 3 ? 1 : 0;
     }
 
-    if (std::strcmp(argv[2], "validate") == 0)
+    if (std::strcmp(argv[2], "validate") == 0) {
       return runValidate(argc, argv);
-    if (std::strcmp(argv[2], "import-noctalia") == 0)
+    }
+    if (std::strcmp(argv[2], "import-noctalia") == 0) {
       return runImportNoctalia(argc, argv);
-    if (std::strcmp(argv[2], "export") == 0)
+    }
+    if (std::strcmp(argv[2], "export") == 0) {
       return runExport(argc, argv);
-    if (std::strcmp(argv[2], "settings-count") == 0)
+    }
+    if (std::strcmp(argv[2], "settings-count") == 0) {
       return runSettingsCount(argc, argv);
+    }
     if (std::strcmp(argv[2], "replay-report") == 0) {
       auto parsed = cli::parseOrReport(
           cli::kConfigReplayReportCmd, "hyprbar config replay-report",
           std::span<char* const>{argv + 3, static_cast<std::size_t>(argc - 3)}
       );
-      if (!parsed)
+      if (!parsed) {
         return 1;
-      if (parsed->helpRequested)
+      }
+      if (parsed->helpRequested) {
         return 0;
+      }
       ReplayOptions options{
           .reportPath = parsed->positionals.front(),
           .targetDir = parsed->value("--target"),

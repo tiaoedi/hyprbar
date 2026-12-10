@@ -1,13 +1,13 @@
 # Credits
 
-Hyprbar is an independent fork based on the Noctalia v5.2.1 source project, commit
-[`6ef43e2bf2f3d5b4205ec72a72e34a2ab76ce3b4`](https://github.com/noctalia-dev/noctalia/commit/6ef43e2bf2f3d5b4205ec72a72e34a2ab76ce3b4).
+Hyprbar is an independent fork based on the Noctalia v5.7.0 source project, commit
+[`e0a4374110154eda3c0d012f70a4e375f0f33a27`](https://github.com/noctalia-dev/noctalia/commit/e0a4374110154eda3c0d012f70a4e375f0f33a27).
 Upstream source and contributor credits are preserved below; see `LICENSE` for the upstream license.
 
 ## Hyprbar design & branding
 
 - **Hyprbar icon and wallpaper** — Original vector artwork created for this fork.
-- **[Tabler Icons](https://tabler.io/icons)** — Icon set used throughout the shell (MIT; bundled-font license text is in `assets/fonts/tabler-icons-license.txt`)
+- **[Tabler Icons](https://tabler.io/icons)** — Icon set used throughout the shell (MIT; bundled-font license text is in `lib/assets/fonts/tabler-icons-license.txt`)
 - **Documentation screenshots** — Images retained from the original shell documentation. Screenshots marked `*-v5.png` show an earlier interface, not a current Hyprbar build.
 
 ## Source design and artwork attribution

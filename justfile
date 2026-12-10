@@ -22,7 +22,7 @@ configure m=mode install_prefix=prefix:
     ln -sfn "build-{{m}}/compile_commands.json" compile_commands.json
 
 build m=mode: (_ensure-configured m)
-    meson compile -C build-{{m}} hyprbar
+    meson compile -C build-{{m}} hyprbar hyprbar-pam-helper
 
 _ensure-configured m=mode:
     #!/usr/bin/env bash
@@ -51,7 +51,7 @@ test m=mode *args: (_ensure-configured m)
     if [[ "{{m}}" == "release" || "{{m}}" == "asan" ]]; then
         meson setup "build-{{m}}" -Dtests=enabled --reconfigure >/dev/null
     fi
-    HYPRBAR_ASSETS_DIR="$PWD/assets" meson test -C build-{{m}} {{args}}
+    HYPRBAR_APP_ASSETS_DIR="$PWD/assets" HYPRBAR_LIBRARY_ASSETS_DIR="$PWD/lib/assets" meson test -C build-{{m}} {{args}}
 
 # Run the settings-center Python suite (contrib app; needs xvfb, Pillow
 # with ImageTk, lua/luac and an Xcursor theme — see its README).
@@ -85,35 +85,61 @@ _check_formatter:
     set -euo pipefail
     version="$(clang-format --version)"
     echo "$version"
-    if [[ ! "$version" =~ version\ 22\. ]]; then
-        echo "error: formatting requires clang-format 22; put its bin directory on PATH" >&2
+    if [[ ! "$version" =~ version\ ([0-9]+)\. ]] || [[ "${BASH_REMATCH[1]}" -lt 23 ]]; then
+        echo "error: formatting requires clang-format 23 or newer; put its bin directory on PATH" >&2
         exit 1
     fi
 
-format: _check_formatter
-    find src tests \( -name '*.cpp' -o -name '*.h' \) -print0 | xargs -0 clang-format -i
-    find src tests \( -name '*.cpp' -o -name '*.h' \) -print0 | xargs -0 grep -ZlP '\s+$' | xargs -0 -r sed -i 's/[[:space:]]*$//'
+format: format-code format-docs
 
-format-check: _check_formatter
-    find src tests \( -name '*.cpp' -o -name '*.h' \) -print0 | xargs -0 clang-format --dry-run -Werror
+format-check: format-code-check format-docs-check
 
-_clang_tidy m=mode *args:
+format-code: _check_formatter
+    find src lib tests \( -name '*.cpp' -o -name '*.h' \) -print0 | xargs -0 clang-format -i
+    find src lib tests \( -name '*.cpp' -o -name '*.h' \) -print0 | xargs -0 grep -ZlP '\s+$' | xargs -0 -r sed -i 's/[[:space:]]*$//'
+
+format-code-check: _check_formatter
+    find src lib tests \( -name '*.cpp' -o -name '*.h' \) -print0 | xargs -0 clang-format --dry-run -Werror
+
+_docs_formatter:
     #!/usr/bin/env bash
     set -euo pipefail
-    meson compile -C "build-{{m}}" wayland-protocol-headers
-    src_root="$(realpath src)"
-    # compile_commands.json stores build-relative paths, so clang-tidy emits header
-    # diagnostics as ../src/...; the header-filter must match that form (an absolute
-    # ^${src_root} anchor never matches, silently dropping every header diagnostic).
-    # ../src/ also excludes vendored third_party/*/src/* headers.
-    run-clang-tidy -quiet -use-color -p "build-{{m}}" -j "$(nproc)" -header-filter='\.\./src/.*' {{args}} "^${src_root}/.*"
+    if [[ ! tools/remark/node_modules/.package-lock.json -nt tools/remark/package-lock.json ]]; then
+        npm ci --prefix tools/remark --no-audit --no-fund --loglevel=error
+    fi
 
-lint m=mode: (_ensure-configured m)
-    just _clang_tidy {{m}} '-warnings-as-errors=*'
+format-docs: _docs_formatter
+    git ls-files -z '*.md' '*.mdx' ':!third_party' | xargs -0 -r node tools/remark/format.mjs
+
+format-docs-check: _docs_formatter
+    git ls-files -z '*.md' '*.mdx' ':!third_party' | xargs -0 -r node tools/remark/format.mjs --check
+
+_clang_tidy m *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    shift
+    meson compile -C "build-{{m}}" generated-headers
+    run-clang-tidy -quiet -use-color -p "build-{{m}}" -j "$(nproc)" "$@"
+
+# clang-tidy over src, lib, and tests, or only the given files: `just lint`, `just lint src/main.cpp`. Another build
+# directory is `mode=`, as in `just mode=release lint`. Files go through run-clang-tidy, one process each: a single
+# clang-tidy process over several files applies the last file's .clang-tidy to all of them.
+lint *files: (_ensure-configured mode)
+    #!/usr/bin/env bash
+    set -euo pipefail
+    pattern="$(realpath .)/(src|lib|tests)/.*"
+    if (($# > 0)); then pattern="$(realpath -e -- "$@" | sed 's/[.]/\\./g' | paste -sd'|')"; fi
+    just _clang_tidy {{mode}} '-warnings-as-errors=*' "^($pattern)$"
 
 fix m=mode: (_ensure-configured m)
-    just _clang_tidy {{m}} -fix
-    just format
+    just _clang_tidy {{m}} -fix "^$(realpath .)/(src|lib|tests)/.*"
+    just format-code
+
+role-alpha-check:
+    python3 tools/role-alpha-check.py
+
+role-alpha-update:
+    python3 tools/role-alpha-check.py --update
 
 clean m=mode:
     #!/usr/bin/env bash

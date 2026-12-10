@@ -1,5 +1,5 @@
 Name:           hyprbar
-Version:        5.2.1.1
+Version:        5.7.0.1
 Release:        1%{?dist}
 Summary:        A customizable desktop shell for Wayland
 License:        MIT AND Apache-2.0
@@ -43,7 +43,7 @@ BuildRequires:  jemalloc-devel
 
 %description
 Hyprbar is an independent Wayland desktop shell fork based on the Noctalia
-v5.2.1 source. It provides panels, a launcher, notifications, wallpaper
+v5.7.0 source. It provides panels, a launcher, notifications, wallpaper
 controls, settings, and other shell features.
 
 %prep
@@ -56,7 +56,7 @@ controls, settings, and other shell features.
 %check
 mkdir -p _test-home/config _test-home/state _test-home/data _test-home/cache _test-runtime
 chmod 0700 _test-home _test-home/config _test-home/state _test-home/data _test-home/cache _test-runtime
-HYPRBAR_ASSETS_DIR="$PWD/assets" \
+HYPRBAR_APP_ASSETS_DIR="$PWD/assets" HYPRBAR_LIBRARY_ASSETS_DIR="$PWD/lib/assets" \
 HOME="$PWD/_test-home" \
 XDG_CONFIG_HOME="$PWD/_test-home/config" \
 XDG_STATE_HOME="$PWD/_test-home/state" \
@@ -76,13 +76,13 @@ install -D -m 0644 zsh-completion %{buildroot}%{_datadir}/zsh/site-functions/_hy
 install -D -m 0644 fish-completion %{buildroot}%{_datadir}/fish/vendor_completions.d/hyprbar.fish
 
 install -D -m 0644 LICENSE %{buildroot}%{_licensedir}/%{name}/LICENSE
-install -D -m 0644 third_party/wuffs/LICENSE-MIT %{buildroot}%{_licensedir}/%{name}/wuffs-LICENSE-MIT
-install -D -m 0644 third_party/wuffs/LICENSE-APACHE %{buildroot}%{_licensedir}/%{name}/wuffs-LICENSE-APACHE
+install -D -m 0644 lib/third_party/wuffs/LICENSE-MIT %{buildroot}%{_licensedir}/%{name}/wuffs-LICENSE-MIT
+install -D -m 0644 lib/third_party/wuffs/LICENSE-APACHE %{buildroot}%{_licensedir}/%{name}/wuffs-LICENSE-APACHE
 install -D -m 0644 third_party/material_color_utilities/LICENSE %{buildroot}%{_licensedir}/%{name}/material-color-utilities-LICENSE
 install -D -m 0644 third_party/luau/lua_LICENSE.txt %{buildroot}%{_licensedir}/%{name}/luau-lua_LICENSE.txt
 install -D -m 0644 third_party/luau/LICENSE.txt %{buildroot}%{_licensedir}/%{name}/luau-LICENSE.txt
 install -D -m 0644 third_party/fzy/LICENSE %{buildroot}%{_licensedir}/%{name}/fzy-LICENSE
-install -D -m 0644 assets/fonts/tabler-icons-license.txt %{buildroot}%{_licensedir}/%{name}/tabler-icons-LICENSE.txt
+install -D -m 0644 lib/assets/fonts/tabler-icons-license.txt %{buildroot}%{_licensedir}/%{name}/tabler-icons-LICENSE.txt
 
 %files
 %license %{_licensedir}/%{name}/LICENSE
@@ -94,7 +94,9 @@ install -D -m 0644 assets/fonts/tabler-icons-license.txt %{buildroot}%{_licensed
 %license %{_licensedir}/%{name}/fzy-LICENSE
 %license %{_licensedir}/%{name}/tabler-icons-LICENSE.txt
 %{_bindir}/hyprbar
+%{_libexecdir}/hyprbar/hyprbar-pam-helper
 %{_datadir}/applications/dev.hyprbar.Hyprbar.desktop
+%{_datadir}/applications/dev.hyprbar.Hyprbar.Annotator.desktop
 %{_datadir}/icons/hicolor/scalable/apps/hyprbar.svg
 %{_datadir}/hyprbar/
 %{_datadir}/bash-completion/completions/hyprbar
