@@ -5,11 +5,11 @@ sidebar:
   order: 1
 ---
 
-Hyprbar is a Wayland desktop shell maintained independently. Source build and tests were run on Fedora 44 x86_64; no prebuilt RPM is published yet.
+Hyprbar is a Wayland desktop shell maintained independently. Source build and tests are verified on Fedora 44 x86_64 in CI; prebuilt RPMs for Fedora 44 x86_64 are published with GitHub releases. Other distributions are source-build only at this time.
 
 ## Fedora 44 x86_64
 
-No prebuilt RPM is available yet. To build from source, install the Fedora dependencies listed in [`BUILDING.md`](../../../BUILDING.md), clone the repository, then run `just configure release`, `just build release`, and `sudo just install release` from the repository root. This source installation does not change compositor configuration or enable autostart.
+Install the prebuilt RPM from the [GitHub Releases page](https://github.com/tiaoedi/hyprbar/releases) and verify it against the release `SHA256SUMS` before installing. To build from source instead, install the Fedora dependencies listed in [`BUILDING.md`](../../../BUILDING.md), clone the repository, then run `just configure release`, `just build release`, and `sudo just install release` from the repository root. This source installation does not change compositor configuration or enable autostart.
 
 ## Build from source
 
@@ -37,4 +37,4 @@ Preview is the default; use `--apply` only after reviewing the proposed changes.
 
 ## Compatibility
 
-This fork was run on Fedora 44 with Hyprland 0.56.2. Niri startup configuration syntax was validated, but Niri runtime was not verified. The source contains compositor integrations inherited from upstream; actual behavior depends on each compositor's protocols and is not claimed as tested here. Audio features require a working PipeWire/WirePlumber session.
+The 5.2.1-based build was run on Fedora 44 with Hyprland 0.56.2. The 5.7.0.1 sync is verified by CI builds and tests on Fedora 44, pending real-session revalidation. Niri startup configuration syntax was validated, but Niri runtime was not verified. The source contains compositor integrations inherited from upstream; actual behavior depends on each compositor's protocols and is not claimed as tested here. Audio features require a working PipeWire/WirePlumber session.

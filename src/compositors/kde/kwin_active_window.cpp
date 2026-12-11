@@ -6,6 +6,7 @@
 #include "util/file_utils.h"
 #include "util/string_utils.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
@@ -62,13 +63,13 @@ function notify(window) {
   }
 }
 
-function isNoctaliaShellSurface(window) {
+function isHyprbarShellSurface(window) {
   const resourceClass = (window.resourceClass || "").toLowerCase();
-  if (resourceClass === "noctalia" || resourceClass === "hyprbar") {
+  if (resourceClass === "hyprbar" || resourceClass === "hyprbar") {
     return true;
   }
   const caption = (window.caption || "").toLowerCase();
-  return (caption === "noctalia" || caption === "hyprbar") && resourceClass === "";
+  return (caption === "hyprbar" || caption === "hyprbar") && resourceClass === "";
 }
 
 function shouldTrack(window) {
@@ -87,7 +88,7 @@ function shouldTrack(window) {
   if (window.dialog || window.splash || window.utility || window.dropdownMenu || window.popupMenu) {
     return false;
   }
-  if (isNoctaliaShellSurface(window)) {
+  if (isHyprbarShellSurface(window)) {
     return false;
   }
   return true;
@@ -162,6 +163,8 @@ function serializeWindow(window) {
     window.caption || "",
     desktopIdsFor(window),
     outputNameFor(window),
+    String(window.minimized),
+    String(window.minimizable),
   ].join(FIELD_SEP);
 }
 
@@ -176,7 +179,7 @@ function syncWindows() {
     }
     callDBus(BUS, PATH, IFACE, "notifyWindowList", rows.join(RECORD_SEP));
   } catch (error) {
-    print("noctalia-active-window sync failed: " + error);
+    print("hyprbar-active-window sync failed: " + error);
   }
 }
 
@@ -202,6 +205,8 @@ function wireWindow(window) {
   if (typeof window.outputChanged !== "undefined") {
     window.outputChanged.connect(updateTracked);
   }
+  window.minimizedChanged.connect(updateTracked);
+  window.minimizeableChanged.connect(updateTracked);
 }
 
 workspace.windowActivated.connect(notify);
@@ -240,9 +245,9 @@ syncWindows();
     return true;
   }
 
-  [[nodiscard]] std::string jsStringLiteral(const std::string& value) { return nlohmann::json(value).dump(); }
+  std::string jsStringLiteral(const std::string& value) { return nlohmann::json(value).dump(); }
 
-  [[nodiscard]] std::vector<std::string> splitString(std::string_view value, char separator) {
+  std::vector<std::string> splitString(std::string_view value, char separator) {
     std::vector<std::string> parts;
     std::size_t start = 0;
     while (start <= value.size()) {
@@ -257,12 +262,12 @@ syncWindows();
     return parts;
   }
 
-  [[nodiscard]] bool isNoctaliaShellSurface(const std::string& appId, const std::string& title) {
+  bool isHyprbarShellSurface(const std::string& appId, const std::string& title) {
     const std::string appLower = StringUtils::toLower(appId);
-    if (appLower == "noctalia" || appLower == "hyprbar") {
+    if (appLower == "hyprbar" || appLower == "hyprbar") {
       return true;
     }
-    if (appLower.empty() && (StringUtils::toLower(title) == "noctalia" || StringUtils::toLower(title) == "hyprbar")) {
+    if (appLower.empty() && (StringUtils::toLower(title) == "hyprbar" || StringUtils::toLower(title) == "hyprbar")) {
       return true;
     }
     return false;
@@ -343,7 +348,7 @@ namespace compositors::kde {
     ids.reserve(m_trackedWindows.size());
     for (const auto& window : m_trackedWindows) {
       if (window.appId.empty()
-          || isNoctaliaShellSurface(window.appId, window.title)
+          || isHyprbarShellSurface(window.appId, window.title)
           || !seen.insert(window.appId).second) {
         continue;
       }
@@ -358,7 +363,7 @@ namespace compositors::kde {
     matched.reserve(m_trackedWindows.size());
     std::uint64_t order = 0;
     for (const auto& window : m_trackedWindows) {
-      if (window.appId.empty() || isNoctaliaShellSurface(window.appId, window.title)) {
+      if (window.appId.empty() || isHyprbarShellSurface(window.appId, window.title)) {
         continue;
       }
       std::string appLower = window.appId;
@@ -376,6 +381,7 @@ namespace compositors::kde {
               .order = order++,
               .handle = nullptr,
               .extHandle = nullptr,
+              .minimizeState = window.minimizeState,
           }
       );
     }
@@ -390,7 +396,7 @@ namespace compositors::kde {
       }
       const std::string title = StringUtils::windowTitleSingleLine(window.title);
       const std::string appId = window.appId;
-      if (appId.empty() || isNoctaliaShellSurface(appId, title)) {
+      if (appId.empty() || isHyprbarShellSurface(appId, title)) {
         continue;
       }
       if (window.desktopIds.empty()) {
@@ -401,6 +407,7 @@ namespace compositors::kde {
                 .appId = appId,
                 .title = title,
                 .outputName = window.outputName,
+                .minimizeState = window.minimizeState,
             }
         );
         continue;
@@ -420,6 +427,7 @@ namespace compositors::kde {
                 .appId = appId,
                 .title = title,
                 .outputName = window.outputName,
+                .minimizeState = window.minimizeState,
             }
         );
         continue;
@@ -432,6 +440,7 @@ namespace compositors::kde {
                 .appId = window.appId,
                 .title = title,
                 .outputName = window.outputName,
+                .minimizeState = window.minimizeState,
             }
         );
       }
@@ -492,7 +501,7 @@ for (const window of workspace.windowList()) {{
     }}
     break;
   }}
-  if (window.resourceClass === targetClass && window.caption === targetCaption) {{
+  if (!targetUuid && window.resourceClass === targetClass && window.caption === targetCaption) {{
     workspace.activeWindow = window;
     if (warpPointer) {{
       movePointerToFocus();
@@ -526,7 +535,7 @@ for (const window of workspace.windowList()) {{
   }}
   const uuid = window.internalId === undefined ? "" : String(window.internalId);
   const byUuid = targetUuid && uuid === targetUuid;
-  const byClassAndCaption = window.resourceClass === targetClass && window.caption === targetCaption;
+  const byClassAndCaption = !targetUuid && window.resourceClass === targetClass && window.caption === targetCaption;
   if (!byUuid && !byClassAndCaption) {{
     continue;
   }}
@@ -547,6 +556,37 @@ for (const window of workspace.windowList()) {{
     }
   }
 
+  std::optional<WindowMinimizeState> KwinActiveWindow::windowMinimizeState(std::string_view uuid) const {
+    if (!m_scriptInstalled) {
+      return std::nullopt;
+    }
+    const auto it = std::ranges::find(m_trackedWindows, uuid, &TrackedWindow::uuid);
+    return it != m_trackedWindows.end() ? it->minimizeState : std::nullopt;
+  }
+
+  bool KwinActiveWindow::minimizeWindow(const std::string& uuid) {
+    const auto state = windowMinimizeState(uuid);
+    if (!state.has_value() || !state->minimizable || state->minimized) {
+      return false;
+    }
+    const std::string script = std::format(
+        R"js(
+const targetUuid = {};
+for (const window of workspace.windowList()) {{
+  if (window && String(window.internalId) === targetUuid) {{
+    if (window.minimizable) {{
+      window.minimized = true;
+    }}
+    break;
+  }}
+}}
+)js",
+        jsStringLiteral(uuid)
+    );
+    const std::string label = std::format("hyprbar-minimize-{}", ++m_transientScriptSerial);
+    return runTransientScript(script, label);
+  }
+
   bool KwinActiveWindow::ensureScriptFile(std::string& scriptPath) const {
     const std::string stateDir = FileUtils::stateDir();
     if (stateDir.empty()) {
@@ -563,7 +603,7 @@ for (const window of workspace.windowList()) {{
   }
 
   bool KwinActiveWindow::installScript(const std::string& scriptPath) {
-    auto scriptingProxy = [&]() { return sdbus::createProxy(m_bus.connection(), kKwinBusName, kKwinScriptingPath); };
+    auto scriptingProxy = [&] { return sdbus::createProxy(m_bus.connection(), kKwinBusName, kKwinScriptingPath); };
 
     try {
       scriptingProxy()
@@ -689,7 +729,7 @@ for (const window of workspace.windowList()) {{
     } else {
       const std::string title = StringUtils::windowTitleSingleLine(caption);
       const std::string& appId = resourceClass;
-      if (isNoctaliaShellSurface(appId, title)) {
+      if (isHyprbarShellSurface(appId, title)) {
         return;
       }
       std::string identifier;
@@ -729,23 +769,34 @@ for (const window of workspace.windowList()) {{
         continue;
       }
       const auto fields = splitString(record, kFieldSeparator);
-      if (fields.size() < 3) {
+      if (fields.size() != 7) {
+        kLog.warn("window-list snapshot requires exactly seven fields per window");
         continue;
       }
       TrackedWindow window{
           .uuid = fields[0],
           .appId = fields[1],
           .title = StringUtils::windowTitleSingleLine(fields[2]),
-          .outputName = fields.size() >= 5 ? fields[4] : std::string{},
+          .outputName = fields[4],
           .desktopIds = {},
+          .minimizeState = std::nullopt,
       };
-      if (fields.size() >= 4 && !fields[3].empty() && fields[3] != "*") {
+      if (!fields[3].empty() && fields[3] != "*") {
         window.desktopIds = splitString(fields[3], ',');
       }
-      if (window.uuid.empty() && window.appId.empty()) {
+      if ((fields[5] == "true" || fields[5] == "false") && (fields[6] == "true" || fields[6] == "false")) {
+        window.minimizeState = WindowMinimizeState{
+            .minimized = fields[5] == "true",
+            .minimizable = fields[6] == "true",
+        };
+      } else {
+        kLog.warn("window-list snapshot requires boolean minimized and minimizable fields");
+      }
+      if (window.uuid.empty()) {
+        kLog.warn("window-list snapshot requires a window UUID");
         continue;
       }
-      if (isNoctaliaShellSurface(window.appId, window.title)) {
+      if (isHyprbarShellSurface(window.appId, window.title)) {
         continue;
       }
       next.push_back(std::move(window));
@@ -762,7 +813,8 @@ for (const window of workspace.windowList()) {{
             || lhs.appId != rhs.appId
             || lhs.title != rhs.title
             || lhs.outputName != rhs.outputName
-            || lhs.desktopIds != rhs.desktopIds) {
+            || lhs.desktopIds != rhs.desktopIds
+            || lhs.minimizeState != rhs.minimizeState) {
           return true;
         }
       }

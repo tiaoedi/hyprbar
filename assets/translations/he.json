@@ -1082,7 +1082,6 @@
         },
         "picker": {
           "empty": "לא נמצאו וידג׳טים",
-          "instance-description": "וידג'ט בעל שם מסוג \"{type}\"",
           "instance-toggle": "וידג'ט בעל שם",
           "placeholder": "חיפוש וידג'טים…"
         },
@@ -1096,9 +1095,6 @@
           "groups": {
             "actions": "פעולות",
             "behavior": "התנהגות",
-            "grouping": "קיבוץ",
-            "presentation": "מצגת",
-            "runtime": "זמן ריצה",
             "taskbar": {
               "grouping": "קיבוץ",
               "windows": "חלונות",
@@ -1384,10 +1380,6 @@
       "orientation": {
         "horizontal": "אופקי",
         "vertical": "אנכי"
-      },
-      "panel-bar-alignment": {
-        "centered": "ממורכז",
-        "near-trigger": "טריגר קרבה"
       },
       "panel-position": {
         "auto": "עקוב אחר הסרגל"
@@ -2010,10 +2002,6 @@
         "main-axis-padding": {
           "description": "ריפוד פנימי בקצוות של שורת הסמלים (לפני הסמל הראשון ואחרי הסמל האחרון)"
         },
-        "monitors": {
-          "description": "בחר באילו צגים יוצג ה-dock (השאר ריק עבור כולם); סינון לפי צג פעיל יחול רק על הצגים שנבחרו",
-          "label": "מסכים"
-        },
         "pinned-apps": {
           "description": "מזהי desktop entry של יישומים המוצמדים ל-dock",
           "label": "יישומים מוצמדים"
@@ -2339,10 +2327,6 @@
           "description": "הצג פעולות של יישומים לצד היישומים בתוצאות",
           "label": "הצג פעולות של אפליקציות"
         },
-        "launcher-app-grid": {
-          "description": "הצג סמלי יישומים ברשת עם תוויות מתחת, כאשר התוצאות הן יישומים בלבד",
-          "label": "תצוגת רשת אפליקציות"
-        },
         "launcher-app-origin-indicator": {
           "description": "הצג סמני מקור חבילה בתוצאות היישומים",
           "label": "הצג מחווני מקור של אפליקציות"
@@ -2382,6 +2366,10 @@
         "launcher-global-windows": {
           "description": "הצג גם חלונות פתוחים בחיפוש ללא קידומת",
           "label": "חלונות בחיפוש הגלובלי"
+        },
+        "launcher-grid": {
+          "description": "הצג סמלי יישומים ברשת עם תוויות מתחת, כאשר התוצאות הן יישומים בלבד",
+          "label": "תצוגת רשת אפליקציות"
         },
         "launcher-pinned-apps": {
           "description": "מזהי Desktop entry של יישומים שנעוצים למפעיל; הם מופיעים ראשונים עם פתיחת המפעיל.",
@@ -2557,10 +2545,7 @@
         "calendar-edit": {
           "button": "עריכה",
           "button-reconnect": "התחבר מחדש",
-          "button-retry": "נסה שוב",
-          "description": "עדכן את חשבון היומן הזה",
-          "description-locked": "אסימון הרענון נמצא בתוך מחזיק מפתחות נעול; בטל את נעילת מחזיק המפתחות ונסה שוב",
-          "description-reconnect": "אימות Google חסר; התחבר מחדש לחשבון זה"
+          "button-retry": "נסה שוב"
         },
         "calendar-event-date-format": {
           "description": "פורמט התאריך המוצג בכרטיס האירוע עבור התאריך הנבחר",
@@ -2870,7 +2855,7 @@
           "label": "הקלד כדי להפעיל"
         },
         "offline-mode": {
-          "description": "חסום בקשות HTTP חדשות דרך הלקוח המשותף של Hyprbar; זה אינו חומת אש.",
+          "description": "חסום את כל בקשות הרשת היוצאות",
           "label": "מצב לא מקוון"
         },
         "osd-background-opacity": {
@@ -3058,8 +3043,8 @@
           "label": "Greeter"
         },
         "telemetry": {
-          "description": "בעת הפעלה נשלחת טלמטריית אתחול עם מזהה התקנה מתמשך.",
-          "label": "טלמטריית הפעלה"
+          "description": "שולח פינג אנונימי קטן בעת ההפעלה עם הגרסה, מערכת ההפעלה, ה-compositor, רזולוציות המסך, ה-RAM וקנה המידה של ממשק המשתמש",
+          "label": "פינג הפעלה אנונימי"
         },
         "time-format": {
           "description": "פורמט זמן ברירת מחדל עבור ממשק ה-shell ללא הגדרה משלו",
@@ -3758,10 +3743,6 @@
         "show-all-outputs": {
           "description": "כלול חלונות מכל המסכים בווידג'ט זה",
           "label": "הצג את כל המסכים"
-        },
-        "show-all-workspaces": {
-          "description": "הצג סביבות עבודה מכל צג בווידג'ט זה",
-          "label": "הצג את כל הצגים"
         },
         "show-caps-lock": {
           "description": "הצג את מצב ה-Caps Lock",

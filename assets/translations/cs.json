@@ -946,7 +946,6 @@
         },
         "picker": {
           "empty": "Nebyly nalezeny žádné widgety",
-          "instance-description": "Pojmenovaný widget typu „{type}“",
           "instance-toggle": "Pojmenovaný widget",
           "placeholder": "Hledat widgety…"
         },
@@ -958,9 +957,6 @@
         "settings": {
           "empty": "Žádná nastavení neodpovídají aktuálním filtrům.",
           "groups": {
-            "grouping": "Seskupování",
-            "presentation": "Prezentace",
-            "runtime": "Běh",
             "widget": "Widget"
           }
         }
@@ -1021,7 +1017,6 @@
         "name-label": "Název",
         "name-placeholder": "chovani-necinnosti",
         "resume-command-label": "Příkaz při obnovení",
-        "resume-command-placeholder": "",
         "summary": "{name} · {seconds}s",
         "summary-disabled-timeout": "{name} · časový limit zakázán",
         "timeout-label": "Časový limit (sekundy)",
@@ -1722,10 +1717,6 @@
         "main-axis-padding": {
           "description": "Vnitřní odsazení podél hlavní osy docku (mezi ikonami a krátkými konci kapsle)"
         },
-        "monitors": {
-          "description": "Vybrat, které monitory zobrazují dock (ponechte prázdné pro všechny); filtrování aktivního monitoru se uplatní v rámci těchto monitorů",
-          "label": "Monitory"
-        },
         "pinned-apps": {
           "description": "ID desktop entry aplikací připnutých k docku",
           "label": "Připnuté aplikace"
@@ -2007,10 +1998,6 @@
           "description": "Vybrat až šest tlačítek zkratek pro domovskou kartu",
           "label": "Domovské zkratky"
         },
-        "launcher-app-grid": {
-          "description": "Zobrazit mřížku ikon aplikací s popisky pod nimi, pokud jsou výsledky pouze aplikace",
-          "label": "Mřížkové zobrazení aplikací"
-        },
         "launcher-categories": {
           "description": "Zobrazit filtry kategorií ve spouštěči; odhalte klávesou F6, poté procházejte pomocí F6 a Shift+F6",
           "label": "Zobrazit kategorie"
@@ -2018,6 +2005,10 @@
         "launcher-compact": {
           "description": "Použít menší ikony a hustší řádky výsledků",
           "label": "Kompaktní řádky"
+        },
+        "launcher-grid": {
+          "description": "Zobrazit mřížku ikon aplikací s popisky pod nimi, pokud jsou výsledky pouze aplikace",
+          "label": "Mřížkové zobrazení aplikací"
         },
         "launcher-reset-usage": {
           "button": "Obnovit",
@@ -2133,8 +2124,7 @@
           "label": "Kalendářní účty"
         },
         "calendar-edit": {
-          "button": "Upravit",
-          "description": "Aktualizovat tento kalendářní účet"
+          "button": "Upravit"
         },
         "calendar-refresh-interval": {
           "description": "Jak často synchronizovat události kalendáře (minuty)",
@@ -2386,7 +2376,7 @@
           "label": "Psaním spustit"
         },
         "offline-mode": {
-          "description": "Blokuje nové požadavky HTTP přes sdíleného klienta Hyprbar; nejde o firewall.",
+          "description": "Blokovat všechny odchozí síťové požadavky",
           "label": "Režim offline"
         },
         "osd-background-opacity": {
@@ -2546,8 +2536,8 @@
           "label": "Greeter"
         },
         "telemetry": {
-          "description": "Při zapnutí odesílá telemetrii při spuštění s trvalým identifikátorem instalace.",
-          "label": "Telemetrie při spuštění"
+          "description": "Odešle malý anonymní ping při spuštění s verzí, OS, kompozitorem, rozlišeními monitorů, RAM a měřítkem rozhraní",
+          "label": "Anonymní ping při spuštění"
         },
         "time-format": {
           "description": "Výchozí formát času pro rozhraní shellu bez vlastního nastavení",

@@ -922,7 +922,6 @@
         },
         "picker": {
           "empty": "Geen widgets gevonden",
-          "instance-description": "Benoemde widget voor type \"{type}\"",
           "instance-toggle": "Benoemde widget",
           "placeholder": "Widgets zoeken..."
         },
@@ -934,9 +933,6 @@
         "settings": {
           "empty": "Geen instellingen komen overeen met de huidige filters.",
           "groups": {
-            "grouping": "Groepering",
-            "presentation": "Presentatie",
-            "runtime": "Runtime",
             "widget": "Widget"
           }
         }
@@ -991,7 +987,6 @@
         "name-label": "Naam",
         "name-placeholder": "inactiviteit-gedrag",
         "resume-command-label": "Hervattingsopdracht",
-        "resume-command-placeholder": "",
         "summary": "{name} · {seconds}s",
         "summary-disabled-timeout": "{name} · time-out uitgeschakeld",
         "timeout-label": "Time-out in seconden",
@@ -1588,10 +1583,6 @@
         "main-axis-padding": {
           "description": "Binnenste opvulling langs de hoofdas van het dock (tussen iconen en de korte uiteinden van de capsule)"
         },
-        "monitors": {
-          "description": "Kies welke monitoren het dock tonen; laat leeg voor alle; actieve-monitorfiltering is van toepassing binnen deze monitoren",
-          "label": "Monitoren"
-        },
         "pinned-apps": {
           "description": "Desktopbestand-ID's van applicaties die aan het dock zijn vastgemaakt",
           "label": "Vastgemaakte apps"
@@ -1935,8 +1926,7 @@
           "label": "Agenda-accounts"
         },
         "calendar-edit": {
-          "button": "Bewerken",
-          "description": "Werk dit agenda-account bij"
+          "button": "Bewerken"
         },
         "calendar-refresh-interval": {
           "description": "Hoe vaak agenda-evenementen moeten worden gesynchroniseerd (minuten)",
@@ -2164,7 +2154,7 @@
           "label": "Typen om te starten"
         },
         "offline-mode": {
-          "description": "Blokkeert nieuwe HTTP-verzoeken via de gedeelde client van Hyprbar; geen firewall.",
+          "description": "Blokkeer alle uitgaande netwerkverzoeken",
           "label": "Offline-modus"
         },
         "osd-background-opacity": {
@@ -2298,8 +2288,8 @@
           "label": "Greeter"
         },
         "telemetry": {
-          "description": "Verstuurt bij inschakeling opstarttelemetrie met een blijvende installatie-ID.",
-          "label": "Opstarttelemetrie"
+          "description": "Verzendt een kleine anonieme opstartping met versie, OS, compositor, monitorresoluties, RAM en UI-schaal",
+          "label": "Anonieme opstartping"
         },
         "time-format": {
           "description": "Standaard tijdnotatie voor de shell-UI zonder eigen instelling",

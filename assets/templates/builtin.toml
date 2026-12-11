@@ -48,6 +48,10 @@ category = "terminal"
 name = "Labwc"
 category = "compositor"
 
+[catalog.luciole]
+name = "Luciole"
+category = "misc"
+
 [catalog.niri]
 name = "Niri"
 category = "compositor"
@@ -75,10 +79,6 @@ category = "compositor"
 [catalog.umbriel]
 name = "Umbriel"
 category = "compositor"
-
-[catalog.starship]
-name = "Starship"
-category = "terminal"
 
 [catalog.wezterm]
 name = "Wezterm"
@@ -139,6 +139,7 @@ undo_hook = "bash '{{ config_dir }}/gtk/undo-gtk4.sh'"
 [templates.helix]
 input_path = "./helix/helix.toml"
 output_path = "$XDG_CONFIG_HOME/helix/themes/hyprbar.toml"
+post_hook = "bash '{{ config_dir }}/helix/apply.sh'"
 undo_hook = "bash '{{ config_dir }}/helix/undo.sh'"
 
 [templates.kcolorscheme]
@@ -158,6 +159,11 @@ input_path = "./labwc/labwc.conf"
 output_path = "$XDG_CONFIG_HOME/labwc/hyprbar.conf"
 post_hook = "bash '{{ config_dir }}/labwc/apply.sh'"
 undo_hook = "bash '{{ config_dir }}/labwc/undo.sh'"
+
+[templates.luciole]
+input_path = "./luciole/colors.toml"
+output_path = "$XDG_CONFIG_HOME/luciole/colors.toml"
+undo_hook = "bash '{{ config_dir }}/luciole/undo.sh'"
 
 [templates.niri]
 input_path = "./niri/niri.kdl"
@@ -199,12 +205,6 @@ input_path = "./umbriel/umbriel.toml"
 output_path = "$XDG_CONFIG_HOME/umbriel/hyprbar.toml"
 post_hook = "bash '{{ config_dir }}/umbriel/apply.sh'"
 undo_hook = "bash '{{ config_dir }}/umbriel/undo.sh'"
-
-[templates.starship]
-input_path = "./starship/starship.toml"
-output_path = "$XDG_CACHE_HOME/hyprbar/starship-palette.toml"
-post_hook = "bash '{{ config_dir }}/starship/apply.sh'"
-undo_hook = "bash '{{ config_dir }}/starship/undo.sh'"
 
 [templates.wezterm]
 input_path = "./wezterm/wezterm.toml"

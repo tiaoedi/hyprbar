@@ -111,7 +111,7 @@ namespace {
       return *this;
     }
 
-    [[nodiscard]] PolkitIdentity* get() const noexcept { return m_identity; }
+    PolkitIdentity* get() const noexcept { return m_identity; }
 
   private:
     PolkitIdentity* m_identity = nullptr;
@@ -122,7 +122,6 @@ namespace {
     std::string message;
     std::string iconName;
     std::string cookie;
-    bool isInternal = false;
     std::vector<IdentityRef> identities;
     GTask* task = nullptr;
     GCancellable* cancellable = nullptr;
@@ -172,7 +171,7 @@ namespace {
 // signatures are defined by libpolkit-agent.
 // NOLINTBEGIN(readability-identifier-naming)
 
-using NoctaliaPolkitListener = struct _NoctaliaPolkitListener {
+using HyprbarPolkitListener = struct _HyprbarPolkitListener {
   PolkitAgentListener parent_instance;
   void* owner = nullptr;
   InitiateCallback initiate = nullptr;
@@ -180,42 +179,42 @@ using NoctaliaPolkitListener = struct _NoctaliaPolkitListener {
   gpointer registration_handle = nullptr;
 };
 
-using NoctaliaPolkitListenerClass = struct _NoctaliaPolkitListenerClass {
+using HyprbarPolkitListenerClass = struct _HyprbarPolkitListenerClass {
   PolkitAgentListenerClass parent_class;
 };
 
-static void noctalia_polkit_listener_initiate_authentication(
+static void hyprbar_polkit_listener_initiate_authentication(
     PolkitAgentListener* listener, const gchar* action_id, const gchar* message, const gchar* icon_name,
     PolkitDetails* /*details*/, const gchar* cookie, GList* identities, GCancellable* cancellable,
     GAsyncReadyCallback callback, gpointer user_data
 ) noexcept;
-static gboolean noctalia_polkit_listener_initiate_authentication_finish(
+static gboolean hyprbar_polkit_listener_initiate_authentication_finish(
     PolkitAgentListener* listener, GAsyncResult* result, GError** error
 );
-static void noctalia_polkit_request_cancelled(GCancellable* cancellable, gpointer user_data) noexcept;
+static void hyprbar_polkit_request_cancelled(GCancellable* cancellable, gpointer user_data) noexcept;
 
-G_DEFINE_TYPE(NoctaliaPolkitListener, noctalia_polkit_listener, POLKIT_AGENT_TYPE_LISTENER)
+G_DEFINE_TYPE(HyprbarPolkitListener, hyprbar_polkit_listener, POLKIT_AGENT_TYPE_LISTENER)
 
-static void noctalia_polkit_listener_init(NoctaliaPolkitListener* self) {
+static void hyprbar_polkit_listener_init(HyprbarPolkitListener* self) {
   self->owner = nullptr;
   self->initiate = nullptr;
   self->cancel = nullptr;
   self->registration_handle = nullptr;
 }
 
-static void noctalia_polkit_listener_class_init(NoctaliaPolkitListenerClass* klass) {
+static void hyprbar_polkit_listener_class_init(HyprbarPolkitListenerClass* klass) {
   auto* listenerClass = POLKIT_AGENT_LISTENER_CLASS(klass);
-  listenerClass->initiate_authentication = noctalia_polkit_listener_initiate_authentication;
-  listenerClass->initiate_authentication_finish = noctalia_polkit_listener_initiate_authentication_finish;
+  listenerClass->initiate_authentication = hyprbar_polkit_listener_initiate_authentication;
+  listenerClass->initiate_authentication_finish = hyprbar_polkit_listener_initiate_authentication_finish;
 }
 
-static void noctalia_polkit_listener_initiate_authentication(
+static void hyprbar_polkit_listener_initiate_authentication(
     PolkitAgentListener* listener, const gchar* action_id, const gchar* message, const gchar* icon_name,
     PolkitDetails* /*details*/, const gchar* cookie, GList* identities, GCancellable* cancellable,
     GAsyncReadyCallback callback, gpointer user_data
 ) noexcept {
-  guardPolkitCallback("initiate_authentication", [&]() {
-    auto* self = reinterpret_cast<NoctaliaPolkitListener*>(listener);
+  guardPolkitCallback("initiate_authentication", [&] {
+    auto* self = reinterpret_cast<HyprbarPolkitListener*>(listener);
     auto request = std::make_unique<InternalAuthRequest>();
     request->actionId = action_id != nullptr ? action_id : "";
     request->message = message != nullptr ? message : "";
@@ -239,7 +238,7 @@ static void noctalia_polkit_listener_initiate_authentication(
 
     if (cancellable != nullptr) {
       request->cancelHandlerId =
-          g_cancellable_connect(cancellable, G_CALLBACK(noctalia_polkit_request_cancelled), request.get(), nullptr);
+          g_cancellable_connect(cancellable, G_CALLBACK(hyprbar_polkit_request_cancelled), request.get(), nullptr);
     }
 
     if (self->initiate == nullptr || self->owner == nullptr) {
@@ -250,18 +249,18 @@ static void noctalia_polkit_listener_initiate_authentication(
   });
 }
 
-static gboolean noctalia_polkit_listener_initiate_authentication_finish(
+static gboolean hyprbar_polkit_listener_initiate_authentication_finish(
     PolkitAgentListener* /*listener*/, GAsyncResult* result, GError** error
 ) {
   return g_task_propagate_boolean(G_TASK(result), error);
 }
 
-static void noctalia_polkit_request_cancelled(GCancellable* /*cancellable*/, gpointer user_data) noexcept {
-  guardPolkitCallback("request_cancelled", [&]() {
+static void hyprbar_polkit_request_cancelled(GCancellable* /*cancellable*/, gpointer user_data) noexcept {
+  guardPolkitCallback("request_cancelled", [&] {
     auto* request = static_cast<InternalAuthRequest*>(user_data);
     request->cancelHandlerId = 0;
     auto* source = G_IS_TASK(request->task) ? g_task_get_source_object(request->task) : nullptr;
-    auto* listener = source != nullptr ? reinterpret_cast<NoctaliaPolkitListener*>(source) : nullptr;
+    auto* listener = source != nullptr ? reinterpret_cast<HyprbarPolkitListener*>(source) : nullptr;
     if (listener != nullptr && listener->cancel != nullptr && listener->owner != nullptr) {
       listener->cancel(listener->owner, request);
     }
@@ -273,11 +272,10 @@ static void noctalia_polkit_request_cancelled(GCancellable* /*cancellable*/, gpo
 struct PolkitAgent::Impl {
   StateCallback stateCallback;
   ReadyCallback readyCallback;
-  NoctaliaPolkitListener* listener = nullptr;
+  HyprbarPolkitListener* listener = nullptr;
   PolkitAgentSession* session = nullptr;
   GMainContext* context = nullptr;
   GCancellable* registerCancellable = nullptr;
-  bool m_nextInternal = false;
   bool starting = false;
   bool registered = false;
   std::unique_ptr<InternalAuthRequest> pending;
@@ -286,6 +284,8 @@ struct PolkitAgent::Impl {
 
   bool responseRequired = false;
   bool responseVisible = false;
+  bool responseSubmitted = false;
+  std::string sessionError;
   std::string inputPrompt;
   std::string supplementaryMessage;
   bool supplementaryError = false;
@@ -295,7 +295,7 @@ struct PolkitAgent::Impl {
   mutable int glibPollTimeoutMs = -1;
 
   Impl() : context(g_main_context_default()) {
-    listener = static_cast<NoctaliaPolkitListener*>(g_object_new(noctalia_polkit_listener_get_type(), nullptr));
+    listener = static_cast<HyprbarPolkitListener*>(g_object_new(hyprbar_polkit_listener_get_type(), nullptr));
     listener->owner = this;
     listener->initiate = &Impl::initiateBridge;
     listener->cancel = &Impl::cancelBridge;
@@ -321,7 +321,7 @@ struct PolkitAgent::Impl {
   }
 
   static void sessionReadyTrampoline(GObject* source, GAsyncResult* result, gpointer userData) noexcept {
-    guardPolkitCallback("sessionReady", [&]() {
+    guardPolkitCallback("sessionReady", [&] {
       auto* self = static_cast<Impl*>(userData);
       self->onSessionReady(source, result);
     });
@@ -448,26 +448,26 @@ struct PolkitAgent::Impl {
 
   static void
   completedCallback(PolkitAgentSession* /*session*/, gboolean gainedAuthorization, gpointer userData) noexcept {
-    guardPolkitCallback("completed", [&]() {
+    guardPolkitCallback("completed", [&] {
       static_cast<Impl*>(userData)->handleCompleted(gainedAuthorization != FALSE);
     });
   }
 
   static void
   requestCallback(PolkitAgentSession* /*session*/, gchar* request, gboolean echoOn, gpointer userData) noexcept {
-    guardPolkitCallback("request", [&]() {
+    guardPolkitCallback("request", [&] {
       static_cast<Impl*>(userData)->handleRequest(request != nullptr ? request : "", echoOn != FALSE);
     });
   }
 
   static void showErrorCallback(PolkitAgentSession* /*session*/, gchar* text, gpointer userData) noexcept {
-    guardPolkitCallback("showError", [&]() {
+    guardPolkitCallback("showError", [&] {
       static_cast<Impl*>(userData)->setSupplementary(text != nullptr ? text : "", true);
     });
   }
 
   static void showInfoCallback(PolkitAgentSession* /*session*/, gchar* text, gpointer userData) noexcept {
-    guardPolkitCallback("showInfo", [&]() {
+    guardPolkitCallback("showInfo", [&] {
       static_cast<Impl*>(userData)->setSupplementary(text != nullptr ? text : "", false);
     });
   }
@@ -481,6 +481,8 @@ struct PolkitAgent::Impl {
   void clearConversationState() {
     responseRequired = false;
     responseVisible = false;
+    responseSubmitted = false;
+    sessionError.clear();
     inputPrompt.clear();
     supplementaryMessage.clear();
     supplementaryError = false;
@@ -513,9 +515,6 @@ struct PolkitAgent::Impl {
       clearPending("Replaced by a newer authentication request", true);
     }
 
-    request->isInternal = m_nextInternal;
-    m_nextInternal = false;
-
     if (request->identities.empty()) {
       kLog.warn("polkit request \"{}\" has no identities", request->actionId);
       request->cancel("Authentication request has no identities");
@@ -538,6 +537,8 @@ struct PolkitAgent::Impl {
     }
 
     stopSession();
+    responseSubmitted = false;
+    sessionError.clear();
 
     // Prefer the current user when several wheel members are offered.
     PolkitIdentity* chosen = nullptr;
@@ -587,6 +588,9 @@ struct PolkitAgent::Impl {
   }
 
   void setSupplementary(const std::string& text, bool isError) {
+    if (isError && !text.empty()) {
+      sessionError = text;
+    }
     supplementaryMessage = text;
     supplementaryError = isError;
     emitStateChanged();
@@ -618,11 +622,18 @@ struct PolkitAgent::Impl {
     responseRequired = false;
     responseVisible = false;
     inputPrompt.clear();
-    supplementaryMessage = i18n::tr("auth.polkit.invalid-password");
+    supplementaryMessage = sessionError.empty() ? i18n::tr("auth.polkit.authentication-failed") : sessionError;
     supplementaryError = true;
+    kLog.warn("polkit action \"{}\" failed: {}", pending->actionId, supplementaryMessage);
+
+    // A helper can fail before it ever asks for input (for example, when its
+    // privileged socket is unavailable). Retrying that session cannot fix it.
+    // Keep the request and error visible until the user or authority cancels.
+    const bool retry = responseSubmitted;
+    stopSession();
     emitStateChanged();
 
-    if (!startSession()) {
+    if (retry && !startSession()) {
       kLog.warn("polkit session restart failed for action \"{}\"", pending->actionId);
       clearPending("Failed to restart authentication session");
     }
@@ -644,12 +655,13 @@ struct PolkitAgent::Impl {
     if (response.empty()) {
       return;
     }
-    polkit_agent_session_response(session, response.c_str());
+    responseSubmitted = true;
     responseRequired = false;
     inputPrompt.clear();
     supplementaryMessage = i18n::tr("auth.polkit.authenticating");
     supplementaryError = false;
     emitStateChanged();
+    polkit_agent_session_response(session, response.c_str());
 
     while (g_main_context_pending(context)) {
       g_main_context_iteration(context, FALSE);
@@ -735,7 +747,6 @@ struct PolkitAgent::Impl {
     request.message = pending->message;
     request.iconName = pending->iconName;
     request.cookie = pending->cookie;
-    request.isInternal = pending->isInternal;
     request.identities.reserve(pending->identities.size());
     for (const IdentityRef& identity : pending->identities) {
       request.identities.push_back(toRequestIdentity(identity.get()));
@@ -775,12 +786,6 @@ void PolkitAgent::submitResponse(const std::string& response) {
 void PolkitAgent::cancelRequest() {
   if (m_impl != nullptr) {
     m_impl->cancelRequest();
-  }
-}
-
-void PolkitAgent::markNextRequestInternal() {
-  if (m_impl != nullptr) {
-    m_impl->m_nextInternal = true;
   }
 }
 

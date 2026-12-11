@@ -1,6 +1,6 @@
 // [theme].mode is the app-facing mode: it is what the resolved callback carries to templates,
 // the GTK color scheme, and theme_mode_changed hooks. [theme].shell_mode pins the palette
-// Noctalia itself renders with, without moving the app-facing mode.
+// Hyprbar itself renders with, without moving the app-facing mode.
 
 #include "config/config_service.h"
 #include "core/deferred_call.h"
@@ -53,7 +53,7 @@ namespace {
 
 int main() {
   const std::filesystem::path root =
-      std::filesystem::temp_directory_path() / ("noctalia-theme-shell-mode-" + std::to_string(::getpid()));
+      std::filesystem::temp_directory_path() / ("hyprbar-theme-shell-mode-" + std::to_string(::getpid()));
   std::filesystem::remove_all(root);
   std::filesystem::create_directories(root / "config" / "hyprbar");
   std::filesystem::create_directories(root / "state" / "hyprbar");
@@ -65,7 +65,7 @@ int main() {
   // ConfigService reads its persisted overrides from <state dir>/settings.toml, the same file
   // the settings GUI writes.
   const std::filesystem::path overrides = root / "state" / "hyprbar" / "settings.toml";
-  // follow: one mode drives Noctalia and apps together.
+  // follow: one mode drives Hyprbar and apps together.
   {
     const Resolution r = resolve(overrides, "[theme]\nmode = \"light\"\nshell_mode = \"follow\"\n");
     TEST_CHECK(r.mode == "light");

@@ -16,9 +16,9 @@ int main() {
   set("XDG_CONFIG_HOME", "/tmp/hyprbar-identity-xdg/config");
   set("XDG_STATE_HOME", "/tmp/hyprbar-identity-xdg/state");
   set("XDG_DATA_HOME", "/tmp/hyprbar-identity-xdg/data");
-  set("NOCTALIA_CONFIG_HOME", "/tmp/noctalia-must-not-be-used/config");
-  set("NOCTALIA_STATE_HOME", "/tmp/noctalia-must-not-be-used/state");
-  set("NOCTALIA_DATA_HOME", "/tmp/noctalia-must-not-be-used/data");
+  set("HYPRBAR_CONFIG_HOME", "/tmp/hyprbar-must-not-be-used/config");
+  set("HYPRBAR_STATE_HOME", "/tmp/hyprbar-must-not-be-used/state");
+  set("HYPRBAR_DATA_HOME", "/tmp/hyprbar-must-not-be-used/data");
   unset("HYPRBAR_CONFIG_HOME");
   unset("HYPRBAR_STATE_HOME");
   unset("HYPRBAR_DATA_HOME");

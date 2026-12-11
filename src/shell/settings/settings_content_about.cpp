@@ -1,11 +1,12 @@
 #include "shell/settings/settings_content_about.h"
 
-#include "core/build_info.h"
+#include "app/build_info.h"
 #include "core/files/resource_paths.h"
 #include "i18n/i18n.h"
 #include "net/url_open.h"
 #include "shell/settings/settings_about_metadata.h"
 #include "ui/builders.h"
+#include "ui/controls/image.h"
 #include "ui/palette.h"
 #include "ui/style.h"
 
@@ -48,7 +49,7 @@ namespace settings {
     // Decode at the output's pixel scale, independently of the logical UI size.
     (void)logo->setSourceFile(
         ctx.renderer, paths::assetPath("hyprbar.svg").string(),
-        static_cast<int>(std::ceil(logoSize * ctx.contentScale)), true
+        {.targetSize = static_cast<int>(std::ceil(logoSize * ctx.contentScale)), .mipmap = true}
     );
     section->addChild(ui::row({.justify = FlexJustify::Center}, std::move(logo)));
     section->addChild(
@@ -86,7 +87,7 @@ namespace settings {
               .paddingV = Style::spaceXs * scale,
               .paddingH = Style::spaceSm * scale,
               .radius = Style::scaledRadiusSm(scale),
-              .onClick = [url = std::string(link.url)]() { (void)net::openInBrowser(url); },
+              .onClick = [url = std::string(link.url)] { (void)net::openInBrowser(url); },
           })
       );
     }

@@ -3,7 +3,7 @@
 # apply.sh must close include.optional.files on the real array ']', not on brackets
 # inside a '#' comment or inside a quoted entry name. Otherwise wallpaper apply
 # moves hyprbar.toml into the comment and empties the array
-# (noctalia-dev/noctalia#4332), or splices it into a file name.
+# (hyprbar-dev/hyprbar#4332), or splices it into a file name.
 
 set -euo pipefail
 

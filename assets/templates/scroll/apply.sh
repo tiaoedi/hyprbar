@@ -15,8 +15,8 @@ include_line="include $include_dir/scroll/hyprbar"
 mkdir -p "$(dirname "$config_file")"
 
 if [ ! -f "$config_file" ]; then
-    printf '%s\n' "$include_line" >"$config_file"
-    exit 0
+    printf 'Warning: %s is missing; add the Hyprbar theme include to your active Scroll configuration manually:\ninclude "%s/scroll/hyprbar"\n' "$config_file" "$config_dir" >&2
+    exit 1
 fi
 
 if ! grep -q '^include .*hyprbar' "$config_file"; then
