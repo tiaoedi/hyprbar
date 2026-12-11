@@ -4271,7 +4271,7 @@
       "export-config": "Før ut tilmåting ...",
       "export-config-saved": "Tilmåtingsutførsle lagra.",
       "filter-overridden": "Overstyrt",
-      "legacy-config-warning": "Utdatert innstilling: {issue}. Brigda på dette brunnoppslag; Hyprbar legg til dette utbytet berre mellombels. Køyr nocatlia config validate for å sjå alle dei naudsynlege brigda.",
+      "legacy-config-warning": "Utdatert innstilling: {issue}. Brigda på dette brunnoppslag; Hyprbar legg til dette utbytet berre mellombels. Køyr hyprbar config validate for å sjå alle dei naudsynlege brigda.",
       "native-title": "Hyprbar-innstillingar",
       "no-results": "Ingen innstillingar funne",
       "no-results-hint": "Prøv med eit anna innstillingsnamn eller config-lykel.",
