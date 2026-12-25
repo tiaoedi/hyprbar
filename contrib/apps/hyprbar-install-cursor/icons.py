@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import stat
+import subprocess
 import tempfile
 import installer
 
@@ -134,7 +135,30 @@ def preview(path: Path, side: int = 96, *, root: Path | None = None,
             if not reference.strip(" '\"").startswith('#'):
                 raise ValueError('Referência externa recusada na prévia SVG')
     rsvg_path = ctypes.util.find_library('rsvg-2'); cairo_path = ctypes.util.find_library('cairo')
-    if not rsvg_path or not cairo_path: raise ValueError('Prévia SVG requer librsvg e Cairo do sistema; PNG continua disponível')
+    if not rsvg_path or not cairo_path:
+        # Keep SVG previews usable on systems without librsvg.  The XML was
+        # already checked above; ImageMagick receives the bytes over stdin,
+        # never a user-controlled filename, and is bounded by a timeout.
+        convert = shutil.which('convert')
+        if not convert:
+            raise ValueError('Prévia SVG requer librsvg/Cairo ou ImageMagick; PNG continua disponível')
+        try:
+            result = subprocess.run(
+                [convert, '-background', 'none', 'svg:-',
+                 '-resize', f'{side}x{side}',
+                 '-gravity', 'center', '-extent', f'{side}x{side}', 'png:-'],
+                input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                check=False, timeout=10,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise ValueError('Falha ao rasterizar a prévia SVG') from exc
+        if result.returncode:
+            raise ValueError('Falha ao rasterizar a prévia SVG')
+        try:
+            with Image.open(io.BytesIO(result.stdout)) as image:
+                return image.convert('RGBA')
+        except Exception as exc:
+            raise ValueError('ImageMagick produziu uma prévia SVG inválida') from exc
     rsvg = ctypes.CDLL(rsvg_path); cairo = ctypes.CDLL(cairo_path)
     gobject = ctypes.CDLL(ctypes.util.find_library('gobject-2.0'))
     glib = ctypes.CDLL(ctypes.util.find_library('glib-2.0'))

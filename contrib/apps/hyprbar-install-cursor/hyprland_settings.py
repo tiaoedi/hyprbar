@@ -24,6 +24,16 @@ LEGACY_BEGIN = '-- hrprbar-settings:begin'
 LEGACY_END = '-- hrprbar-settings:end'
 
 
+def wait_for_file(path: Path, timeout: float = 2.0) -> bool:
+    """Allow activation scripts to atomically replace the active config."""
+    deadline = time.monotonic() + timeout
+    while not path.is_file():
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(0.05)
+    return True
+
+
 def run(args):
     result = subprocess.run(args, capture_output=True, text=True, timeout=15, check=False)
     if result.returncode:
@@ -170,7 +180,11 @@ class Runtime:
             home=process_env.get('HOME')
             if not home:raise ValueError('HOME do compositor indisponível')
             self.config=Path(process_env.get('XDG_CONFIG_HOME',str(Path(home)/'.config')))/'hypr/hyprland.lua'
-        if not self.config.is_file():raise ValueError('Configuração Lua ativa não encontrada: '+str(self.config))
+        if not wait_for_file(self.config):
+            raise ValueError(
+                'Configuração Lua ativa não encontrada: '+str(self.config)+
+                '. Verifique se o Hyprland está usando ~/.config/hypr/hyprland.lua.'
+            )
 
     def command(self,*args):
         return self.runner(['hyprctl','-i',self.instance['instance'],*args])

@@ -1,9 +1,11 @@
 #!/bin/sh
 set -eu
 ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+# See run.sh: this is required for ctypes' Xcursor probe on NixOS.
+export LD_LIBRARY_PATH="/run/current-system/sw/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
 check_python() {
-    [ -x "$1" ] && "$1" -c 'import sys, tkinter; from PIL import Image, ImageTk, ImageDraw; import ctypes.util; assert sys.version_info >= (3, 10); assert ctypes.util.find_library("Xcursor"), "libXcursor não encontrada"' >/dev/null 2>&1
+    [ -x "$1" ] && "$1" -c 'import sys, tkinter; from PIL import Image, ImageTk, ImageDraw; import ctypes.util; assert sys.version_info >= (3, 10); ctypes.CDLL("libXcursor.so.1")' >/dev/null 2>&1
 }
 
 if [ -n "${PYTHON-}" ]; then
