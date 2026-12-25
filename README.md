@@ -60,6 +60,11 @@ O clone preserva o programa, não seus temas baixados nem configurações pessoa
 
 É um aplicativo Python/Tkinter independente do núcleo, não instalado pelo instalador principal. Consulte [dependências, instalação segura e limites da troca em aplicativos abertos](contrib/apps/hyprbar-install-cursor/README.md). A aplicação sincroniza as configurações de cursor; alguns aplicativos precisam ser reabertos, sempre com confirmação.
 
+O funcionamento detalhado da central, incluindo a transação de gravação Lua,
+o seletor de vidro, a segurança dos downloads, o fallback de prévias SVG e a
+diferença entre NixOS e Fedora está em
+[`docs/hyprbar-config-app.md`](docs/hyprbar-config-app.md).
+
 ## Instalar o cursor hyprbar-1 em outro PC
 
 O tema `hyprbar-1` está incluído neste repositório, com Xcursor e Hyprcursor, fontes SVG, licença e prévia. Para instalar em outro PC Linux ou depois de formatar:
