@@ -190,14 +190,14 @@ circle = true
 show_seconds = true
 ```
 
-| Setting        | Type   | Default      | Description                                                                                                                                                                                               |
-| -------------- | ------ | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `clock_style`  | string | `"digital"`  | `"digital"` renders a formatted text clock; `"analog"` renders a circular clock with hands.                                                                                                               |
+| Setting        | Type   | Default      | Description                                                                                                                                                                                              |
+| -------------- | ------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `clock_style`  | string | `"digital"`  | `"digital"` renders a formatted text clock; `"analog"` renders a circular clock with hands.                                                                                                              |
 | `format`       | string | `"{:%H:%M}"` | Digital clock format string. Ignored when `clock_style = "analog"`. Supports the same syntax and tokens as the bar clock `format`; see [Date format tokens](/hyprbar/configuration/date-format-tokens/). |
-| `center_text`  | bool   | `false`      | Digital only. Center-aligns the formatted time inside the clock box. When `false`, the clock keeps the leading edge stable as digits change width.                                                        |
-| `circle`       | bool   | `true`       | Analog only. Shows the outer ring and minute tick marks around the dial. When disabled, only the hands are drawn.                                                                                         |
-| `show_seconds` | bool   | `true`       | Analog only. Shows the second hand. Disable it for a clock that updates once per minute.                                                                                                                  |
-| `timezone`     | string | `""`         | Optional timezone identifier (e.g. `Europe/Berlin`, `UTC`) to use for this clock. If empty, uses the system's local time.                                                                                 |
+| `center_text`  | bool   | `false`      | Digital only. Center-aligns the formatted time inside the clock box. When `false`, the clock keeps the leading edge stable as digits change width.                                                       |
+| `circle`       | bool   | `true`       | Analog only. Shows the outer ring and minute tick marks around the dial. When disabled, only the hands are drawn.                                                                                        |
+| `show_seconds` | bool   | `true`       | Analog only. Shows the second hand. Disable it for a clock that updates once per minute.                                                                                                                 |
+| `timezone`     | string | `""`         | Optional timezone identifier (e.g. `Europe/Berlin`, `UTC`) to use for this clock. If empty, uses the system's local time.                                                                                |
 
 ---
 
@@ -542,7 +542,7 @@ background     = true
 | Setting                        | Type   | Default        | Description                                                                                                                                        |
 | ------------------------------ | ------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `display`                      | string | `"graph"`      | `"graph"` shows a scrolling history chart; `"gauge"` shows a compact pill gauge like the bar sysmon widget                                         |
-| `stat`                         | string | `"cpu_usage"`  | Primary stat. See [Available stats](/hyprbar/services/system-monitor/#available-stats)                                                            |
+| `stat`                         | string | `"cpu_usage"`  | Primary stat. See [Available stats](/hyprbar/services/system-monitor/#available-stats)                                                             |
 | `stat2`                        | string | -              | Graph mode only. Optional secondary stat (same values as `stat`). Omit for single curve.                                                           |
 | `gauge_layout`                 | string | `"horizontal"` | Gauge mode only. `"horizontal"` lays out icon, vertical pill gauge, and value in a row; `"vertical"` stacks icon, horizontal pill gauge, and value |
 | `interface`                    | string | `""`           | Network interface to monitor for `net_rx`/`net_tx`; empty uses the total across physical interfaces, or all non-loopback ones when there are none  |

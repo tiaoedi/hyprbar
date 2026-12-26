@@ -1,12 +1,8 @@
-Contributing
-===
+# Contributing
 
-This file collects contributor-facing details for Hyprbar: design goals, stack notes, code style, contribution rules,
-testing, commit conventions, source layout, and debugging helpers.
+This file collects contributor-facing details for Hyprbar: design goals, stack notes, code style, contribution rules, testing, commit conventions, source layout, and debugging helpers.
 
-For dependencies and normal build commands, start with [BUILDING.md](BUILDING.md). For the architecture and the
-invariants reviewers enforce (UI phases, layer boundaries, rendering, surfaces, config, plugins), read
-[ARCHITECTURE.md](ARCHITECTURE.md).
+For dependencies and normal build commands, start with [BUILDING.md](BUILDING.md). For the architecture and the invariants reviewers enforce (UI phases, layer boundaries, rendering, surfaces, config, plugins), read [ARCHITECTURE.md](ARCHITECTURE.md).
 
 Hyprbar's architecture is source-derived; the rules below describe this fork's current practices.
 
@@ -20,60 +16,52 @@ Hyprbar's architecture is source-derived; the rules below describe this fork's c
 
 Direct project dependencies are listed below; transitive dependencies are owned by their providing system packages.
 
-| Layer | Library |
-|-------|---------|
-| Wayland core | `libwayland-client`, `wayland-scanner`, `wayland-protocols` |
-| Surfaces | `xdg-shell`, `zwlr-layer-shell-v1` |
-| Multi-monitor | `zxdg-output-unstable-v1` |
-| Active window metadata | `zwlr-foreign-toplevel-management-unstable-v1` |
-| Workspaces | `ext-workspace-v1`, `dwl-ipc-unstable-v2` |
-| Clipboard | `ext-data-control-v1`, `wlr-data-control-unstable-v1` |
-| Activation | `xdg-activation-v1` |
-| Lockscreen | `ext-session-lock-v1` |
-| Idle | `ext-idle-notify-v1`, `idle-inhibit-unstable-v1` |
-| Cursor | `wp-cursor-shape-v1` |
-| Keyboard | `xkbcommon` |
-| Rendering | `EGL`, `OpenGL ES 2.0+`, `wayland-egl` (`libepoxy` fallback) |
-| Dynamic loading | `libdl` when provided separately by the platform |
-| Text | `cairo`, `cairo-ft`, `pango`, `pangocairo`, `pangoft2`, `harfbuzz`, `freetype2`, `fontconfig` |
-| Images | `Wuffs` (vendored), `stb_image_resize2`, `stb_image_write`, `libwebp`, `libjxl`, `libjxl_threads`, `librsvg` |
-| IPC and service runtime | `sdbus-c++`, `glib-2.0`, `gobject-2.0`, `gio-2.0` |
-| Audio | `libpipewire-0.3`, `wireplumber-0.5`, `libsndfile` |
-| Authentication | `PAM`, `polkit-agent-1`, `polkit-gobject-1` |
-| Credentials and encryption | `libsecret-1`, `libsodium` |
-| HTTP | `libcurl` |
-| XML | `libxml2` |
-| Calendar data | `libical` |
-| Config | `tomlplusplus` |
-| JSON | `nlohmann/json` |
-| Markdown | `md4c` |
-| Fuzzy matching | `fzy` (vendored) |
-| Math expressions | `libqalculate` |
-| Scripting | `Luau` (vendored) |
-| Theme generation | Material Color Utilities (vendored) |
-| Memory allocation | `jemalloc` (optional) |
+| Layer                      | Library                                                                                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Wayland core               | `libwayland-client`, `wayland-scanner`, `wayland-protocols`                                                  |
+| Surfaces                   | `xdg-shell`, `zwlr-layer-shell-v1`                                                                           |
+| Multi-monitor              | `zxdg-output-unstable-v1`                                                                                    |
+| Active window metadata     | `zwlr-foreign-toplevel-management-unstable-v1`                                                               |
+| Workspaces                 | `ext-workspace-v1`, `dwl-ipc-unstable-v2`                                                                    |
+| Clipboard                  | `ext-data-control-v1`, `wlr-data-control-unstable-v1`                                                        |
+| Activation                 | `xdg-activation-v1`                                                                                          |
+| Lockscreen                 | `ext-session-lock-v1`                                                                                        |
+| Idle                       | `ext-idle-notify-v1`, `idle-inhibit-unstable-v1`                                                             |
+| Cursor                     | `wp-cursor-shape-v1`                                                                                         |
+| Keyboard                   | `xkbcommon`                                                                                                  |
+| Rendering                  | `EGL`, `OpenGL ES 2.0+`, `wayland-egl` (`libepoxy` fallback)                                                 |
+| Dynamic loading            | `libdl` when provided separately by the platform                                                             |
+| Text                       | `cairo`, `cairo-ft`, `pango`, `pangocairo`, `pangoft2`, `harfbuzz`, `freetype2`, `fontconfig`                |
+| Images                     | `Wuffs` (vendored), `stb_image_resize2`, `stb_image_write`, `libwebp`, `libjxl`, `libjxl_threads`, `librsvg` |
+| IPC and service runtime    | `sdbus-c++`, `glib-2.0`, `gobject-2.0`, `gio-2.0`                                                            |
+| Audio                      | `libpipewire-0.3`, `wireplumber-0.5`, `libsndfile`                                                           |
+| Authentication             | `PAM`, `polkit-agent-1`, `polkit-gobject-1`                                                                  |
+| Credentials and encryption | `libsecret-1`, `libsodium`                                                                                   |
+| HTTP                       | `libcurl`                                                                                                    |
+| XML                        | `libxml2`                                                                                                    |
+| Calendar data              | `libical`                                                                                                    |
+| Config                     | `tomlplusplus`                                                                                               |
+| JSON                       | `nlohmann/json`                                                                                              |
+| Markdown                   | `md4c`                                                                                                       |
+| Fuzzy matching             | `fzy` (vendored)                                                                                             |
+| Math expressions           | `libqalculate`                                                                                               |
+| Scripting                  | `Luau` (vendored)                                                                                            |
+| Theme generation           | Material Color Utilities (vendored)                                                                          |
+| Memory allocation          | `jemalloc` (optional)                                                                                        |
 
 ## Code Style
 
-This project uses [clang-format](https://clang.llvm.org/docs/ClangFormat.html) 22 for formatting. Run `just format`
-before committing and `just format-check` to run the same check as CI, covering both `src/` and `tests/`.
-Both recipes reject other formatter major versions and print the version in use.
+This project uses [clang-format](https://clang.llvm.org/docs/ClangFormat.html) 22 for formatting. Run `just format` before committing and `just format-check` to run the same check as CI, covering both `src/` and `tests/`. Both recipes reject other formatter major versions and print the version in use.
 
-Install `clang22` on Arch or `clang-tools-extra` on Fedora 44. If your distribution installs Clang 22 outside the default
-PATH, prepend its binary directory when running either recipe, for example
-`PATH=/usr/lib/llvm22/bin:$PATH just format-check` on Arch. Keep editor formatting on Clang 22 as well.
+Install `clang22` on Arch or `clang-tools-extra` on Fedora 44. If your distribution installs Clang 22 outside the default PATH, prepend its binary directory when running either recipe, for example `PATH=/usr/lib/llvm22/bin:$PATH just format-check` on Arch. Keep editor formatting on Clang 22 as well.
 
-For editor integration, `just configure` creates a root `compile_commands.json` symlink to the selected Meson build
-directory. Run `just configure`, `just configure release`, or `just configure asan` for the build mode you want clangd
-to use.
+For editor integration, `just configure` creates a root `compile_commands.json` symlink to the selected Meson build directory. Run `just configure`, `just configure release`, or `just configure asan` for the build mode you want clangd to use.
 
-The repo also includes `lefthook.yml`. Run `lefthook install` to install the pre-commit hook; it runs `just format`
-before commits and refreshes the git index for tracked formatting changes.
+The repo also includes `lefthook.yml`. Run `lefthook install` to install the pre-commit hook; it runs `just format` before commits and refreshes the git index for tracked formatting changes.
 
 ### Lint
 
-Code must pass clang-tidy with warnings treated as errors. `just lint` checks the whole tree; while iterating, lint only
-the `.cpp` files you touched:
+Code must pass clang-tidy with warnings treated as errors. `just lint` checks the whole tree; while iterating, lint only the `.cpp` files you touched:
 
 ```sh
 clang-tidy -p build-debug --warnings-as-errors='*' <touched .cpp files...>
@@ -83,18 +71,17 @@ Headers are linted through the `.cpp` files that include them. Fix every finding
 
 ### Naming Conventions
 
-| | Convention | Example |
-|---|---|---|
-| Files | snake_case | `widget_factory.cpp` |
-| Directories | snake_case | `shell/bar/widgets/` |
-| Types / Classes | PascalCase | `WidgetFactory` |
-| Functions / Methods | camelCase | `createWidget()` |
-| Variables / Parameters | camelCase | `busName` |
-| Private members | m_camelCase | `m_changeCallback` |
-| Macros / Enum values | SCREAMING_SNAKE_CASE | `MAX_SIZE` |
+|                        | Convention           | Example              |
+| ---------------------- | -------------------- | -------------------- |
+| Files                  | snake_case           | `widget_factory.cpp` |
+| Directories            | snake_case           | `shell/bar/widgets/` |
+| Types / Classes        | PascalCase           | `WidgetFactory`      |
+| Functions / Methods    | camelCase            | `createWidget()`     |
+| Variables / Parameters | camelCase            | `busName`            |
+| Private members        | m_camelCase          | `m_changeCallback`   |
+| Macros / Enum values   | SCREAMING_SNAKE_CASE | `MAX_SIZE`           |
 
-D-Bus wire-protocol string literals, such as `player["bus_name"]`, stay snake_case because they are wire names, not
-C++ identifiers.
+D-Bus wire-protocol string literals, such as `player["bus_name"]`, stay snake_case because they are wire names, not C++ identifiers.
 
 ### Source Conventions
 
@@ -104,46 +91,33 @@ C++ identifiers.
 
 ### Comments
 
-Comments explain what the current code does and any non-obvious constraint a reader needs. Do not narrate history,
-rejected alternatives, or "why we don't do X"; git holds that. If a comment is longer than the code it describes, cut it
-down.
+Comments explain what the current code does and any non-obvious constraint a reader needs. Do not narrate history, rejected alternatives, or "why we don't do X"; git holds that. If a comment is longer than the code it describes, cut it down.
 
 ## Contribution Rules
 
 ### One change per pull request
 
-Keep each pull request to a single feature, fix, or refactor. Unrelated changes, including drive-by cleanups and
-formatting of untouched code, go in separate pull requests so each can be reviewed and reverted on its own.
+Keep each pull request to a single feature, fix, or refactor. Unrelated changes, including drive-by cleanups and formatting of untouched code, go in separate pull requests so each can be reviewed and reverted on its own.
 
 ### Preserve external and persistent contracts
 
-Config keys, IPC/D-Bus names, paths, plugin namespaces, cache metadata, and encrypted-store identifiers may be consumed
-outside the immediate implementation or may identify persistent user data. Keep those contracts stable unless a
-versioned migration is designed and tested. Do not add aliases or fallback chains that silently hide invalid new
-configuration; an explicit, data-safe migration is appropriate when required for an upgrade.
+Config keys, IPC/D-Bus names, paths, plugin namespaces, cache metadata, and encrypted-store identifiers may be consumed outside the immediate implementation or may identify persistent user data. Keep those contracts stable unless a versioned migration is designed and tested. Do not add aliases or fallback chains that silently hide invalid new configuration; an explicit, data-safe migration is appropriate when required for an upgrade.
 
-Runtime resilience is separate: serving a cached last-known-good value after a network or I/O failure is acceptable
-when the behavior is documented and tested.
+Runtime resilience is separate: serving a cached last-known-good value after a network or I/O failure is acceptable when the behavior is documented and tested.
 
 ### User documentation
 
-End-user documentation lives in [`docs/user/`](docs/user/) (MDX), with images under `docs/assets/`. Any change that adds,
-removes, or changes user-facing configuration or behavior updates the relevant page in the same commit as the code.
+End-user documentation lives in [`docs/user/`](docs/user/) (MDX), with images under `docs/assets/`. Any change that adds, removes, or changes user-facing configuration or behavior updates the relevant page in the same commit as the code.
 
-The documentation source is `docs/user/**/*.mdx`; this fork does not currently publish a separate documentation site.
-`tools/sync-docs.sh [docs-site-root]` is an optional maintainer helper that writes into an existing docs-site checkout.
-Without an argument it expects a sibling checkout named `hyprbar-docs`; it does not deploy or publish a site. Never
-edit generated copies; the next sync overwrites them.
+The documentation source is `docs/user/**/*.mdx`; this fork does not currently publish a separate documentation site. `tools/sync-docs.sh [docs-site-root]` is an optional maintainer helper that writes into an existing docs-site checkout. Without an argument it expects a sibling checkout named `hyprbar-docs`; it does not deploy or publish a site. Never edit generated copies; the next sync overwrites them.
 
 ### Vendored code
 
-Do not patch vendored code under `third_party/` for Hyprbar behavior; local edits are lost when the dependency is
-refreshed. Put fork-specific behavior in Hyprbar-owned sources under `src/`, or prepare and review a deliberate update to the vendored snapshot.
+Do not patch vendored code under `third_party/` for Hyprbar behavior; local edits are lost when the dependency is refreshed. Put fork-specific behavior in Hyprbar-owned sources under `src/`, or prepare and review a deliberate update to the vendored snapshot.
 
 ## Testing
 
-Unit tests are not required for every change. Choose the verification that exercises the changed behavior most
-directly, and describe it in the pull request's Testing section.
+Unit tests are not required for every change. Choose the verification that exercises the changed behavior most directly, and describe it in the pull request's Testing section.
 
 Add or modify a permanent unit test only when all of the following hold:
 
@@ -153,51 +127,33 @@ Add or modify a permanent unit test only when all of the following hold:
 - The test would fail for a plausible broken implementation.
 - The test is cheaper and more reliable than exercising the behavior in the running shell.
 
-Unit tests are most valuable for configuration parsing and migration, persistent data, security boundaries, parsers and
-decoders, non-trivial state machines, and deterministic protocol transformations.
+Unit tests are most valuable for configuration parsing and migration, persistent data, security boundaries, parsers and decoders, non-trivial state machines, and deterministic protocol transformations.
 
-Do not add tests for trivial forwarding, getters, constants, duplicated implementation logic, implementation details, or
-visual behavior modelled through mocks. Rendering, layout, animation, Wayland lifecycle, and compositor integration
-changes are verified in the real shell; do not synthesize brittle pointer-event or mock-based tests to avoid a visual
-check.
+Do not add tests for trivial forwarding, getters, constants, duplicated implementation logic, implementation details, or visual behavior modelled through mocks. Rendering, layout, animation, Wayland lifecycle, and compositor integration changes are verified in the real shell; do not synthesize brittle pointer-event or mock-based tests to avoid a visual check.
 
-For bug fixes, reproduce the bug and confirm the reproduction no longer fails. Add a regression test only when it
-provides durable coverage beyond that check.
+For bug fixes, reproduce the bug and confirm the reproduction no longer fails. Add a regression test only when it provides durable coverage beyond that check.
 
-Write test checks with `TEST_CHECK` from `tests/test_check.h`, never `assert`. `assert` compiles away under `NDEBUG`, so
-a release build would pass a broken test silently; `TEST_CHECK` prints the failed expression with its file and line and
-exits non-zero. The header refuses to compile with `NDEBUG`, so test executables set
-`override_options: ['b_ndebug=false']` in `meson.build`.
+Write test checks with `TEST_CHECK` from `tests/test_check.h`, never `assert`. `assert` compiles away under `NDEBUG`, so a release build would pass a broken test silently; `TEST_CHECK` prints the failed expression with its file and line and exits non-zero. The header refuses to compile with `NDEBUG`, so test executables set `override_options: ['b_ndebug=false']` in `meson.build`.
 
 ## Commit Messages
 
-Follow the Conventional Commits style used in the history: `type(scope): summary`, or `type: summary` when no scope
-helps. Use lowercase types such as `feat`, `fix`, `refactor`, `chore`, `test`, `i18n`, `ui`, or `config`, and a focused
-subsystem scope when useful, for example `refactor(bar): use widget option structs`. Keep the summary concise,
-imperative, and specific.
+Follow the Conventional Commits style used in the history: `type(scope): summary`, or `type: summary` when no scope helps. Use lowercase types such as `feat`, `fix`, `refactor`, `chore`, `test`, `i18n`, `ui`, or `config`, and a focused subsystem scope when useful, for example `refactor(bar): use widget option structs`. Keep the summary concise, imperative, and specific.
 
-Default to the summary line alone. Add a body only when it carries information a reader would otherwise miss: a
-non-obvious root cause, a constraint that forced the approach, a behavior change users will notice, or a `Fixes #N`
-reference. Do not restate the diff or list touched files.
+Default to the summary line alone. Add a body only when it carries information a reader would otherwise miss: a non-obvious root cause, a constraint that forced the approach, a behavior change users will notice, or a `Fixes #N` reference. Do not restate the diff or list touched files.
 
 ## Pull Request Template
 
-Use [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) to describe changes, tests, and limitations.
-This fork does not run an automatic pull-request description enforcement bot; reviewers use the template as guidance.
+Use [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) to describe changes, tests, and limitations. This fork does not run an automatic pull-request description enforcement bot; reviewers use the template as guidance.
 
 ## Translations
 
 The locale catalogs in `assets/translations/` are maintained in this repository. Hyprbar has no separate translation service; `assets/translations/en.json` is the source catalog for project-specific strings.
 
-When a code, UI, settings, or documentation change needs a new user-facing string, add or update the English string in
-`assets/translations/en.json`. Do not machine-translate or copy English into other locales. Locale changes must be
-reviewed against the fork's English source before inclusion.
+When a code, UI, settings, or documentation change needs a new user-facing string, add or update the English string in `assets/translations/en.json`. Do not machine-translate or copy English into other locales. Locale changes must be reviewed against the fork's English source before inclusion.
 
-Only edit non-English translation files when the PR is explicitly about translation tooling, an import/export sync, or a
-maintainer has asked for that specific locale change.
+Only edit non-English translation files when the PR is explicitly about translation tooling, an import/export sync, or a maintainer has asked for that specific locale change.
 
-Keep the `common` namespace narrow, for actions shared across the UI. Settings labels live under
-`settings.widgets.settings.<config_key>.label` and `settings.widgets.settings.<config_key>.description`.
+Keep the `common` namespace narrow, for actions shared across the UI. Settings labels live under `settings.widgets.settings.<config_key>.label` and `settings.widgets.settings.<config_key>.description`.
 
 After adding or renaming translation keys, run:
 
@@ -301,7 +257,6 @@ third_party/
   material_color_utilities/ Material Design color generation (vendored)
 ```
 
-
 ## Debugging
 
 All debug commands use the `dev.hyprbar.Debug` D-Bus service, available at runtime.
@@ -322,16 +277,13 @@ gdbus call --session --dest dev.hyprbar.Debug --object-path /dev/hyprbar/Debug -
 
 ### Crash output
 
-When reporting a crash, include the complete terminal output from the process if it is available. Do not paste only
-`Segmentation fault`; that line does not contain a useful stack trace or the error context.
+When reporting a crash, include the complete terminal output from the process if it is available. Do not paste only `Segmentation fault`; that line does not contain a useful stack trace or the error context.
 
 ### ASan crash reports
 
-AddressSanitizer (ASan) can find memory errors that a normal build reports only as a crash. It requires a temporary
-source build; it does not replace any installed shell package.
+AddressSanitizer (ASan) can find memory errors that a normal build reports only as a crash. It requires a temporary source build; it does not replace any installed shell package.
 
-Install the source-build dependencies using [BUILDING.md](BUILDING.md#dependencies), then run these commands from
-the root of the existing Hyprbar source checkout (do not clone the upstream repository for this test):
+Install the source-build dependencies using [BUILDING.md](BUILDING.md#dependencies), then run these commands from the root of the existing Hyprbar source checkout (do not clone the upstream repository for this test):
 
 ```sh
 git rev-parse --show-toplevel
@@ -351,5 +303,4 @@ mkdir -p "$cache_home/hyprbar"
 ASAN_OPTIONS="log_path=$cache_home/hyprbar/asan" ./build-asan/hyprbar 2>&1 | tee "$cache_home/hyprbar/asan-terminal.log"
 ```
 
-Reproduce the crash once. If Hyprbar does not exit, press `Ctrl+C`. Attach the terminal log and the ASan report files
-from `$XDG_CACHE_HOME/hyprbar/` to the bug report. If the build or startup fails, attach that complete output instead.
+Reproduce the crash once. If Hyprbar does not exit, press `Ctrl+C`. Attach the terminal log and the ASan report files from `$XDG_CACHE_HOME/hyprbar/` to the bug report. If the build or startup fails, attach that complete output instead.

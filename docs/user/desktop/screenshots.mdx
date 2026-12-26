@@ -36,7 +36,7 @@ pipe_command            = ""     # e.g. "swappy -f -"
 | ------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `save_to_file`            | `true`  | Write captures to `directory`.                                                                                          |
 | `directory`               | `""`    | Output folder. Empty uses `XDG_PICTURES_DIR` (or `user-dirs.dirs`), then `~/Pictures`. Accepts `~`.                     |
-| `filename_pattern`        | `""`    | [strftime](/hyprbar/configuration/date-format-tokens/) pattern without extension. Empty is `screenshot_%Y%m%d_%H%M%S`. |
+| `filename_pattern`        | `""`    | [strftime](/hyprbar/configuration/date-format-tokens/) pattern without extension. Empty is `screenshot_%Y%m%d_%H%M%S`.  |
 | `append_mode_suffix`      | `true`  | Append `-region`, `-annotated`, `-window` or `-desktop` to the name.                                                    |
 | `format`                  | `"png"` | Saved file format: `png`, `jpeg`, `webp` or `jxl`, with the matching extension.                                         |
 | `quality`                 | `90`    | `1` to `100` for JPEG, WebP and JPEG XL; ignored for PNG. `100` is lossless for WebP and JPEG XL; JPEG is always lossy. |

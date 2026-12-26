@@ -8,16 +8,16 @@ Prebuilt packages and checksums are published on the GitHub Releases page starti
 
 ## Identity
 
-| Field | Hyprbar value |
-|---|---|
-| Package | `hyprbar` |
-| Version base | `5.8.0.1` — upstream version `5.8.0` plus Hyprbar revision `1` (see [`UPSTREAM.md`](UPSTREAM.md)) |
-| Executable | `hyprbar` |
-| Desktop entry | `dev.hyprbar.Hyprbar.desktop` |
-| Icon | `hyprbar` (original Hyprbar vector artwork) |
-| Data | `<prefix>/share/hyprbar/` |
-| License | MIT for the upstream source; bundled components retain their own licenses |
-| Nix / Guix | Package definitions are not included or verified in this fork |
+| Field         | Hyprbar value                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| Package       | `hyprbar`                                                                                         |
+| Version base  | `5.8.0.1` — upstream version `5.8.0` plus Hyprbar revision `1` (see [`UPSTREAM.md`](UPSTREAM.md)) |
+| Executable    | `hyprbar`                                                                                         |
+| Desktop entry | `dev.hyprbar.Hyprbar.desktop`                                                                     |
+| Icon          | `hyprbar` (original Hyprbar vector artwork)                                                       |
+| Data          | `<prefix>/share/hyprbar/`                                                                         |
+| License       | MIT for the upstream source; bundled components retain their own licenses                         |
+| Nix / Guix    | Package definitions are not included or verified in this fork                                     |
 
 ## Build and installed layout
 

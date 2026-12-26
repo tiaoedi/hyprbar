@@ -482,12 +482,12 @@ The companion listens on a filesystem Unix socket of type `SOCK_SEQPACKET` at `p
 
 Every message is a sequence of little-endian unsigned 32-bit fields:
 
-| Direction            | Message   | Fields                 | Meaning                                                                                                                           |
-| -------------------- | --------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Hyprbar → companion | `HELLO`   | `1`, version (`1`)     | First message on every connection. Close the connection if you do not speak this version.                                         |
+| Direction           | Message   | Fields                 | Meaning                                                                                                                          |
+| ------------------- | --------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Hyprbar → companion | `HELLO`   | `1`, version (`1`)     | First message on every connection. Close the connection if you do not speak this version.                                        |
 | Hyprbar → companion | `REQUEST` | `2`, `0`               | Hyprbar is ready for the next frame and no longer reads the buffer of the previous `FRAME`. The first `REQUEST` follows `HELLO`. |
-| companion → Hyprbar | `BUFFER`  | `1`, id, width, height | Attaches shared buffer `id` (0 to 3). Carries exactly one file descriptor (`SCM_RIGHTS`).                                         |
-| companion → Hyprbar | `FRAME`   | `2`, id                | Buffer `id` holds the frame to show. Only valid as the answer to a `REQUEST`.                                                     |
+| companion → Hyprbar | `BUFFER`  | `1`, id, width, height | Attaches shared buffer `id` (0 to 3). Carries exactly one file descriptor (`SCM_RIGHTS`).                                        |
+| companion → Hyprbar | `FRAME`   | `2`, id                | Buffer `id` holds the frame to show. Only valid as the answer to a `REQUEST`.                                                    |
 
 A buffer is a `memfd` holding `width × height` RGBA pixels, 4 bytes each (red, green, blue, alpha), rows top to bottom with no padding. It must be at least that large and sealed against shrinking (`MFD_ALLOW_SEALING`, then `F_ADD_SEALS` with `F_SEAL_SHRINK`). Width and height are 1 to 4096, at most 4,194,304 pixels. Pixels should be opaque (alpha 255). A buffer can be replaced by sending `BUFFER` with the same id again, which is how the frame size changes.
 

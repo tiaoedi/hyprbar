@@ -35,8 +35,8 @@ The active mode selects the palette variant written by [templates](/hyprbar/them
 
 Hyprbar's own mode: bars, panels, the launcher, wallpaper directory selection, and the greeter appearance.
 
-| Value            | Description                                                            |
-| ---------------- | ---------------------------------------------------------------------- |
+| Value            | Description                                                           |
+| ---------------- | --------------------------------------------------------------------- |
 | `follow`         | Track `mode`, so Hyprbar and your apps switch together (default).     |
 | `dark` / `light` | Pin Hyprbar to that variant while `mode` keeps driving apps.          |
 | `auto`           | Switch Hyprbar on the `[location]` schedule, independently of `mode`. |
@@ -70,11 +70,11 @@ For theme mode and palette commands, see [Media & UI → Theme](/hyprbar/ipc/med
 
 ## `source`
 
-| Value       | Description                                                                       |
-| ----------- | --------------------------------------------------------------------------------- |
-| `builtin`   | Use one of the palettes compiled into the binary.                                 |
-| `wallpaper` | Generate a palette from the current default wallpaper each time it changes.       |
-| `community` | Fetch a palette by name from `https://api.noctalia.dev/palette/<name>`.           |
+| Value       | Description                                                                      |
+| ----------- | -------------------------------------------------------------------------------- |
+| `builtin`   | Use one of the palettes compiled into the binary.                                |
+| `wallpaper` | Generate a palette from the current default wallpaper each time it changes.      |
+| `community` | Fetch a palette by name from `https://api.noctalia.dev/palette/<name>`.          |
 | `custom`    | Load a palette JSON file from the Hyprbar config directory's `palettes/` folder. |
 
 ---

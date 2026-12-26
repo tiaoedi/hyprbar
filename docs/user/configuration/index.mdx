@@ -139,17 +139,17 @@ Where Hyprbar keeps everything, by purpose:
 
 | What                           | Where                                                      | Purpose                                                        |
 | ------------------------------ | ---------------------------------------------------------- | -------------------------------------------------------------- |
-| Your config                    | `~/.config/hyprbar/config.toml`                           | hand-written / declarative - the base layer                    |
-| GUI overrides                  | `~/.local/state/hyprbar/settings.toml`                    | written by Settings; wins over your config                     |
-| Internal UI state              | `~/.local/state/hyprbar/state.toml`                       | app-managed non-secret state and last-used values              |
+| Your config                    | `~/.config/hyprbar/config.toml`                            | hand-written / declarative - the base layer                    |
+| GUI overrides                  | `~/.local/state/hyprbar/settings.toml`                     | written by Settings; wins over your config                     |
+| Internal UI state              | `~/.local/state/hyprbar/state.toml`                        | app-managed non-secret state and last-used values              |
 | Calendar credentials           | Desktop Secret Service or an explicit CalDAV password file | CalDAV passwords and Google refresh tokens                     |
 | Encrypted storage key          | Desktop Secret Service or an explicit key file             | master key for encrypted clipboard history and calendar events |
-| Calendar event cache           | `$XDG_CACHE_HOME/hyprbar/calendar/events.enc`             | encrypted last-known-good events                               |
-| Custom palettes                | `~/.config/hyprbar/palettes/`                             | your own color palette files                                   |
-| Local plugins                  | `~/.local/share/hyprbar/plugins/`                         | plugins you install or place by hand                           |
-| Plugin source repos            | `~/.local/state/hyprbar/plugins/sources/`                 | git-source repo caches, re-fetchable                           |
-| Exported plugin files          | `~/.local/state/hyprbar/plugins/materialized/`            | runtime files exported from git sources                        |
-| Community palettes / templates | `~/.local/state/hyprbar/community-*/`                     | downloaded catalogs, re-fetchable                              |
+| Calendar event cache           | `$XDG_CACHE_HOME/hyprbar/calendar/events.enc`              | encrypted last-known-good events                               |
+| Custom palettes                | `~/.config/hyprbar/palettes/`                              | your own color palette files                                   |
+| Local plugins                  | `~/.local/share/hyprbar/plugins/`                          | plugins you install or place by hand                           |
+| Plugin source repos            | `~/.local/state/hyprbar/plugins/sources/`                  | git-source repo caches, re-fetchable                           |
+| Exported plugin files          | `~/.local/state/hyprbar/plugins/materialized/`             | runtime files exported from git sources                        |
+| Community palettes / templates | `~/.local/state/hyprbar/community-*/`                      | downloaded catalogs, re-fetchable                              |
 
 It comes down to **three storage owners**:
 
