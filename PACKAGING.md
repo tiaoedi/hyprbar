@@ -4,7 +4,7 @@ Hyprbar is independently maintained. Source provenance and inherited attribution
 
 ## Current package status
 
-Prebuilt packages and checksums are published on the GitHub Releases page starting with v5.2.1: source tarballs, Fedora 44 and 45 x86_64 RPMs, their `.rpm.sha256` files, and a combined `SHA256SUMS`. The RPM spec targets Fedora 44/45 x86_64; package build/install verification is tracked separately from the successful source build and test run. Other distributions have not been validated.
+Prebuilt packages and checksums are published on the GitHub Releases page starting with v5.2.1: source tarballs, Fedora 44 and 45 x86_64 RPMs, their `.rpm.sha256` files, and a combined `SHA256SUMS`. The RPM spec targets Fedora 44/45 x86_64; package build/install verification is tracked separately from the successful source build and test run. Other distributions have not been validated. A NixOS derivation is maintained in the external `tiaoedi/Meu-Nix` repository and verified against v5.8.0.1; it is not a Hyprbar release artifact.
 
 ## Identity
 
@@ -17,7 +17,8 @@ Prebuilt packages and checksums are published on the GitHub Releases page starti
 | Icon          | `hyprbar` (original Hyprbar vector artwork)                                                       |
 | Data          | `<prefix>/share/hyprbar/`                                                                         |
 | License       | MIT for the upstream source; bundled components retain their own licenses                         |
-| Nix / Guix    | Package definitions are not included or verified in this fork                                     |
+| NixOS         | Maintained externally in [`tiaoedi/Meu-Nix`](https://github.com/tiaoedi/Meu-Nix) (`pkgs/hyprbar.nix`, pin `v5.8.0.1`); definitions are not published from this repository |
+| Guix          | Package definitions are not included or verified in this fork                                     |
 
 ## Build and installed layout
 
