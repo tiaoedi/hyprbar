@@ -14,7 +14,7 @@ namespace xdg_paths {
     static bool relativeXdgCacheHomeWarned = false;
     if (const char* xdg = std::getenv("XDG_CACHE_HOME"); xdg != nullptr && xdg[0] != '\0') {
       if (xdg[0] == '/') {
-        return std::filesystem::path(xdg) / "noctalia";
+        return std::filesystem::path(xdg) / "hyprbar";
       }
       if (!relativeXdgCacheHomeWarned) {
         kLog.warn("XDG_CACHE_HOME is not an absolute path, ignoring value");
@@ -25,7 +25,7 @@ namespace xdg_paths {
     static bool relativeHomeWarned = false;
     if (const char* home = std::getenv("HOME"); home != nullptr && home[0] != '\0') {
       if (home[0] == '/') {
-        return std::filesystem::path(home) / ".cache" / "noctalia";
+        return std::filesystem::path(home) / ".cache" / "hyprbar";
       }
       if (!relativeHomeWarned) {
         kLog.warn("HOME is not an absolute path, ignoring value");

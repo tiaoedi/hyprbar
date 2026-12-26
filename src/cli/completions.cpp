@@ -611,7 +611,7 @@ namespace noctalia::cli {
         output.append(" -f -a ");
 
         if (!positional.runtimeProvider.empty()) {
-          std::string call = "(__noctalia_" + std::string(positional.runtimeProvider) + ")";
+          std::string call = "(__hyprbar_" + std::string(positional.runtimeProvider) + ")";
           output.append(StringUtils::shellQuote(call));
         } else {
           output.append(StringUtils::shellQuote(fishChoiceList(positional.choices)));

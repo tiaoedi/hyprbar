@@ -983,7 +983,7 @@
       "calendar-reminder-open": "Otevřít",
       "calendar-reminder-untitled": "Událost bez názvu",
       "calendar-reminder-with-location": "{when}\n{location}",
-      "config-migration-body": "Aktualizujte {path} ve zdrojovém souboru. Noctalia tuto náhradu používá pouze dočasně. Pro zobrazení všech požadovaných změn spusťte noctalia config validate.",
+      "config-migration-body": "Aktualizujte {path} ve zdrojovém souboru. Hyprbar tuto náhradu používá pouze dočasně. Pro zobrazení všech požadovaných změn spusťte hyprbar config validate.",
       "config-migration-title": "Je vyžadována aktualizace konfigurace",
       "dbus-disabled": "DBus oznámení jsou vypnuta",
       "desktop-widgets-editor": "Editor widgetů",
@@ -1079,7 +1079,7 @@
     },
     "enable-failed": {
       "body-error": "{plugin}: {error}",
-      "body-incompatible": "{plugin} cílí na API pluginů {version}; tato verze Noctalia podporuje API {oldest}–{current}.",
+      "body-incompatible": "{plugin} cílí na API pluginů {version}; tato verze Hyprbar podporuje API {oldest}–{current}.",
       "body-timeout": "Instalace pluginu {plugin} trvala příliš dlouho.",
       "title": "Plugin nebyl povolen"
     }
@@ -1867,7 +1867,7 @@
         "deprecated": "zastaralé",
         "empty": "Žádné povolené pluginy.",
         "held-back": "starší verze",
-        "held-back-hint": "v{version} vyžaduje API pluginů {required}; tato verze Noctalia podporuje nejvýše {current}. Pro získání aktualizujte Noctalia.",
+        "held-back-hint": "v{version} vyžaduje API pluginů {required}; tato verze Hyprbar podporuje nejvýše {current}. Pro získání aktualizujte Hyprbar.",
         "incompatible-plugin-api": "nekompatibilní API pluginů",
         "remove": "Odebrat plugin",
         "requires": "Vyžaduje: {dependencies}",
@@ -1917,9 +1917,9 @@
         "category-all": "Vše",
         "empty": "Nebyly nalezeny žádné pluginy",
         "held-back": "Starší verze",
-        "held-back-hint": "Nainstaluje v{version} pro API pluginů {resolved}. Nejnovější v{latest} vyžaduje API pluginů {latestRequired}; tato Noctalia podporuje maximálně {current}.",
+        "held-back-hint": "Nainstaluje v{version} pro API pluginů {resolved}. Nejnovější v{latest} vyžaduje API pluginů {latestRequired}; tato Hyprbar podporuje maximálně {current}.",
         "incompatible": "Nekompatibilní",
-        "incompatible-hint": "Vyžaduje API pluginů {required}; tato Noctalia podporuje {oldest}–{current}.",
+        "incompatible-hint": "Vyžaduje API pluginů {required}; tato Hyprbar podporuje {oldest}–{current}.",
         "installed": "Nainstalováno",
         "loading": "Načítání katalogu...",
         "no-readme": "Popis není k dispozici.",
@@ -2053,7 +2053,7 @@
           "label": "Čistě černá"
         },
         "shell-theme-mode": {
-          "description": "Připnout vlastní světlý nebo tmavý režim Noctalia; Následovat udržuje synchronizaci s režimem motivu",
+          "description": "Připnout vlastní světlý nebo tmavý režim Hyprbar; Následovat udržuje synchronizaci s režimem motivu",
           "label": "Režim motivu shellu"
         },
         "show-close-buttons": {
@@ -2994,7 +2994,7 @@
           "label": "Zobrazit tlačítko relace"
         },
         "launcher-show-settings-button": {
-          "description": "Zobrazit zkratku do Nastavení Noctalia",
+          "description": "Zobrazit zkratku do Nastavení Hyprbar",
           "label": "Zobrazit tlačítko nastavení"
         },
         "launcher-sort-by-usage": {
@@ -3530,7 +3530,7 @@
         "launch-apps-as-systemd-services": {
           "description": "Spouští aplikace v samostatných službách systemd, aby nesdílely cgroup Noctalie",
           "label": "Spouštět aplikace jako služby systemd",
-          "requires-systemd-session": "Vyžaduje, aby Noctalia běžela jako uživatelská služba systemd (uwsm nebo uživatelská jednotka systemd)"
+          "requires-systemd-session": "Vyžaduje, aby Hyprbar běžela jako uživatelská služba systemd (uwsm nebo uživatelská jednotka systemd)"
         },
         "launch-apps-custom-command": {
           "description": "Obalí aplikace spouštěné ze spouštěče, doku a hlavního panelu; nahradí $CMD původním příkazem",
@@ -4199,7 +4199,7 @@
             "label": "Nastavit profil EasyEffects"
           },
           "greeter-sync": {
-            "description": "Synchronizovat tapetu, barvy a rozložení monitorů do Noctalia Greeter",
+            "description": "Synchronizovat tapetu, barvy a rozložení monitorů do Greeter",
             "label": "Synchronizovat vzhled přihlašovací obrazovky"
           },
           "keyboard-backlight-down": {
@@ -4323,7 +4323,7 @@
             "label": "Vyvolat akci nejnovějšího oznámení"
           },
           "notification-show": {
-            "description": "Zobrazit interní oznámení Noctalia",
+            "description": "Zobrazit interní oznámení Hyprbar",
             "label": "Zobrazit oznámení"
           },
           "osd-disable": {
