@@ -2,7 +2,7 @@
 
 ![Ícone do Hyprbar](assets/hyprbar.svg)
 
-Fork independente baseado no código-fonte do **Noctalia v5.7.0**: um shell de desktop nativo para Wayland, com barra, widgets, dock, launcher, notificações, controles de sessão e seletor de papéis de parede. O Hyprbar é mantido por `tiaoedi` e não é endossado pelos mantenedores originais.
+Fork independente baseado no código-fonte do **Noctalia v5.8.0**: um shell de desktop nativo para Wayland, com barra, widgets, dock, launcher, notificações, controles de sessão e seletor de papéis de parede. O Hyprbar é mantido por `tiaoedi` e não é endossado pelos mantenedores originais.
 
 - Desenvolvedor: `sebastao .o santana` (GitHub: [@tiaoedi](https://github.com/tiaoedi))
 - YouTube: [Linux Livre](https://www.youtube.com/@linuxlivre9008)
@@ -19,12 +19,12 @@ Siga o [guia completo em português](INSTALACAO-PT-BR.md) para instalar o Hyprba
 
 ## Compatibilidade verificada
 
-| Ambiente | Verificação deste fork |
-|---|---|
-| Fedora 44 x86_64 | Compilação do código-fonte e suíte de testes verificados; RPM publicado nas releases |
-| Hyprland 0.56.2 | Execução verificada na base 5.2.1; revalidação na 5.7.0.1 pendente |
-| Niri | Configuração de inicialização validada; execução não verificada |
-| Outros compositores/distribuições | Não verificados |
+| Ambiente                          | Verificação deste fork                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------ |
+| Fedora 44 x86_64                  | Compilação do código-fonte e suíte de testes verificados; RPM publicado nas releases |
+| Hyprland 0.56.2                   | Execução verificada na base 5.2.1; revalidação na 5.8.0.1 pendente                   |
+| Niri                              | Configuração de inicialização validada; execução não verificada                      |
+| Outros compositores/distribuições | Não verificados                                                                      |
 
 É necessário iniciar em uma sessão Wayland com suporte EGL/GLES. Áudio depende de PipeWire/WirePlumber; recursos opcionais podem depender de serviços disponíveis na sessão. A compatibilidade efetiva varia conforme os protocolos e recursos oferecidos pelo compositor.
 
@@ -60,10 +60,7 @@ O clone preserva o programa, não seus temas baixados nem configurações pessoa
 
 É um aplicativo Python/Tkinter independente do núcleo, não instalado pelo instalador principal. Consulte [dependências, instalação segura e limites da troca em aplicativos abertos](contrib/apps/hyprbar-install-cursor/README.md). A aplicação sincroniza as configurações de cursor; alguns aplicativos precisam ser reabertos, sempre com confirmação.
 
-O funcionamento detalhado da central, incluindo a transação de gravação Lua,
-o seletor de vidro, a segurança dos downloads, o fallback de prévias SVG e a
-diferença entre NixOS e Fedora está em
-[`docs/hyprbar-config-app.md`](docs/hyprbar-config-app.md).
+O funcionamento detalhado da central, incluindo a transação de gravação Lua, o seletor de vidro, a segurança dos downloads, o fallback de prévias SVG e a diferença entre NixOS e Fedora está em [`docs/hyprbar-config-app.md`](docs/hyprbar-config-app.md).
 
 ## Instalar o cursor hyprbar-1 em outro PC
 

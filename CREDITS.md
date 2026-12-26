@@ -1,8 +1,6 @@
 # Credits
 
-Hyprbar is an independent fork based on the Noctalia v5.7.0 source project, commit
-[`e0a4374110154eda3c0d012f70a4e375f0f33a27`](https://github.com/noctalia-dev/noctalia/commit/e0a4374110154eda3c0d012f70a4e375f0f33a27).
-Upstream source and contributor credits are preserved below; see `LICENSE` for the upstream license.
+Hyprbar is an independent fork based on the Noctalia v5.8.0 source project, commit [`102ad37c506cfa11607b041bb1f32e9c1cac1b36`](https://github.com/noctalia-dev/noctalia/commit/102ad37c506cfa11607b041bb1f32e9c1cac1b36). Upstream source and contributor credits are preserved below; see `LICENSE` for the upstream license.
 
 ## Hyprbar design & branding
 
@@ -69,9 +67,7 @@ External tools Hyprbar can integrate with at runtime when present:
 
 ## External services
 
-Hyprbar contacts the endpoints listed in `NETWORK-PRIVACY.md` for community palettes/templates, location lookup,
-public-IP lookup, opt-in telemetry, and Google Calendar OAuth. This repository does not establish who currently operates
-them or how request data is handled; data-retention practices have not been verified.
+Hyprbar contacts the endpoints listed in `NETWORK-PRIVACY.md` for community palettes/templates, location lookup, public-IP lookup, opt-in telemetry, and Google Calendar OAuth. This repository does not establish who currently operates them or how request data is handled; data-retention practices have not been verified.
 
 ## Special Thanks
 
@@ -81,8 +77,6 @@ them or how request data is handled; data-retention practices have not been veri
 
 ## License
 
-Hyprbar is distributed under the MIT license. Source code and bundled third-party components retain their individual licenses;
-their license texts are included in `third_party/` and alongside the bundled Tabler font. See [LICENSE](LICENSE) and the
-third-party notices.
+Hyprbar is distributed under the MIT license. Source code and bundled third-party components retain their individual licenses; their license texts are included in `third_party/` and alongside the bundled Tabler font. See [LICENSE](LICENSE) and the third-party notices.
 
 Each dependency listed above is governed by its own respective license. Please refer to their individual projects for licensing information.

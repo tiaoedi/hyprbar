@@ -51,14 +51,14 @@ The examples below use the default config directory and an example home director
 
 | Compositor          | Primary user config, relative to the config directory | Generated theme, relative to the config directory | Manual integration                                          |
 | ------------------- | ----------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------- |
-| Umbriel             | `umbriel/config.toml`                                 | `umbriel/hyprbar.toml`                           | Add the path to `[include.optional].files`, as shown below. |
+| Umbriel             | `umbriel/config.toml`                                 | `umbriel/hyprbar.toml`                            | Add the path to `[include.optional].files`, as shown below. |
 | Niri                | `niri/config.kdl`                                     | `niri/noctalia.kdl`                               | `include "/home/you/.config/niri/noctalia.kdl"`             |
-| Sway                | `sway/config`                                         | `sway/hyprbar`                                   | `include "/home/you/.config/sway/hyprbar"`                 |
-| Scroll              | `scroll/config`                                       | `scroll/hyprbar`                                 | `include "/home/you/.config/scroll/hyprbar"`               |
-| Mango               | `mango/config.conf`                                   | `mango/hyprbar.conf`                             | `source=/home/you/.config/mango/hyprbar.conf`              |
-| Hyprland (Hyprlang) | `hypr/hyprland.conf`                                  | `hypr/hyprbar.conf`                              | `source = /home/you/.config/hypr/hyprbar.conf`             |
-| Hyprland (Lua)      | `hypr/hyprland.lua`                                   | `hypr/noctalia.lua`                               | `require("hyprbar").apply_theme()`                         |
-| Labwc               | `labwc/rc.xml`                                        | `labwc/hyprbar.conf`                             | Select the `hyprbar` theme as shown below.                 |
+| Sway                | `sway/config`                                         | `sway/hyprbar`                                    | `include "/home/you/.config/sway/hyprbar"`                  |
+| Scroll              | `scroll/config`                                       | `scroll/hyprbar`                                  | `include "/home/you/.config/scroll/hyprbar"`                |
+| Mango               | `mango/config.conf`                                   | `mango/hyprbar.conf`                              | `source=/home/you/.config/mango/hyprbar.conf`               |
+| Hyprland (Hyprlang) | `hypr/hyprland.conf`                                  | `hypr/hyprbar.conf`                               | `source = /home/you/.config/hypr/hyprbar.conf`              |
+| Hyprland (Lua)      | `hypr/hyprland.lua`                                   | `hypr/noctalia.lua`                               | `require("hyprbar").apply_theme()`                          |
+| Labwc               | `labwc/rc.xml`                                        | `labwc/hyprbar.conf`                              | Select the `hyprbar` theme as shown below.                  |
 
 For Hyprland Lua, place custom `hl.config(...)` color overrides after `require("hyprbar").apply_theme()` so they take precedence over the generated theme. To reuse palette colors in those overrides, load the module into a local variable:
 

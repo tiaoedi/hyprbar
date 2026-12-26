@@ -4,20 +4,20 @@ Hyprbar is independently maintained. Source provenance and inherited attribution
 
 ## Current package status
 
-Prebuilt packages and checksums are published on the GitHub Releases page starting with v5.2.1: source tarballs, a Fedora 44 x86_64 RPM, its `.rpm.sha256`, and a combined `SHA256SUMS`. The RPM spec targets Fedora 44 x86_64; package build/install verification is tracked separately from the successful source build and test run. Other distributions have not been validated.
+Prebuilt packages and checksums are published on the GitHub Releases page starting with v5.2.1: source tarballs, Fedora 44 and 45 x86_64 RPMs, their `.rpm.sha256` files, and a combined `SHA256SUMS`. The RPM spec targets Fedora 44/45 x86_64; package build/install verification is tracked separately from the successful source build and test run. Other distributions have not been validated.
 
 ## Identity
 
-| Field | Hyprbar value |
-|---|---|
-| Package | `hyprbar` |
-| Version base | `5.7.0.1` — upstream version `5.7.0` plus Hyprbar revision `1` (see [`UPSTREAM.md`](UPSTREAM.md)) |
-| Executable | `hyprbar` |
-| Desktop entry | `dev.hyprbar.Hyprbar.desktop` |
-| Icon | `hyprbar` (original Hyprbar vector artwork) |
-| Data | `<prefix>/share/hyprbar/` |
-| License | MIT for the upstream source; bundled components retain their own licenses |
-| Nix / Guix | Package definitions are not included or verified in this fork |
+| Field         | Hyprbar value                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| Package       | `hyprbar`                                                                                         |
+| Version base  | `5.8.0.1` — upstream version `5.8.0` plus Hyprbar revision `1` (see [`UPSTREAM.md`](UPSTREAM.md)) |
+| Executable    | `hyprbar`                                                                                         |
+| Desktop entry | `dev.hyprbar.Hyprbar.desktop`                                                                     |
+| Icon          | `hyprbar` (original Hyprbar vector artwork)                                                       |
+| Data          | `<prefix>/share/hyprbar/`                                                                         |
+| License       | MIT for the upstream source; bundled components retain their own licenses                         |
+| Nix / Guix    | Package definitions are not included or verified in this fork                                     |
 
 ## Build and installed layout
 

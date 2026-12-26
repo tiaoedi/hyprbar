@@ -17,7 +17,7 @@ These commands control user-facing shell features that are not tied to one persi
 | Disable Do Not Disturb     | <IpcCommand command="notification-dnd-set off" />    | Allow new notification toasts; hidden or suppressed toasts are not replayed.                                                    |
 | Toggle Do Not Disturb      | <IpcCommand command="notification-dnd-toggle" />     | Toggle notification toast suppression. Notification history still fills.                                                        |
 | Show Do Not Disturb status | <IpcCommand command="notification-dnd-status" />     | Print the current Do Not Disturb state.                                                                                         |
-| Send internal notification | <IpcCommand command="notification-show <summary>" /> | Create a Hyprbar-origin notification with the provided summary text.                                                           |
+| Send internal notification | <IpcCommand command="notification-show <summary>" /> | Create a Hyprbar-origin notification with the provided summary text.                                                            |
 | Invoke latest notification | <IpcCommand command="notification-invoke-latest" />  | Invoke the default action of the most recent active notification (raises/focuses the source app), mirroring a toast left-click. |
 | Clear active notifications | <IpcCommand command="notification-clear-active" />   | Dismiss all currently visible active notifications. Dismissed notifications stay in control-center history.                     |
 | Clear notification history | <IpcCommand command="notification-clear-history" />  | Remove all entries from notification history.                                                                                   |
@@ -56,7 +56,7 @@ Supported JSON fields:
 | ----------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Clear clipboard history | <IpcCommand command="clipboard-clear" />       | Clear clipboard history without opening the panel. Pinned entries survive, so with nothing pinned this clears everything. Does not ask for confirmation. The live selection is untouched; pasting still works until something else is copied. |
 | Copy text to clipboard  | <IpcCommand command="clipboard-copy <text>" /> | Set the clipboard selection to `<text>`. Everything after the verb is the payload, so spaces and newlines are kept verbatim. Payloads are capped at 64 KiB by the IPC transport.                                                              |
-| Print clipboard text    | <IpcCommand command="clipboard-text" />        | Print the most recent clipboard text on stdout with no trailing newline. Pinned entries and images are skipped, so this matches what pasting into a Hyprbar input would insert. Prints nothing when the history holds no text.               |
+| Print clipboard text    | <IpcCommand command="clipboard-text" />        | Print the most recent clipboard text on stdout with no trailing newline. Pinned entries and images are skipped, so this matches what pasting into a Hyprbar input would insert. Prints nothing when the history holds no text.                |
 
 ## Media
 
@@ -99,14 +99,16 @@ The CLI forwards everything after the command as one string (`hyprbar msg wallpa
 
 ## Theme
 
-| Action            | Command                                                    | Description                                                                                                                                |
-| ----------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Get theme mode    | <IpcCommand command="theme-mode-get" />                    | Print the current resolved theme mode: `dark` or `light` (from `[theme].mode` or from the `[location]` schedule when mode is `auto`).      |
-| Toggle theme mode | <IpcCommand command="theme-mode-toggle" />                 | Switch between dark and light theme mode (same as the bar control when `[theme].mode` is not `auto`).                                      |
-| Set theme mode    | <IpcCommand command="theme-mode-set dark" />               | Persist `[theme].mode` in `settings.toml` and reload. Pass `dark`, `light`, or `auto` (example shows `dark`).                              |
-| Get color scheme  | <IpcCommand command="color-scheme-get" />                  | Print the active palette selection as two tokens: `builtin Hyprbar`, `wallpaper m3-content`, `community Oxocarbon`, or `custom MyScheme`. |
-| Set color scheme  | <IpcCommand command="color-scheme-set builtin Hyprbar" /> | Persist `[theme].source` and the palette for that source, then reload.                                                                     |
-| Apply templates   | <IpcCommand command="templates-apply" />                   | Rerender the enabled configured theme templates for the current palette without changing theme mode or firing shell palette hooks.         |
+The get commands report the active mode and palette, including [wallpaper favorite](/noctalia/desktop/wallpaper/#favorites) overrides. The set commands change the global defaults. If a favorite overrides a setting, that default takes effect when the override ends. Toggling the mode updates the favorite's own `theme_mode` when it has one.
+
+| Action            | Command                                                   | Description                                                                                                                               |
+| ----------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Get theme mode    | <IpcCommand command="theme-mode-get" />                   | Print the resolved mode, `dark` or `light`. The `[location]` schedule resolves `auto`.                                                    |
+| Toggle theme mode | <IpcCommand command="theme-mode-toggle" />                | Switch between dark and light mode, just like the bar control.                                                                            |
+| Set theme mode    | <IpcCommand command="theme-mode-set dark" />              | Persist `[theme].mode` in `settings.toml` and reload. Pass `dark`, `light`, or `auto` (example shows `dark`).                             |
+| Get color scheme  | <IpcCommand command="color-scheme-get" />                 | Print the active palette selection as two tokens: `builtin Hyprbar`, `wallpaper m3-content`, `community Oxocarbon`, or `custom MyScheme`. |
+| Set color scheme  | <IpcCommand command="color-scheme-set builtin Hyprbar" /> | Persist `[theme].source` and the palette for that source, then reload.                                                                    |
+| Apply templates   | <IpcCommand command="templates-apply" />                  | Rerender the enabled configured theme templates for the current palette without changing theme mode or firing shell palette hooks.        |
 
 `color-scheme-set` accepts these source kinds:
 

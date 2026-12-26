@@ -30,8 +30,8 @@ hyprbar msg plugin <author/plugin:entry> <target> <event> [payload]
 
 A reference plugin that exercises every entry kind: a bar **widget**, a headless **service** (ticks once a second and publishes to the plugin's state channel), a control-center **shortcut**, a **launcher provider** behind the `/ex` prefix, and a **panel** of interactive controls (toggle, slider, text input, select). The panel defaults to **floating** at **center**; change placement under **Settings → Plugins**. Good starting point for reading real code.
 
-| Command                                                                                              | Effect                                               |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Command                                                                                             | Effect                                               |
+| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | <IpcCommand command="plugin hyprbar/example:hello focused set &#x22;New label&#x22;" />             | set the widget's text                                |
 | <IpcCommand command="plugin hyprbar/example:hello focused fetch &#x22;https://example.com&#x22;" /> | async HTTP GET; notifies with the status + body size |
 | <IpcCommand command="panel-toggle hyprbar/example:panel" />                                         | open / close the example panel                       |
@@ -46,8 +46,8 @@ Screen recording and a replay buffer via [`gpu-screen-recorder`](https://git.dec
 
 The service is a singleton, so address it with **`all`**:
 
-| Command                                                                            | Effect                         |
-| ---------------------------------------------------------------------------------- | ------------------------------ |
+| Command                                                                           | Effect                         |
+| --------------------------------------------------------------------------------- | ------------------------------ |
 | <IpcCommand command="plugin hyprbar/screen_recorder:service all start" />         | start recording                |
 | <IpcCommand command="plugin hyprbar/screen_recorder:service all stop" />          | stop recording                 |
 | <IpcCommand command="plugin hyprbar/screen_recorder:service all toggle" />        | start/stop recording           |
@@ -58,8 +58,8 @@ The service is a singleton, so address it with **`all`**:
 
 `start` and `replay-start` take an optional payload - `focused`, `portal`, or `region` - that overrides the `video_source` setting for that capture (any other value falls back to the configured source). The target (`all`) and the capture source are separate fields:
 
-| Command                                                                                  | Effect                                 |
-| ---------------------------------------------------------------------------------------- | -------------------------------------- |
+| Command                                                                                 | Effect                                 |
+| --------------------------------------------------------------------------------------- | -------------------------------------- |
 | <IpcCommand command="plugin hyprbar/screen_recorder:service all start focused" />       | record the focused output              |
 | <IpcCommand command="plugin hyprbar/screen_recorder:service all replay-start region" /> | start the replay buffer in region mode |
 
@@ -91,8 +91,8 @@ A bar cat that taps along to input events (via `evtest`) or to the audio spectru
 
 For input reactivity, set `input_devices` to one or more evdev paths or glob patterns. Prefer stable symlinks such as `/dev/input/by-id/*-event-*` or `/dev/input/by-path/*-event-*`; `/dev/input/eventN` paths can change after kernel or device updates.
 
-| Command                                                              | Effect         |
-| -------------------------------------------------------------------- | -------------- |
+| Command                                                             | Effect         |
+| ------------------------------------------------------------------- | -------------- |
 | <IpcCommand command="plugin hyprbar/bongocat:cat focused pause" />  | freeze the cat |
 | <IpcCommand command="plugin hyprbar/bongocat:cat focused resume" /> | resume tapping |
 | <IpcCommand command="plugin hyprbar/bongocat:cat focused toggle" /> | pause/resume   |
@@ -107,8 +107,8 @@ Browse [Wallhaven](https://wallhaven.cc), download a wallpaper into your configu
 
 Requires network access. The plugin implementation is not included in this source snapshot, so this repository does not verify which request path it uses or whether it checks `[shell].offline_mode`. That setting gates Hyprbar's shared `HttpClient`; it is not a firewall for arbitrary plugin or external-process traffic. NSFW results require a Wallhaven API key (plugin setting).
 
-| Command                                                          | Effect                              |
-| ---------------------------------------------------------------- | ----------------------------------- |
+| Command                                                         | Effect                              |
+| --------------------------------------------------------------- | ----------------------------------- |
 | <IpcCommand command="panel-toggle hyprbar/wallhaven:browser" /> | open or close the Wallhaven browser |
 
 ---
@@ -123,8 +123,8 @@ Requires <PluginApiBadge feature="wallpaper-mask" />.
 
 The first setup is explicit: open the **manager panel** and choose **Install model**. This creates a private Python 3.13 environment and downloads the 99 MB Apache-2.0 [ONNX model](https://huggingface.co/onnx-community/depth-anything-v2-small) from Hugging Face. Setup requires `python3`, `uv`, network access, and `[shell].offline_mode = false`. Wallpapers stay local. The panel reports setup, generation, cache, and per-output state; threshold, feather, and automatic generation are plugin settings.
 
-| Command                                                                          | Effect                                   |
-| -------------------------------------------------------------------------------- | ---------------------------------------- |
+| Command                                                                         | Effect                                   |
+| ------------------------------------------------------------------------------- | ---------------------------------------- |
 | <IpcCommand command="panel-toggle hyprbar/wallpaper_depth:manager" />           | open or close the manager panel          |
 | <IpcCommand command="plugin hyprbar/wallpaper_depth:service all setup" />       | install and verify the runtime and model |
 | <IpcCommand command="plugin hyprbar/wallpaper_depth:service all generate" />    | regenerate every connected output mask   |
@@ -140,8 +140,8 @@ Animated and video wallpapers via [mpvpaper](https://github.com/GhostNaN/mpvpape
 
 Requires the external `mpvpaper` command (which pulls in `mpv`; `mpv` also renders the picker thumbnails). Works on `wlr-layer-shell` compositors (Niri, Hyprland, Sway, Mango). Supported files: `mp4`, `webm`, `mkv`, `mov`, `gif`.
 
-| Command                                                        | Effect                         |
-| -------------------------------------------------------------- | ------------------------------ |
+| Command                                                       | Effect                         |
+| ------------------------------------------------------------- | ------------------------------ |
 | <IpcCommand command="panel-toggle hyprbar/mpvpaper:picker" /> | open or close the video picker |
 
 ---
@@ -156,8 +156,8 @@ On first run the list is seeded with `UTC`, `America/New_York`, `Europe/Berlin`,
 
 Requires plugin API 19 (`formatTime` timezone support, `timeFormat()` / `isValidTimezone()`). Times use `[shell].time_format`.
 
-| Command                                                                                              | Effect                              |
-| ---------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Command                                                                                             | Effect                              |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------- |
 | <IpcCommand command="panel-toggle hyprbar/world_clock:panel" />                                     | open or close the world-clock panel |
 | <IpcCommand command="plugin hyprbar/world_clock:service all add &#x22;America/Los_Angeles&#x22;" /> | add a timezone                      |
 | <IpcCommand command="plugin hyprbar/world_clock:service all remove &#x22;UTC&#x22;" />              | remove a timezone                   |

@@ -58,17 +58,17 @@ A interface consulta `hyprbar msg color-scheme-get` e `hyprbar msg theme-mode-ge
 
 O botão **Baixar temas…** abre o catálogo já configurado em **Todos os repositórios**. As nove fontes abaixo estão configuradas sem ajuste manual; **Buscar versões/temas** consulta em paralelo a última release publicada de cada uma. Abrir o aplicativo ou o diálogo não inicia acesso à internet. Uma fonte indisponível não descarta os resultados das demais: o estado/erro de cada repositório aparece abaixo da lista.
 
-| Família | Repositório GitHub |
-| --- | --- |
-| Bibata | `ful1e5/Bibata_Cursor` |
-| BreezeX | `ful1e5/BreezeX_Cursor` |
-| GoogleDot | `ful1e5/Google_Cursor` |
-| macOS | `ful1e5/apple_cursor` |
-| Fuchsia | `ful1e5/fuchsia-cursor` |
-| Banana | `ful1e5/banana-cursor` |
-| Notwaita | `ful1e5/notwaita-cursor` |
-| Phinger | `phisch/phinger-cursors` |
-| Rosé Pine | `rose-pine/cursors` |
+| Família   | Repositório GitHub       |
+| --------- | ------------------------ |
+| Bibata    | `ful1e5/Bibata_Cursor`   |
+| BreezeX   | `ful1e5/BreezeX_Cursor`  |
+| GoogleDot | `ful1e5/Google_Cursor`   |
+| macOS     | `ful1e5/apple_cursor`    |
+| Fuchsia   | `ful1e5/fuchsia-cursor`  |
+| Banana    | `ful1e5/banana-cursor`   |
+| Notwaita  | `ful1e5/notwaita-cursor` |
+| Phinger   | `phisch/phinger-cursors` |
+| Rosé Pine | `rose-pine/cursors`      |
 
 1. Use **Buscar versões/temas** para carregar todas as fontes, ou selecione uma família. O campo editável também aceita `owner/repo` ou `https://github.com/owner/repo`; editar esse campo muda para **Personalizado**.
 2. Filtre variantes por nome, versão ou origem. Cada linha mostra pacote, tamanho comprimido, versão e repositório. Selecione para ver a URL de origem e se há SHA256 publicado. Arquivos de coleção podem instalar vários temas, não apenas a variante individual.
@@ -93,14 +93,14 @@ O instalador exige `index.theme`, metadados e imagens reais; descoberta fixa o d
 
 Em **Temas de ícones… → Temas GNOME-Look…**, o catálogo local apresenta os seis temas identificados na captura, com autor, licença declarada, página de origem e resultado da verificação. Abrir e filtrar não acessa a rede. **Abrir página do tema** só abre o navegador após clique; não instala. A verificação dos pacotes foi feita em 11 de novembro de 2026, em destinos isolados, sem aplicar temas no desktop.
 
-| Tema | Autor / página GNOME-Look | Resultado da verificação |
-| --- | --- | --- |
-| Mint Breeze Light Icons | dr-mccoy — [2326678](https://www.gnome-look.org/p/2326678/) | Pacote 1.4.20 recusado: link `apps/48/plasma-browser-integration.svg` aponta para destino ausente. GPL-3.0 declarada. |
-| Nordic Slot Dark Icons | l4k1 — [2378240](https://www.gnome-look.org/p/2378240/) | 36.217 entradas, acima do limite de 20.000; instalação bloqueada. GPL-3.0 declarada. |
-| Buuf For Many Desktops | nestort — [1012233](https://www.gnome-look.org/p/1012233/) | Pacote acima de 64 MiB. Licença divergente: site indica CC-BY-SA, enquanto o upstream cita CC-BY-NC-SA 2.5; não presumir permissão comercial. |
-| NeoLine | Morzilla — [2381562](https://www.gnome-look.org/p/2381562/) | Instalação verificada das variantes **NeoLine**, **NeoLine-White** e **NeoLine-Yellow**. MIT. Requer tema Breeze Dark como fallback, não instalado automaticamente. |
-| Skeuo-Silver-Art-Deco | artsailer — [2376237](https://www.gnome-look.org/p/2376237/) | Pacote declarado de 167.658 KiB, acima de 64 MiB; não baixado. GPL-3.0 declarada. |
-| Mint Breeze - Calm Green Icons | dr-mccoy — [2324617](https://www.gnome-look.org/p/2324617/) | Pacote 1.4.20 recusado: dois links quebrados, em `places/symbolic/folder-recent-symbolic.svg` e `apps/48/plasma-browser-integration.svg`. GPL-3.0 declarada. |
+| Tema                           | Autor / página GNOME-Look                                    | Resultado da verificação                                                                                                                                            |
+| ------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mint Breeze Light Icons        | dr-mccoy — [2326678](https://www.gnome-look.org/p/2326678/)  | Pacote 1.4.20 recusado: link `apps/48/plasma-browser-integration.svg` aponta para destino ausente. GPL-3.0 declarada.                                               |
+| Nordic Slot Dark Icons         | l4k1 — [2378240](https://www.gnome-look.org/p/2378240/)      | 36.217 entradas, acima do limite de 20.000; instalação bloqueada. GPL-3.0 declarada.                                                                                |
+| Buuf For Many Desktops         | nestort — [1012233](https://www.gnome-look.org/p/1012233/)   | Pacote acima de 64 MiB. Licença divergente: site indica CC-BY-SA, enquanto o upstream cita CC-BY-NC-SA 2.5; não presumir permissão comercial.                       |
+| NeoLine                        | Morzilla — [2381562](https://www.gnome-look.org/p/2381562/)  | Instalação verificada das variantes **NeoLine**, **NeoLine-White** e **NeoLine-Yellow**. MIT. Requer tema Breeze Dark como fallback, não instalado automaticamente. |
+| Skeuo-Silver-Art-Deco          | artsailer — [2376237](https://www.gnome-look.org/p/2376237/) | Pacote declarado de 167.658 KiB, acima de 64 MiB; não baixado. GPL-3.0 declarada.                                                                                   |
+| Mint Breeze - Calm Green Icons | dr-mccoy — [2324617](https://www.gnome-look.org/p/2324617/)  | Pacote 1.4.20 recusado: dois links quebrados, em `places/symbolic/folder-recent-symbolic.svg` e `apps/48/plasma-browser-integration.svg`. GPL-3.0 declarada.        |
 
 **Somente NeoLine tem download e instalação habilitados neste catálogo.** Os demais ficam visíveis com seus motivos de bloqueio; não foram reempacotados nem tiveram links corrigidos automaticamente, e os limites de segurança não foram relaxados. Um arquivo obtido manualmente continua sujeito às mesmas validações em **Instalar arquivo…**.
 

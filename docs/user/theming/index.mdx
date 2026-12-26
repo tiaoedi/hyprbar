@@ -21,7 +21,7 @@ terminal_colors   = "palette"     # palette | standard, ANSI colors when source 
 sync_color_scheme = true          # sync the GNOME color-scheme preference with mode
 ```
 
-Palette changes apply live when the resolved config changes, whether through Settings or edits to `~/.config/hyprbar/*.toml`. Wallpaper-derived themes re-resolve automatically when the default wallpaper changes. See [Palette](/hyprbar/theming/palette/) for color roles, custom palette files, and terminal colors.
+Settings and edits to `~/.config/hyprbar/*.toml` change the global theme. A [wallpaper favorite](/hyprbar/desktop/wallpaper/#favorites) can override the mode, palette, or both while it is active. Wallpaper-derived themes use the most recently applied wallpaper. See [Palette](/hyprbar/theming/palette/) for color roles, custom palette files, and terminal colors.
 
 ---
 
@@ -29,14 +29,14 @@ Palette changes apply live when the resolved config changes, whether through Set
 
 `dark` or `light` selects the palette variant directly. `auto` switches between them using the shared sunrise/sunset schedule in [`[location]`](/hyprbar/services/location/) (same rules as [Night Light](/hyprbar/services/night-light/)): sunrise and sunset computed from your coordinates, or your own `sunset` / `sunrise` times when [`custom_schedule = true`](/hyprbar/services/location/#custom-schedule). Night light does not need to be enabled for theme auto to follow the schedule. When the schedule cannot be resolved, `auto` uses the light (day) palette until a valid schedule is available.
 
-This is the mode your apps run in: it selects the palette variant written by [templates](/hyprbar/theming/templates/), the GNOME `color-scheme` preference (when [`sync_color_scheme`](#sync_color_scheme) is on), and the mode reported to [`theme_mode_changed`](/hyprbar/automation/hooks/) hooks. `theme-mode-toggle`, `theme-mode-set`, the control center shortcut, and the theme mode bar widget all act on this key.
+The active mode selects the palette variant written by [templates](/hyprbar/theming/templates/), the GNOME `color-scheme` preference (when [`sync_color_scheme`](#sync_color_scheme) is on), and the mode reported to [`theme_mode_changed`](/hyprbar/automation/hooks/) hooks. `theme-mode-set` changes the global mode. The control center shortcut, theme mode bar widget, and `theme-mode-toggle` update the active favorite's mode if it has one. Otherwise, they update the global mode.
 
 ## `shell_mode`
 
 Hyprbar's own mode: bars, panels, the launcher, wallpaper directory selection, and the greeter appearance.
 
-| Value            | Description                                                            |
-| ---------------- | ---------------------------------------------------------------------- |
+| Value            | Description                                                           |
+| ---------------- | --------------------------------------------------------------------- |
 | `follow`         | Track `mode`, so Hyprbar and your apps switch together (default).     |
 | `dark` / `light` | Pin Hyprbar to that variant while `mode` keeps driving apps.          |
 | `auto`           | Switch Hyprbar on the `[location]` schedule, independently of `mode`. |
@@ -70,11 +70,11 @@ For theme mode and palette commands, see [Media & UI → Theme](/hyprbar/ipc/med
 
 ## `source`
 
-| Value       | Description                                                                       |
-| ----------- | --------------------------------------------------------------------------------- |
-| `builtin`   | Use one of the palettes compiled into the binary.                                 |
-| `wallpaper` | Generate a palette from the current default wallpaper each time it changes.       |
-| `community` | Fetch a palette by name from `https://api.noctalia.dev/palette/<name>`.           |
+| Value       | Description                                                                      |
+| ----------- | -------------------------------------------------------------------------------- |
+| `builtin`   | Use one of the palettes compiled into the binary.                                |
+| `wallpaper` | Generate a palette from the current default wallpaper each time it changes.      |
+| `community` | Fetch a palette by name from `https://api.noctalia.dev/palette/<name>`.          |
 | `custom`    | Load a palette JSON file from the Hyprbar config directory's `palettes/` folder. |
 
 ---

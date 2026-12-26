@@ -30,8 +30,8 @@ ALLOWED_TECHNICAL_TOKENS = re.compile(
 BRAND = re.compile(r"(?i)noctalia")
 # Legal provenance only: exact locale, key and complete value, never a blanket brand exemption.
 ABOUT_PROVENANCE = {
-    ("en.json", "settings.about.provenance"): "Hyprbar is an independent fork based on Noctalia v5.7.0.",
-    ("pt-BR.json", "settings.about.provenance"): "Hyprbar é um fork independente baseado no Noctalia v5.7.0.",
+    ("en.json", "settings.about.provenance"): "Hyprbar is an independent fork based on Noctalia v5.8.0.",
+    ("pt-BR.json", "settings.about.provenance"): "Hyprbar é um fork independente baseado no Noctalia v5.8.0.",
 }
 # Known provider/endpoint attributions are unsupported by the inspected client path.
 LOCATION_SOURCE_CLAIM = re.compile(
@@ -66,9 +66,9 @@ CPP_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
 
 
 FORK_ORIGIN_DESCRIPTIONS = {
-    "README.md": "Fork independente baseado no código-fonte do **Noctalia v5.7.0**:",
-    "CREDITS.md": "Hyprbar is an independent fork based on the Noctalia v5.7.0 source project",
-    "INSTALACAO-PT-BR.md": "O Hyprbar é um fork independente baseado no Noctalia v5.7.0.",
+    "README.md": "Fork independente baseado no código-fonte do **Noctalia v5.8.0**:",
+    "CREDITS.md": "Hyprbar is an independent fork based on the Noctalia v5.8.0 source project",
+    "INSTALACAO-PT-BR.md": "O Hyprbar é um fork independente baseado no Noctalia v5.8.0.",
     "UPSTREAM.md": "O Hyprbar é um fork independente do Noctalia",
 }
 

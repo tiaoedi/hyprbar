@@ -36,15 +36,15 @@ show_avatar_border = true
 hidden_tabs = []
 ```
 
-| Option                 | Type   | Default     | Description                                                                                                                                                                                                   |
-| ---------------------- | ------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Option                 | Type   | Default     | Description                                                                                                                                                                                                  |
+| ---------------------- | ------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `sidebar`              | string | `"compact"` | Sidebar when opening on **Home** (control center widget, bar background click, or `hyprbar msg panel-toggle control-center` with no tab): `"full"` (icons and labels), `"compact"` (icons only), or `"none"` |
 | `sidebar_section`      | string | `"compact"` | Sidebar when opening straight to a tab (volume, network, and media bar widgets, or `hyprbar msg panel-toggle control-center audio`). Same values as `sidebar`; defaults to the same as `sidebar`             |
-| `width`                | int    | `700`       | Control Center width in pixels (`600`–`1200`). This is the full-sidebar width; the compact and no-sidebar modes scale down from it.                                                                           |
-| `show_shortcut_labels` | bool   | `true`      | Show text labels under Home shortcut icons. When `false`, shortcuts are icon-only and glyphs scale with cell size.                                                                                            |
-| `show_session_button`  | bool   | `true`      | Show the session-actions button in the Home tab header.                                                                                                                                                       |
-| `show_avatar_border`   | bool   | `true`      | Show the accent ring around the Home tab avatar. When `false`, the avatar has no ring, including on hover and keyboard focus.                                                                                 |
-| `hidden_tabs`          | array  | `[]`        | Tab [context IDs](#sidebar-tabs) to hide, for example `["monitor", "weather"]`. Empty shows every available tab. The Home tab cannot be hidden.                                                               |
+| `width`                | int    | `700`       | Control Center width in pixels (`600`–`1200`). This is the full-sidebar width; the compact and no-sidebar modes scale down from it.                                                                          |
+| `show_shortcut_labels` | bool   | `true`      | Show text labels under Home shortcut icons. When `false`, shortcuts are icon-only and glyphs scale with cell size.                                                                                           |
+| `show_session_button`  | bool   | `true`      | Show the session-actions button in the Home tab header.                                                                                                                                                      |
+| `show_avatar_border`   | bool   | `true`      | Show the accent ring around the Home tab avatar. When `false`, the avatar has no ring, including on hover and keyboard focus.                                                                                |
+| `hidden_tabs`          | array  | `[]`        | Tab [context IDs](#sidebar-tabs) to hide, for example `["monitor", "weather"]`. Empty shows every available tab. The Home tab cannot be hidden.                                                              |
 
 Keyboard navigation uses the global [`[keybinds]`](/hyprbar/configuration/keybinds/) actions:
 
