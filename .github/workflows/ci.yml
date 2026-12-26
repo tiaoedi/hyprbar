@@ -113,15 +113,19 @@ jobs:
           just build release
 
   build-fedora:
-    name: Build and test (Fedora 44)
+    name: Build and test (Fedora ${{ matrix.fedora }})
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        fedora: [44, 45]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Build and test in Fedora 44 container
+      - name: Build and test in Fedora ${{ matrix.fedora }} container
         run: |
-          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src fedora:44 bash -euc '
+          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src fedora:${{ matrix.fedora }} bash -euc '
             dnf install -y --setopt=install_weak_deps=False gcc-c++ meson ninja-build pkgconf-pkg-config just git python3 \
               wayland-devel wayland-protocols-devel \
               libglvnd-devel freetype-devel fontconfig-devel \
