@@ -21,9 +21,16 @@ def resolve(scheme: str,mode: str,base: Path) -> dict:
         try:
             if path.stat().st_size>1024*1024:raise ValueError('Paleta grande demais')
             values=json.loads(path.read_text())[mode]
+            # Paletas antigas usam chaves m* (mPrimary); as novas, snake_case
+            # do Material (primary, surface_container...), como o C++ atual.
+            alt={'mSurfaceVariant':('surface_variant','surface_container'),'mOutline':('outline','outline_variant')}
             for key in colors:
-                value=values.get(key)
-                if isinstance(value,str) and re.fullmatch(r'#[0-9a-fA-F]{6}',value):colors[key]=value
+                cands=(key,)+alt.get(key,())
+                if key not in alt:
+                    cands+=(re.sub(r'(?<!^)(?=[A-Z])','_',key[1:]).lower(),)
+                for cand in cands:
+                    value=values.get(cand)
+                    if isinstance(value,str) and re.fullmatch(r'#[0-9a-fA-F]{6}',value):colors[key]=value;break
             fallback=False
         except (OSError,ValueError,KeyError,TypeError):pass
     return {'name':name or 'indisponível','mode':mode,'colors':colors,'fallback':fallback}
