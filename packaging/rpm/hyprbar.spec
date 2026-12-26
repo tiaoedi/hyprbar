@@ -1,5 +1,5 @@
 Name:           hyprbar
-Version:        5.7.0.1
+Version:        5.8.0.1
 Release:        1%{?dist}
 Summary:        A customizable desktop shell for Wayland
 License:        MIT AND Apache-2.0
@@ -43,7 +43,7 @@ BuildRequires:  jemalloc-devel
 
 %description
 Hyprbar is an independent Wayland desktop shell fork based on the Noctalia
-v5.7.0 source. It provides panels, a launcher, notifications, wallpaper
+v5.8.0 source. It provides panels, a launcher, notifications, wallpaper
 controls, settings, and other shell features.
 
 %prep

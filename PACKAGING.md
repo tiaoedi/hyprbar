@@ -11,7 +11,7 @@ Prebuilt packages and checksums are published on the GitHub Releases page starti
 | Field | Hyprbar value |
 |---|---|
 | Package | `hyprbar` |
-| Version base | `5.7.0.1` — upstream version `5.7.0` plus Hyprbar revision `1` (see [`UPSTREAM.md`](UPSTREAM.md)) |
+| Version base | `5.8.0.1` — upstream version `5.8.0` plus Hyprbar revision `1` (see [`UPSTREAM.md`](UPSTREAM.md)) |
 | Executable | `hyprbar` |
 | Desktop entry | `dev.hyprbar.Hyprbar.desktop` |
 | Icon | `hyprbar` (original Hyprbar vector artwork) |
