@@ -14,10 +14,11 @@ namespace settings::about {
     std::string_view glyph;
   };
 
-  inline constexpr std::array<Link, 3> links{{
+  inline constexpr std::array<Link, 4> links{{
       {"settings.about.developer-profile", "https://github.com/tiaoedi", "brand-github"},
       {"settings.about.project", "https://github.com/tiaoedi/hyprbar", "external-link"},
       {"settings.about.youtube", "https://www.youtube.com/@linuxlivre9008", "brand-youtube"},
+      {"settings.about.donate", "mailto:tiaoedi@outlook.com", "heart-handshake"},
   }};
 
 } // namespace settings::about

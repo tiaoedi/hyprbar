@@ -5385,6 +5385,7 @@
     "about": {
       "developer": "Developer: {name}",
       "developer-profile": "Developer on GitHub",
+      "donate": "Support / donations — tiaoedi@outlook.com",
       "license": "Licensed under MIT. Credit to the upstream authors; original copyright and permission notices are preserved in LICENSE and CREDITS.md.",
       "project": "Hyprbar on GitHub",
       "provenance": "Hyprbar is an independent fork based on Noctalia v5.8.0.",
