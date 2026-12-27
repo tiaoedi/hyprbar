@@ -103,6 +103,10 @@ Abra **Configurações → Sobre** para ver a versão instalada, o desenvolvedor
 
 O logo fornecido pelo mantenedor (`capa-canal.jpg`) está incorporado em `assets/hyprbar.svg`, sem depender de um caminho pessoal. O mesmo asset é usado pelo ícone do aplicativo, pela seção Sobre e pelo logo padrão da Central de Controle; um `custom_image` configurado continua tendo prioridade.
 
+## Apoiar o projeto
+
+O Hyprbar é mantido de forma independente por `tiaoedi`. Se o projeto é útil para você e quiser apoiar o desenvolvimento, entre em contato pelo e-mail **<tiaoedi@outlook.com>** para combinar a doação.
+
 ## Créditos e licença
 
 O histórico do código-fonte e os créditos de origem estão em [`CREDITS.md`](CREDITS.md); o processo para acompanhar novas versões do upstream está em [`UPSTREAM.md`](UPSTREAM.md). A licença principal é MIT; componentes incluídos em `third_party/` e a fonte Tabler mantêm suas próprias licenças. Consulte [`LICENSE`](LICENSE) e os avisos de cada componente antes de redistribuir.
