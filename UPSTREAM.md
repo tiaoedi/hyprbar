@@ -33,7 +33,7 @@ git diff --stat sync/hyprbar-5.8.0 main
 
 ## Esquema de versão próprio
 
-`VERSION` = versão do upstream + revisão do Hyprbar: `<upstream>.N` (exemplo: `5.8.0.2` = upstream `5.8.0`, revisão Hyprbar 2). Assim `hyprbar --version` se distingue do upstream puro de mesmo número.
+`VERSION` = versão do upstream + revisão do Hyprbar: `<upstream>.N` (exemplo: `5.8.0.3` = upstream `5.8.0`, revisão Hyprbar 3). Assim `hyprbar --version` se distingue do upstream puro de mesmo número.
 
 Ao bumpar, três coisas juntas:
 

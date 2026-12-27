@@ -22,7 +22,7 @@ Siga o [guia completo em português](INSTALACAO-PT-BR.md) para instalar o Hyprba
 | Ambiente                          | Verificação deste fork                                                               |
 | --------------------------------- | ------------------------------------------------------------------------------------ |
 | Fedora 44 x86_64                  | Compilação do código-fonte e suíte de testes verificados; RPM publicado nas releases |
-| Hyprland 0.56.2                   | Execução verificada na base 5.2.1; revalidação na 5.8.0.2 pendente                   |
+| Hyprland 0.56.2                   | Execução verificada na base 5.2.1; revalidação na 5.8.0.3 pendente                   |
 | Niri                              | Configuração de inicialização validada; execução não verificada                      |
 | Outros compositores/distribuições | Não verificados                                                                      |
 
