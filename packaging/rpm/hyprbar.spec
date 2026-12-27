@@ -1,5 +1,5 @@
 Name:           hyprbar
-Version:        5.8.0.1
+Version:        5.8.0.2
 Release:        1%{?dist}
 Summary:        A customizable desktop shell for Wayland
 License:        MIT AND Apache-2.0

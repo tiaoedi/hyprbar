@@ -2,7 +2,7 @@
 
 ![Ícone do Hyprbar](assets/hyprbar.svg)
 
-Fork independente baseado no código-fonte do **Noctalia v5.8.0**: um shell de desktop nativo para Wayland, com barra, widgets, dock, launcher, notificações, controles de sessão e seletor de papéis de parede. O Hyprbar é mantido por `tiaoedi` e não é endossado pelos mantenedores originais.
+Shell de desktop nativo para Wayland, com barra, widgets, dock, launcher, notificações, controles de sessão e seletor de papéis de parede. O Hyprbar é mantido por `tiaoedi`.
 
 - Desenvolvedor: `sebastao .o santana` (GitHub: [@tiaoedi](https://github.com/tiaoedi))
 - YouTube: [Linux Livre](https://www.youtube.com/@linuxlivre9008)
@@ -22,7 +22,7 @@ Siga o [guia completo em português](INSTALACAO-PT-BR.md) para instalar o Hyprba
 | Ambiente                          | Verificação deste fork                                                               |
 | --------------------------------- | ------------------------------------------------------------------------------------ |
 | Fedora 44 x86_64                  | Compilação do código-fonte e suíte de testes verificados; RPM publicado nas releases |
-| Hyprland 0.56.2                   | Execução verificada na base 5.2.1; revalidação na 5.8.0.1 pendente                   |
+| Hyprland 0.56.2                   | Execução verificada na base 5.2.1; revalidação na 5.8.0.2 pendente                   |
 | Niri                              | Configuração de inicialização validada; execução não verificada                      |
 | Outros compositores/distribuições | Não verificados                                                                      |
 
