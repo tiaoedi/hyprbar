@@ -67,7 +67,18 @@ namespace {
     const float baseRadius = Style::radiusMd * (iconSize / kNotificationIconReferenceSize);
     return std::min(iconSize * 0.5F, Style::scaledRadius(baseRadius, localScale));
   }
-  constexpr std::string_view kHyprbarGlyphIconPrefix = "noctalia-glyph:";
+  constexpr std::string_view kHyprbarGlyphIconPrefix = "hyprbar-glyph:";
+  // Legacy prefix used before the rebrand; still accepted when reading icons.
+  constexpr std::string_view kLegacyGlyphIconPrefix = "noctalia-glyph:";
+
+  std::string_view glyphNameFromIconValue(std::string_view rawIcon) {
+    for (const std::string_view prefix : {kHyprbarGlyphIconPrefix, kLegacyGlyphIconPrefix}) {
+      if (rawIcon.size() > prefix.size() && rawIcon.starts_with(prefix)) {
+        return rawIcon.substr(prefix.size());
+      }
+    }
+    return {};
+  }
   constexpr float kIconTextGap = Style::spaceSm;
   constexpr float kActionGap = Style::spaceXs;
   constexpr float kActionRowGap = Style::spaceSm;
@@ -2727,27 +2738,22 @@ InputArea* NotificationToast::buildCard(
   Image* fileIcon = nullptr;
   if (entry.icon.has_value()) {
     const std::string& rawIcon = *entry.icon;
-    if (rawIcon.size() > kHyprbarGlyphIconPrefix.size()
-        && std::string_view(rawIcon.data(), kHyprbarGlyphIconPrefix.size()) == kHyprbarGlyphIconPrefix) {
-      const std::string_view glyphName(
-          rawIcon.data() + kHyprbarGlyphIconPrefix.size(), rawIcon.size() - kHyprbarGlyphIconPrefix.size()
+    const std::string_view glyphName = glyphNameFromIconValue(rawIcon);
+    if (!glyphName.empty()) {
+      iconSlot->addChild(
+          ui::glyph({
+              .glyph = std::string(glyphName),
+              .glyphSize = iconGlyphSize,
+              .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
+              .configure = [iconSize, &renderer](Glyph& glyph) {
+                glyph.measure(renderer);
+                glyph.setPosition(
+                    std::round((iconSize - glyph.width()) * 0.5F), std::round((iconSize - glyph.height()) * 0.5F)
+                );
+              },
+          })
       );
-      if (!glyphName.empty()) {
-        iconSlot->addChild(
-            ui::glyph({
-                .glyph = std::string(glyphName),
-                .glyphSize = iconGlyphSize,
-                .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
-                .configure = [iconSize, &renderer](Glyph& glyph) {
-                  glyph.measure(renderer);
-                  glyph.setPosition(
-                      std::round((iconSize - glyph.width()) * 0.5F), std::round((iconSize - glyph.height()) * 0.5F)
-                  );
-                },
-            })
-        );
-        iconAssigned = true;
-      }
+      iconAssigned = true;
     }
   }
   if (!iconAssigned) {
@@ -3352,8 +3358,7 @@ std::string NotificationToast::resolveNotificationIconPath(const PopupEntry& ent
   if (!entry.icon.has_value() || entry.icon->empty()) {
     return {};
   }
-  if (entry.icon->size() > kHyprbarGlyphIconPrefix.size()
-      && std::string_view(entry.icon->data(), kHyprbarGlyphIconPrefix.size()) == kHyprbarGlyphIconPrefix) {
+  if (!glyphNameFromIconValue(*entry.icon).empty()) {
     return {};
   }
 

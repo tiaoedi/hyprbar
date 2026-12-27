@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-namespace noctalia::theme {
+namespace hyprbar::theme {
 
   struct BuiltinTemplateInfo {
     std::string id;
@@ -67,4 +67,4 @@ namespace noctalia::theme {
     return tip;
   }
 
-} // namespace noctalia::theme
+} // namespace hyprbar::theme

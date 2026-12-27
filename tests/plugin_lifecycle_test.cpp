@@ -79,7 +79,7 @@ int main() {
     runtime.start(
         "=hyprbar-api",
         "hyprbar.state.set('hyprbar_alias', true)\n"
-        "noctalia.state.set('legacy_alias', true)\n",
+        "hyprbar.state.set('legacy_alias', true)\n",
         {}
     );
     TEST_CHECK(waitForState("test/hyprbar-api", "hyprbar_alias"));
@@ -90,9 +90,9 @@ int main() {
     scripting::ScriptRuntime runtime("test/enable:service", {}, api, {});
     runtime.start(
         "=enable",
-        "noctalia.state.set('loaded', true)\n"
+        "hyprbar.state.set('loaded', true)\n"
         "function onEnable()\n"
-        "  noctalia.state.set('enabled', true)\n"
+        "  hyprbar.state.set('enabled', true)\n"
         "end\n",
         {}
     );
@@ -106,10 +106,10 @@ int main() {
     scripting::ScriptRuntime runtime("test/deactivate:service", {}, api, {});
     runtime.start(
         "=deactivate",
-        "noctalia.state.set('loaded', true)\n"
+        "hyprbar.state.set('loaded', true)\n"
         "function onExit(signal, reason)\n"
-        "  noctalia.state.set('exit_signal', signal)\n"
-        "  noctalia.state.set('exit_reason', reason)\n"
+        "  hyprbar.state.set('exit_signal', signal)\n"
+        "  hyprbar.state.set('exit_reason', reason)\n"
         "end\n",
         {}
     );
@@ -124,10 +124,10 @@ int main() {
     scripting::ScriptRuntime runtime("test/remove:service", {}, api, {});
     runtime.start(
         "=remove",
-        "noctalia.state.set('loaded', true)\n"
+        "hyprbar.state.set('loaded', true)\n"
         "function onExit(signal, reason)\n"
-        "  noctalia.state.set('exit_signal', signal)\n"
-        "  noctalia.state.set('exit_reason', reason)\n"
+        "  hyprbar.state.set('exit_signal', signal)\n"
+        "  hyprbar.state.set('exit_reason', reason)\n"
         "end\n",
         {}
     );
@@ -142,10 +142,10 @@ int main() {
     scripting::ScriptRuntime runtime("test/ordinary-stop:service", {}, api, {});
     runtime.start(
         "=ordinary-stop",
-        "noctalia.state.set('loaded', true)\n"
+        "hyprbar.state.set('loaded', true)\n"
         "function onExit(signal, reason)\n"
-        "  noctalia.state.set('exit_signal', signal)\n"
-        "  noctalia.state.set('exit_reason', reason)\n"
+        "  hyprbar.state.set('exit_signal', signal)\n"
+        "  hyprbar.state.set('exit_reason', reason)\n"
         "end\n",
         {}
     );
@@ -163,9 +163,9 @@ int main() {
     scripting::ScriptRuntime runtime("test/non-service:widget", {}, api, {});
     runtime.start(
         "=non-service-disable",
-        "noctalia.state.set('loaded', true)\n"
+        "hyprbar.state.set('loaded', true)\n"
         "function onExit(_signal, reason)\n"
-        "  noctalia.state.set('exit_reason', reason)\n"
+        "  hyprbar.state.set('exit_reason', reason)\n"
         "end\n",
         {}
     );
@@ -179,15 +179,15 @@ int main() {
     scripting::ScriptRuntime runtime("test/reload:service", {}, api, {});
     runtime.start(
         "=before-reload",
-        "noctalia.state.set('loaded', true)\n"
+        "hyprbar.state.set('loaded', true)\n"
         "function onExit(signal, reason)\n"
-        "  noctalia.state.set('exit_signal', signal)\n"
-        "  noctalia.state.set('exit_reason', reason)\n"
+        "  hyprbar.state.set('exit_signal', signal)\n"
+        "  hyprbar.state.set('exit_reason', reason)\n"
         "end\n",
         {}
     );
     TEST_CHECK(waitForState("test/reload", "loaded"));
-    runtime.reload("=after-reload", "noctalia.state.set('reloaded', true)\n", {});
+    runtime.reload("=after-reload", "hyprbar.state.set('reloaded', true)\n", {});
     TEST_CHECK(waitForState("test/reload", "reloaded"));
     TEST_CHECK(
         scripting::PluginStateStore::instance().get("test/reload", "exit_signal") == "0"
@@ -203,9 +203,9 @@ int main() {
     scripting::ScriptRuntime runtime("test/get-setting-reload:service", {}, api, {});
     runtime.start(
         "=get-setting-reload",
-        "local loads = (noctalia.state.get('loads') or 0) + 1\n"
-        "noctalia.state.set('loads', loads)\n"
-        "noctalia.state.set('offline_' .. tostring(noctalia.getSetting('shell.offline_mode')), loads)\n",
+        "local loads = (hyprbar.state.get('loads') or 0) + 1\n"
+        "hyprbar.state.set('loads', loads)\n"
+        "hyprbar.state.set('offline_' .. tostring(hyprbar.getSetting('shell.offline_mode')), loads)\n",
         {}
     );
     TEST_CHECK(waitForState("test/get-setting-reload", "offline_true"));
@@ -222,11 +222,11 @@ int main() {
     scripting::ScriptRuntime runtime("test/get-setting-handler:service", {}, api, {});
     runtime.start(
         "=get-setting-handler",
-        "local loads = (noctalia.state.get('loads') or 0) + 1\n"
-        "noctalia.state.set('loads', loads)\n"
-        "noctalia.getSetting('shell.offline_mode')\n"
+        "local loads = (hyprbar.state.get('loads') or 0) + 1\n"
+        "hyprbar.state.set('loads', loads)\n"
+        "hyprbar.getSetting('shell.offline_mode')\n"
         "function onConfigChanged()\n"
-        "  noctalia.state.set('changed', noctalia.getSetting('shell.offline_mode'))\n"
+        "  hyprbar.state.set('changed', hyprbar.getSetting('shell.offline_mode'))\n"
         "end\n",
         {}
     );
@@ -243,10 +243,10 @@ int main() {
     scripting::ScriptRuntime runtime("test/shutdown:service", {}, api, {});
     runtime.start(
         "=shutdown",
-        "noctalia.state.set('loaded', true)\n"
+        "hyprbar.state.set('loaded', true)\n"
         "function onExit(signal, reason)\n"
-        "  noctalia.state.set('exit_signal', signal)\n"
-        "  noctalia.state.set('exit_reason', reason)\n"
+        "  hyprbar.state.set('exit_signal', signal)\n"
+        "  hyprbar.state.set('exit_reason', reason)\n"
         "end\n",
         {}
     );
@@ -350,12 +350,12 @@ int main() {
         "local first = require('./modules/counter.luau')\n"
         // Same file by a non-normalized spelling: one cache slot, one dependency.
         "local second = require('./modules/../modules/counter.luau')\n"
-        "noctalia.state.set('value', first.value)\n"
-        "noctalia.state.set('cached', first == second and first.runs == 1)\n"
-        "noctalia.state.set('globals_isolated', moduleGlobal == nil and moduleRuns == nil)\n"
-        "noctalia.state.set('own_globals', first.ownG ~= _G)\n"
+        "hyprbar.state.set('value', first.value)\n"
+        "hyprbar.state.set('cached', first == second and first.runs == 1)\n"
+        "hyprbar.state.set('globals_isolated', moduleGlobal == nil and moduleRuns == nil)\n"
+        "hyprbar.state.set('own_globals', first.ownG ~= _G)\n"
         // Resolves against the module's own directory even though it runs from here.
-        "noctalia.state.set('deferred_base', first.deferredSibling())\n",
+        "hyprbar.state.set('deferred_base', first.deferredSibling())\n",
         {}
     );
     TEST_CHECK(drainUntil([&] { return waitForState("test/require", "deferred_base") && modulePaths.size() == 3; }));
@@ -390,7 +390,7 @@ int main() {
     runtime.start(
         (modulePluginDir / "lazy-main.luau").string(),
         "function onIpc()\n"
-        "  noctalia.state.set('lazy', require('./modules/lazy.luau'))\n"
+        "  hyprbar.state.set('lazy', require('./modules/lazy.luau'))\n"
         "end\n",
         {}
     );
@@ -416,10 +416,10 @@ int main() {
     runtime.start(
         (modulePluginDir / "missing-main.luau").string(),
         "local ok, err = pcall(function() require('./modules/absent.luau') end)\n"
-        "noctalia.state.set('missing_failed', ok == false)\n"
-        "noctalia.state.set('missing_message', string.find(err, 'cannot open') ~= nil)\n"
+        "hyprbar.state.set('missing_failed', ok == false)\n"
+        "hyprbar.state.set('missing_message', string.find(err, 'cannot open') ~= nil)\n"
         "local ok2, err2 = pcall(function() require('modules/value.luau') end)\n"
-        "noctalia.state.set('shape_message', string.find(err2, 'must be relative') ~= nil)\n",
+        "hyprbar.state.set('shape_message', string.find(err2, 'must be relative') ~= nil)\n",
         {}
     );
     TEST_CHECK(drainUntil([&] { return sawResult && waitForState("test/require-missing", "shape_message"); }));
@@ -460,8 +460,8 @@ int main() {
         (modulePluginDir / "speed-main.luau").string(),
         "local gated = require('./modules/gated.luau')\n"
         "local fast = require('./modules/ungated.luau')\n"
-        "noctalia.state.set('module_G_is_env', gated.sameEnv)\n"
-        "noctalia.state.set('module_G_shadow_visible', gated.shadowVisible)\n"
+        "hyprbar.state.set('module_G_is_env', gated.sameEnv)\n"
+        "hyprbar.state.set('module_G_shadow_visible', gated.shadowVisible)\n"
         "local buf = buffer.create(65536)\n"
         "local function pass()\n"
         "  local o = 0\n"
@@ -495,8 +495,8 @@ int main() {
         "  moduleBest = math.min(moduleBest, os.clock() - moduleAt)\n"
         "  agree = agree and entry == module\n"
         "end\n"
-        "noctalia.state.set('speed_loops_agree', agree)\n"
-        "noctalia.state.set('speed_ratio', moduleBest / entryBest)\n",
+        "hyprbar.state.set('speed_loops_agree', agree)\n"
+        "hyprbar.state.set('speed_ratio', moduleBest / entryBest)\n",
         {}
     );
     TEST_CHECK(drainUntil([&] { return waitForState("test/require-speed", "speed_ratio"); }));
@@ -575,18 +575,18 @@ int main() {
     scripting::ScriptRuntime runtime("test/sound-outcomes:service", {}, api, soundPluginDir);
     runtime.start(
         "=sound-outcomes",
-        "local successAccepted = noctalia.sound.load('click', 'sounds/click.wav', function(ok, err)\n"
-        "  noctalia.state.set('success_ok', ok)\n"
-        "  noctalia.state.set('success_error_nil', err == nil)\n"
-        "  if ok then noctalia.sound.play('click') end\n"
+        "local successAccepted = hyprbar.sound.load('click', 'sounds/click.wav', function(ok, err)\n"
+        "  hyprbar.state.set('success_ok', ok)\n"
+        "  hyprbar.state.set('success_error_nil', err == nil)\n"
+        "  if ok then hyprbar.sound.play('click') end\n"
         "end)\n"
-        "noctalia.state.set('success_accepted', successAccepted)\n"
-        "local failureAccepted = noctalia.sound.load('broken', 'sounds/broken.wav', function(ok, err)\n"
-        "  noctalia.state.set('failure_ok', ok)\n"
-        "  noctalia.state.set('failure_error', err)\n"
-        "  if ok then noctalia.sound.play('broken') end\n"
+        "hyprbar.state.set('success_accepted', successAccepted)\n"
+        "local failureAccepted = hyprbar.sound.load('broken', 'sounds/broken.wav', function(ok, err)\n"
+        "  hyprbar.state.set('failure_ok', ok)\n"
+        "  hyprbar.state.set('failure_error', err)\n"
+        "  if ok then hyprbar.sound.play('broken') end\n"
         "end)\n"
-        "noctalia.state.set('failure_accepted', failureAccepted)\n",
+        "hyprbar.state.set('failure_accepted', failureAccepted)\n",
         {}
     );
     TEST_CHECK(drainUntil([&] {
@@ -625,15 +625,15 @@ int main() {
         "=sound-limits",
         "local accepted = 0\n"
         "for index = 1, 8 do\n"
-        "  if noctalia.sound.load('pending' .. index, 'sound.wav', function() end) then\n"
+        "  if hyprbar.sound.load('pending' .. index, 'sound.wav', function() end) then\n"
         "    accepted = accepted + 1\n"
         "  end\n"
         "end\n"
-        "local duplicate = noctalia.sound.load('pending1', 'other.wav', function() end)\n"
-        "local ninth = noctalia.sound.load('pending9', 'sound.wav', function() end)\n"
-        "noctalia.state.set('accepted_count', accepted)\n"
-        "noctalia.state.set('duplicate_accepted', duplicate)\n"
-        "noctalia.state.set('ninth_accepted', ninth)\n",
+        "local duplicate = hyprbar.sound.load('pending1', 'other.wav', function() end)\n"
+        "local ninth = hyprbar.sound.load('pending9', 'sound.wav', function() end)\n"
+        "hyprbar.state.set('accepted_count', accepted)\n"
+        "hyprbar.state.set('duplicate_accepted', duplicate)\n"
+        "hyprbar.state.set('ninth_accepted', ninth)\n",
         {}
     );
     TEST_CHECK(waitForState("test/sound-limits", "ninth_accepted"));
@@ -653,14 +653,14 @@ int main() {
     runtime.start(
         "=sound-unhealthy",
         "for index = 1, 5 do\n"
-        "  noctalia.sound.load('failure' .. index, 'sound.wav', function()\n"
+        "  hyprbar.sound.load('failure' .. index, 'sound.wav', function()\n"
         "    error('deliberate callback failure')\n"
         "  end)\n"
         "end\n"
-        "local accepted = noctalia.sound.load('after-errors', 'sound.wav', function(ok, err)\n"
-        "  noctalia.state.set('completion_after_unhealthy', ok and err == nil)\n"
+        "local accepted = hyprbar.sound.load('after-errors', 'sound.wav', function(ok, err)\n"
+        "  hyprbar.state.set('completion_after_unhealthy', ok and err == nil)\n"
         "end)\n"
-        "noctalia.state.set('after_errors_accepted', accepted)\n",
+        "hyprbar.state.set('after_errors_accepted', accepted)\n",
         {}
     );
     TEST_CHECK(drainUntil([&] {
@@ -684,8 +684,8 @@ int main() {
   {
     scripting::ScriptRuntime first("test/sound-isolation:service", {}, api, root / "sound-first");
     scripting::ScriptRuntime second("test/sound-isolation:service", {}, api, root / "sound-second");
-    const std::string source = "noctalia.sound.load('click', 'click.wav', function(ok)\n"
-                               "  if ok then noctalia.sound.play('click') end\n"
+    const std::string source = "hyprbar.sound.load('click', 'click.wav', function(ok)\n"
+                               "  if ok then hyprbar.sound.play('click') end\n"
                                "end)\n";
     first.start("=sound-first", source, {});
     second.start("=sound-second", source, {});
@@ -720,15 +720,15 @@ int main() {
     onSoundLoad = [&runtime] {
       runtime.reload(
           "=sound-replacement",
-          "noctalia.state.set('replacement_loaded', true)\n"
-          "noctalia.state.set('stale_callback_reached', false)\n",
+          "hyprbar.state.set('replacement_loaded', true)\n"
+          "hyprbar.state.set('stale_callback_reached', false)\n",
           {}
       );
     };
     runtime.start(
         "=sound-stale",
-        "noctalia.sound.load('stale', 'stale.wav', function()\n"
-        "  noctalia.state.set('stale_callback_reached', true)\n"
+        "hyprbar.sound.load('stale', 'stale.wav', function()\n"
+        "  hyprbar.state.set('stale_callback_reached', true)\n"
         "end)\n",
         {}
     );
@@ -763,9 +763,9 @@ int main() {
       )
       && writeText(
           root / "path-plugins/api16/service.luau",
-          "noctalia.state.set('loaded', true)\n"
+          "hyprbar.state.set('loaded', true)\n"
           "function onEnable()\n"
-          "  noctalia.state.set('enabled', true)\n"
+          "  hyprbar.state.set('enabled', true)\n"
           "end\n"
       )
       && writeText(
@@ -780,9 +780,9 @@ int main() {
       )
       && writeText(
           root / "path-plugins/api17/service.luau",
-          "noctalia.state.set('loaded', true)\n"
+          "hyprbar.state.set('loaded', true)\n"
           "function onEnable()\n"
-          "  noctalia.state.set('enabled', true)\n"
+          "  hyprbar.state.set('enabled', true)\n"
           "end\n"
       )
   );
@@ -892,9 +892,9 @@ int main() {
         std::make_unique<scripting::ScriptRuntime>("test/plugin:widget", scripting::ScriptSettings{}, api, root);
     lifecycleRuntime->start(
         "=manager-disable",
-        "noctalia.state.set('disable_loaded', true)\n"
+        "hyprbar.state.set('disable_loaded', true)\n"
         "function onExit(_signal, reason)\n"
-        "  noctalia.state.set('disable_reason', reason)\n"
+        "  hyprbar.state.set('disable_reason', reason)\n"
         "end\n",
         {}
     );
@@ -915,9 +915,9 @@ int main() {
         std::make_unique<scripting::ScriptRuntime>("test/plugin:panel", scripting::ScriptSettings{}, api, root);
     lifecycleRuntime->start(
         "=manager-uninstall",
-        "noctalia.state.set('uninstall_loaded', true)\n"
+        "hyprbar.state.set('uninstall_loaded', true)\n"
         "function onExit(_signal, reason)\n"
-        "  noctalia.state.set('uninstall_reason', reason)\n"
+        "  hyprbar.state.set('uninstall_reason', reason)\n"
         "end\n",
         {}
     );
@@ -939,9 +939,9 @@ int main() {
         std::make_unique<scripting::ScriptRuntime>("test/api16:widget", scripting::ScriptSettings{}, api, root);
     lifecycleRuntime->start(
         "=legacy-disable",
-        "noctalia.state.set('legacy_loaded', true)\n"
+        "hyprbar.state.set('legacy_loaded', true)\n"
         "function onExit(_signal, reason)\n"
-        "  noctalia.state.set('exit_reason', reason)\n"
+        "  hyprbar.state.set('exit_reason', reason)\n"
         "end\n",
         {}
     );
@@ -985,14 +985,14 @@ int main() {
     scripting::ScriptRuntime runtime("test/wallpaper-mask:service", {}, api, maskPluginDir);
     runtime.start(
         "=wallpaper-mask",
-        "assert(noctalia.getSetting('shell.offline_mode'))\n"
-        "assert(noctalia.wallpaperPath('DP-1') == '/wallpapers/current.png')\n"
-        "assert(noctalia.wallpaperPath('missing') == nil)\n"
-        "noctalia.setWallpaperMask('DP-1', {\n"
+        "assert(hyprbar.getSetting('shell.offline_mode'))\n"
+        "assert(hyprbar.wallpaperPath('DP-1') == '/wallpapers/current.png')\n"
+        "assert(hyprbar.wallpaperPath('missing') == nil)\n"
+        "hyprbar.setWallpaperMask('DP-1', {\n"
         "  path = 'cache/mask.png',\n"
         "  wallpaperPath = '/wallpapers/current.png',\n"
         "})\n"
-        "noctalia.setWallpaperMask('DP-1', nil)\n",
+        "hyprbar.setWallpaperMask('DP-1', nil)\n",
         {}
     );
     TEST_CHECK(drainUntil([&] { return wallpaperMaskRequests.size() == 2; }));

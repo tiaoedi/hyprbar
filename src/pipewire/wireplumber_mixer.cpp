@@ -105,9 +105,7 @@ struct WirePlumberMixer::Impl {
     cancellable = g_cancellable_new();
     core = wp_core_new(
         context, nullptr,
-        wp_properties_new(
-            noctalia::pipewire::kContextRtModuleKey, noctalia::pipewire::kContextRtModuleDisabled, nullptr
-        )
+        wp_properties_new(hyprbar::pipewire::kContextRtModuleKey, hyprbar::pipewire::kContextRtModuleDisabled, nullptr)
     );
     if (core == nullptr) {
       return false;

@@ -505,21 +505,21 @@ void BluetoothService::registerIpc(IpcService& ipc, const StateFeedbackCallback&
     return "ok\n";
   };
 
-  ipc.bind(noctalia::cli::msg::bluetoothEnable, [setBluetooth](const std::string& args) -> std::string {
+  ipc.bind(hyprbar::cli::msg::bluetoothEnable, [setBluetooth](const std::string& args) -> std::string {
     if (auto err = rejectArgs("bluetooth-enable", args); err.has_value()) {
       return *err;
     }
     return setBluetooth(true);
   });
 
-  ipc.bind(noctalia::cli::msg::bluetoothDisable, [setBluetooth](const std::string& args) -> std::string {
+  ipc.bind(hyprbar::cli::msg::bluetoothDisable, [setBluetooth](const std::string& args) -> std::string {
     if (auto err = rejectArgs("bluetooth-disable", args); err.has_value()) {
       return *err;
     }
     return setBluetooth(false);
   });
 
-  ipc.bind(noctalia::cli::msg::bluetoothToggle, [this, setBluetooth](const std::string& args) -> std::string {
+  ipc.bind(hyprbar::cli::msg::bluetoothToggle, [this, setBluetooth](const std::string& args) -> std::string {
     if (auto err = rejectArgs("bluetooth-toggle", args); err.has_value()) {
       return *err;
     }
@@ -530,7 +530,7 @@ void BluetoothService::registerIpc(IpcService& ipc, const StateFeedbackCallback&
   });
 
   ipc.bind(
-      noctalia::cli::msg::bluetoothStatus,
+      hyprbar::cli::msg::bluetoothStatus,
       [this](const std::string& args) -> std::string {
         if (auto err = rejectArgs("bluetooth-status", args); err.has_value()) {
           return *err;

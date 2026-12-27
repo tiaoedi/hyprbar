@@ -4,7 +4,7 @@
 
 #include <array>
 
-namespace noctalia::cli {
+namespace hyprbar::cli {
 
   inline constexpr std::array kPluginsLintPositionals{
       Positional{
@@ -47,4 +47,4 @@ namespace noctalia::cli {
       false,
   };
 
-} // namespace noctalia::cli
+} // namespace hyprbar::cli

@@ -689,8 +689,8 @@ void WindowSwitcher::initialize(
 }
 
 void WindowSwitcher::registerIpc(IpcService& ipc) {
-  ipc.bind(noctalia::cli::msg::windowSwitcher, [this](const std::string& args) -> std::string {
-    const std::vector<std::string> words = noctalia::ipc::splitWords(args);
+  ipc.bind(hyprbar::cli::msg::windowSwitcher, [this](const std::string& args) -> std::string {
+    const std::vector<std::string> words = hyprbar::ipc::splitWords(args);
     std::string_view action;
     std::optional<WindowSwitcherScope> scope;
     bool reverse = false;

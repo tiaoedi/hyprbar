@@ -29,7 +29,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Desktop, "screen-corners", tr("settings.schema.desktop.screen-corners-size.label"),
         tr("settings.schema.desktop.screen-corners-size.description"), {"shell", "screen_corners", "size"},
-        sliderFor(cfg.shell.screenCorners.size, noctalia::config::schema::kScreenCornersSizeRange, true),
+        sliderFor(cfg.shell.screenCorners.size, hyprbar::config::schema::kScreenCornersSizeRange, true),
         "screen corners radius"
     ));
 
@@ -40,7 +40,7 @@ namespace settings::registry {
     ));
     {
       auto delay = sliderFor(
-          static_cast<std::int64_t>(cfg.hotCorners.delayMs), noctalia::config::schema::kHotCornersDelayMsRange, true
+          static_cast<std::int64_t>(cfg.hotCorners.delayMs), hyprbar::config::schema::kHotCornersDelayMsRange, true
       );
       delay.valueSuffix = "ms";
       SettingEntry e = makeEntry(

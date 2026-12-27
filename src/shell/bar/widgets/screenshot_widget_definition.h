@@ -3,4 +3,4 @@
 #include "shell/bar/widget_definition.h"
 #include "shell/bar/widgets/screenshot_widget.h"
 
-const noctalia::bar::WidgetDefinition<ScreenshotWidget::Options>& screenshotWidgetDefinition();
+const hyprbar::bar::WidgetDefinition<ScreenshotWidget::Options>& screenshotWidgetDefinition();

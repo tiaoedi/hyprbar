@@ -48,6 +48,9 @@ SOURCE_COMPATIBILITY_TOKENS = {
 }
 # Exact legacy literals remain recognized where removing them could break upgrades or external integrations.
 PERSISTENT_COMPATIBILITY_LITERALS = {
+    # Legacy env-var prefix, constructed only here for the NOCTALIA_* fallback.
+    "lib/util/sys_utils.h": {"NOCTALIA_"},
+    "lib/core/files/resource_paths.cpp": {"NOCTALIA_"},
     "src/security/secret_store.cpp": {"noctalia"},
     "src/theme/community_templates.cpp": {".noctalia-cache.json"},
     "src/theme/firefox_theme/manifest.cpp": {"Noctalia Pywalfox native messaging host"},

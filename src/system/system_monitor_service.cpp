@@ -410,11 +410,11 @@ namespace {
     return total;
   }
 
-  noctalia::system::cpu_temp::ProbeResult readCpuTempSensor(const SystemConfig::MonitorConfig& config) {
+  hyprbar::system::cpu_temp::ProbeResult readCpuTempSensor(const SystemConfig::MonitorConfig& config) {
     try {
-      return noctalia::system::cpu_temp::read("/sys/class/hwmon", "/sys/class/thermal", config.cpuTempSensorPath);
+      return hyprbar::system::cpu_temp::read("/sys/class/hwmon", "/sys/class/thermal", config.cpuTempSensorPath);
     } catch (...) {
-      return noctalia::system::cpu_temp::ProbeResult{
+      return hyprbar::system::cpu_temp::ProbeResult{
           .reading = std::nullopt, .error = "CPU temperature sensor scan failed"
       };
     }
@@ -943,11 +943,11 @@ private:
 // needs the previous scan kept between polls.
 struct SystemMonitorService::IntelGpuReader {
   IntelGpuReader() {
-    m_devices = noctalia::system::intel_gpu::findDevices();
+    m_devices = hyprbar::system::intel_gpu::findDevices();
     // A discrete card is the one that reports VRAM; order it ahead of an integrated GPU so the
     // stats describe the card the user cares about.
-    std::ranges::stable_partition(m_devices, [](const noctalia::system::intel_gpu::Device& device) {
-      return noctalia::system::intel_gpu::readVram(device).has_value();
+    std::ranges::stable_partition(m_devices, [](const hyprbar::system::intel_gpu::Device& device) {
+      return hyprbar::system::intel_gpu::readVram(device).has_value();
     });
   }
 
@@ -955,10 +955,10 @@ struct SystemMonitorService::IntelGpuReader {
 
   // The first scan only baselines the counters, so name the source before it can report a value.
   std::string usageSource() const {
-    return m_devices.empty() ? std::string{} : noctalia::system::intel_gpu::usageSource(m_devices.front());
+    return m_devices.empty() ? std::string{} : hyprbar::system::intel_gpu::usageSource(m_devices.front());
   }
 
-  std::optional<noctalia::system::intel_gpu::UsageReading> readUsage() {
+  std::optional<hyprbar::system::intel_gpu::UsageReading> readUsage() {
     for (const auto& device : m_devices) {
       if (const auto reading = m_samplers[device.pciSlot].sample(device); reading.has_value()) {
         return reading;
@@ -967,9 +967,9 @@ struct SystemMonitorService::IntelGpuReader {
     return std::nullopt;
   }
 
-  std::optional<noctalia::system::intel_gpu::VramReading> readVram() const {
+  std::optional<hyprbar::system::intel_gpu::VramReading> readVram() const {
     for (const auto& device : m_devices) {
-      if (const auto reading = noctalia::system::intel_gpu::readVram(device); reading.has_value()) {
+      if (const auto reading = hyprbar::system::intel_gpu::readVram(device); reading.has_value()) {
         return reading;
       }
     }
@@ -977,8 +977,8 @@ struct SystemMonitorService::IntelGpuReader {
   }
 
 private:
-  std::vector<noctalia::system::intel_gpu::Device> m_devices;
-  std::unordered_map<std::string, noctalia::system::intel_gpu::UsageSampler> m_samplers;
+  std::vector<hyprbar::system::intel_gpu::Device> m_devices;
+  std::unordered_map<std::string, hyprbar::system::intel_gpu::UsageSampler> m_samplers;
 };
 
 SystemMonitorService::SystemMonitorService(const SystemConfig::MonitorConfig& config) {
@@ -1233,7 +1233,7 @@ void SystemMonitorService::stop() {
 
 void SystemMonitorService::logDetectedSources() {
   const SystemConfig::MonitorConfig pollCfg = pollConfig();
-  const auto cpu = noctalia::system::cpu_stat::readTotals();
+  const auto cpu = hyprbar::system::cpu_stat::readTotals();
   const auto mem = readMemoryKb();
   const auto net = readNetBytes();
   const auto load = readLoadAvg();
@@ -1264,12 +1264,12 @@ void SystemMonitorService::logDetectedSources() {
 void SystemMonitorService::samplingLoop() {
   using Clock = std::chrono::steady_clock;
 
-  namespace cpu_stat = noctalia::system::cpu_stat;
+  namespace cpu_stat = hyprbar::system::cpu_stat;
 
   auto prevCpu = cpu_stat::readTotals();
   std::optional<std::vector<cpu_stat::Totals>> prevCpuCores;
   bool cpuCoresWasEnabled = false;
-  noctalia::system::cpu_freq::Reader cpuFreqReader;
+  hyprbar::system::cpu_freq::Reader cpuFreqReader;
   auto nextCpu = Clock::now();
   auto nextCpuCores = Clock::now();
   auto nextGpu = Clock::now();

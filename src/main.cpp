@@ -30,7 +30,7 @@
 #include <unistd.h>
 
 #ifdef __GLIBC__
-#ifdef NOCTALIA_USE_JEMALLOC
+#ifdef HYPRBAR_USE_JEMALLOC
 #include <jemalloc/jemalloc.h>
 #else
 #include <malloc.h>
@@ -134,12 +134,12 @@ namespace {
 
   int runTopLevelFlag(const char* flag) {
     if (std::strcmp(flag, "--version") == 0 || std::strcmp(flag, "-v") == 0) {
-      const std::string version = noctalia::build_info::displayVersion();
+      const std::string version = hyprbar::build_info::displayVersion();
       std::println("hyprbar {}", version);
       return 0;
     }
     if (std::strcmp(flag, "--help") == 0 || std::strcmp(flag, "-h") == 0) {
-      std::print("{}", noctalia::cli::renderHelp(noctalia::cli::kRootCmd, "hyprbar"));
+      std::print("{}", hyprbar::cli::renderHelp(hyprbar::cli::kRootCmd, "hyprbar"));
       return 0;
     }
     return -1;
@@ -257,7 +257,7 @@ namespace {
 
 } // namespace
 
-#ifdef NOCTALIA_USE_JEMALLOC
+#ifdef HYPRBAR_USE_JEMALLOC
 // jemalloc reads this before its first allocation; the background thread runs
 // decay even while the shell is idle.
 const char* malloc_conf = "background_thread:true,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:5000,lg_tcache_max:12";
@@ -266,7 +266,7 @@ const char* malloc_conf = "background_thread:true,narenas:2,dirty_decay_ms:1000,
 int main(int argc, char* argv[]) {
   configureSharedLibrary();
 
-#if defined(__GLIBC__) && !defined(NOCTALIA_USE_JEMALLOC)
+#if defined(__GLIBC__) && !defined(HYPRBAR_USE_JEMALLOC)
   mallopt(M_ARENA_MAX, 2);
 #endif
 
@@ -291,29 +291,29 @@ int main(int argc, char* argv[]) {
   }
 
   if (argc >= 2) {
-    if (noctalia::theme::isFirefoxNativeMessagingLaunch(argc, argv)) {
-      return noctalia::theme::runFirefoxNativeMessagingHost();
+    if (hyprbar::theme::isFirefoxNativeMessagingLaunch(argc, argv)) {
+      return hyprbar::theme::runFirefoxNativeMessagingHost();
     }
     if (std::strcmp(argv[1], "completions") == 0) {
-      return noctalia::cli::runCompletionsCli(argc, argv);
+      return hyprbar::cli::runCompletionsCli(argc, argv);
     }
     if (std::strcmp(argv[1], "firefox-theme") == 0) {
-      return noctalia::theme::runFirefoxThemeCli(argc, argv);
+      return hyprbar::theme::runFirefoxThemeCli(argc, argv);
     }
     if (std::strcmp(argv[1], "theme") == 0) {
-      return noctalia::theme::runCli(argc, argv);
+      return hyprbar::theme::runCli(argc, argv);
     }
     if (std::strcmp(argv[1], "msg") == 0) {
-      return noctalia::ipc::runCli(argc, argv);
+      return hyprbar::ipc::runCli(argc, argv);
     }
     if (std::strcmp(argv[1], "config") == 0) {
-      return noctalia::config::runCli(argc, argv);
+      return hyprbar::config::runCli(argc, argv);
     }
     if (std::strcmp(argv[1], "dmenu") == 0) {
-      return noctalia::launcher::runDmenuCli(argc, argv);
+      return hyprbar::launcher::runDmenuCli(argc, argv);
     }
     if (std::strcmp(argv[1], "plugins") == 0) {
-      return noctalia::plugins::runCli(argc, argv);
+      return hyprbar::plugins::runCli(argc, argv);
     }
   }
 

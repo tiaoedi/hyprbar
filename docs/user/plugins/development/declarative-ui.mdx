@@ -48,7 +48,7 @@ Style props go back to their defaults when left out on a later render, so a reta
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ui.column` / `ui.row` | `gap`, `padding`, `paddingH`, `paddingV`, `align` (`start`/`center`/`end`/`stretch`), `justify` (`start`/`center`/`end`/`space_between`), `fill`, `radius`, `border`, `borderWidth`, `minWidth`, `minHeight`, `clip`, `onClick`, `onHover`, `tooltip`                                                                              |
 | `ui.scroll`            | a vertically scrolling container; same layout props as a column plus `fill`, `radius`, `border`, `borderWidth`, `stickToBottom` (bool), `onScroll`, `scrollToBottomRev` (number - see below), `revealKey` (string - see below)                                                                                                     |
-| `ui.label`             | `text`, `fontSize`, `color`, `fontWeight` (`thin`…`heavy`), `fontFamily` (a family name; load a file with `noctalia.loadFont`), `baseline` (`text`/`textFixedHeight`/`inkCentered`/`pictographic`), `maxWidth`, `maxLines`, `textAlign`, `shadow` (bool, requires <PluginApiBadge feature="media-player" />)                       |
+| `ui.label`             | `text`, `fontSize`, `color`, `fontWeight` (`thin`…`heavy`), `fontFamily` (a family name; load a file with `hyprbar.loadFont`), `baseline` (`text`/`textFixedHeight`/`inkCentered`/`pictographic`), `maxWidth`, `maxLines`, `textAlign`, `shadow` (bool, requires <PluginApiBadge feature="media-player" />)                        |
 | `ui.fillLabel`         | one line of text with a progressive color fill: the `ui.label` props except `maxLines`, plus `fillColor`, `fillRanges`, `fillProgress`; see [Fill labels](#fill-labels)                                                                                                                                                            |
 | `ui.markdown`          | `text` (markdown source - see below), `width`, `height`                                                                                                                                                                                                                                                                            |
 | `ui.glyph`             | `name` (Tabler/Nerd-Font glyph), `size`, `color`; `rotation` (degrees, paint-only) turns it in place - one rotated Tabler icon can cover all four corners                                                                                                                                                                          |
@@ -144,7 +144,7 @@ Every control also accepts `width`, `height`, `flexGrow`, `opacity`, `visible`, 
 
 - **Identity**: give list children a `key` prop so reordering reuses the same native controls.
 
-- **Images**: `ui.image` loads **local files only** - download remote previews with `noctalia.download(url, dest, cb)` first, then pass the saved path.
+- **Images**: `ui.image` loads **local files only** - download remote previews with `hyprbar.download(url, dest, cb)` first, then pass the saved path.
 
 - **Glyph-only buttons**: when only `glyph` is set, any previous `text` is cleared so retained buttons do not keep stale labels across re-renders.
 
@@ -178,7 +178,7 @@ Bar-specific constraints:
 - **Wheel**: a slider in a bar widget consumes vertical wheel events over it and steps its value, so the wheel no longer reaches the widget's own scroll handling while the pointer is over a slider. Scroll gestures that start elsewhere keep their original target.
 - **Clicks compose**: an inline control consumes its own clicks; the widget-level `onClick`/`onRightClick` still fire for the rest of the capsule (and its padding).
 - **Drag and drop works** (<PluginApiBadge feature="bar-drag-and-drop" />): `ui.dragSource` / `ui.dropZone` behave as in panels, with the ghost confined to the widget's extent - see [Drag and drop](#drag-and-drop-panels-only).
-- Ticks stay on `noctalia.setUpdateInterval` - there is no frame-tick API in the bar.
+- Ticks stay on `hyprbar.setUpdateInterval` - there is no frame-tick API in the bar.
 
 The `declarative` widget in the official `hyprbar/example` plugin is the reference implementation.
 
@@ -373,13 +373,13 @@ function onToggle(value) enabled = value == "true"; render() end
 function onCloseClicked() panel.close() end
 ```
 
-From a widget or shortcut script, toggle a panel by its full entry id with `noctalia.togglePanel("author/plugin:panel")`. The same panel can also be opened, closed, or toggled externally over IPC:
+From a widget or shortcut script, toggle a panel by its full entry id with `hyprbar.togglePanel("author/plugin:panel")`. The same panel can also be opened, closed, or toggled externally over IPC:
 
 ```sh
 hyprbar msg panel-toggle hyprbar/example:panel
 ```
 
-The reference implementation is the `panel` entry of the official `hyprbar/example` plugin - a settings-style panel exercising every interactive control. `hyprbar/wallhaven:browser` is a network-backed panel (thumbnail grid, filters, download + apply via `noctalia.wallpaperDirectory()` and `noctalia.setWallpaper()`).
+The reference implementation is the `panel` entry of the official `hyprbar/example` plugin - a settings-style panel exercising every interactive control. `hyprbar/wallhaven:browser` is a network-backed panel (thumbnail grid, filters, download + apply via `hyprbar.wallpaperDirectory()` and `hyprbar.setWallpaper()`).
 
 ## `layer.*` - declarative layer UI {#layer--declarative-layer-ui}
 
@@ -392,7 +392,7 @@ layer.render(ui.column({ fill = "#000000", flexGrow = 1 }, {}))
 ```
 
 - **Per output**: each shown output runs its own instance. `layer.outputName()` returns the connector of the output this instance draws on, or `nil`.
-- **Ticks**: `update()` runs on the `noctalia.setUpdateInterval` interval (default 1000 ms). `setNeedsFrameTick(true)` delivers `onFrameTick(deltaMs)` every frame while the layer is shown. As for desktop widgets, `deltaMs` arrives as a string-formatted number; use `tonumber`.
+- **Ticks**: `update()` runs on the `hyprbar.setUpdateInterval` interval (default 1000 ms). `setNeedsFrameTick(true)` delivers `onFrameTick(deltaMs)` every frame while the layer is shown. As for desktop widgets, `deltaMs` arrives as a string-formatted number; use `tonumber`.
 - **Input**: pointer and keyboard input drive controls like in a panel, and keys arrive only while the layer holds keyboard focus (see the `keyboard` manifest key).
 
 ## Fill labels
@@ -426,7 +426,7 @@ desktopWidget.render(ui.fillLabel({
 
 ## Color picker
 
-`ui.colorPicker` embeds the shell's color picker: a saturation/brightness plane, a hue strip, and text fields, with corners that follow the shell's corner radius setting (requires <PluginApiBadge feature="color-picker" />). To ask for a color in a separate dialog instead, use `noctalia.openColorPicker`.
+`ui.colorPicker` embeds the shell's color picker: a saturation/brightness plane, a hue strip, and text fields, with corners that follow the shell's corner radius setting (requires <PluginApiBadge feature="color-picker" />). To ask for a color in a separate dialog instead, use `hyprbar.openColorPicker`.
 
 ```lua
 ui.colorPicker({
@@ -450,7 +450,7 @@ ui.colorPicker({
 
 ```lua
 ui.pixelStream({
-  key = "screen", path = noctalia.pluginDataDir() .. "/screen.sock", width = 320, height = 640, radius = 12,
+  key = "screen", path = hyprbar.pluginDataDir() .. "/screen.sock", width = 320, height = 640, radius = 12,
   onPointerDown = function(x, y) sendTouch("down", x, y) end,
   onPointerMove = function(x, y) lastX, lastY = x, y; if touching then sendTouch("move", x, y) end end,
   onPointerUp = function(x, y) sendTouch("up", x, y) end,

@@ -31,7 +31,7 @@
 #include <utility>
 #include <vector>
 
-namespace noctalia::config {
+namespace hyprbar::config {
   namespace {
 
     struct ReplayOptions {
@@ -427,7 +427,7 @@ namespace noctalia::config {
       const std::string_view mode =
           parsed->positionals.empty() ? std::string_view{"merged"} : parsed->positionals.front();
       const auto credentials =
-          noctalia::config::credentialExportModeFromString(parsed->valueOr("--credentials", "keep"));
+          hyprbar::config::credentialExportModeFromString(parsed->valueOr("--credentials", "keep"));
       if (!credentials) {
         std::println(stderr, "error: expected --credentials keep, omit, or blank");
         return 1;
@@ -488,7 +488,7 @@ namespace noctalia::config {
       return resolved;
     }
 
-    std::filesystem::path defaultNoctaliaDir(const char* xdgEnv, std::string_view fallback) {
+    std::filesystem::path defaultLegacyImportDir(const char* xdgEnv, std::string_view fallback) {
       const char* xdg = std::getenv(xdgEnv);
       std::filesystem::path base;
       if (xdg != nullptr && xdg[0] != '\0') {
@@ -496,7 +496,8 @@ namespace noctalia::config {
       } else if (const char* home = std::getenv("HOME"); home != nullptr && home[0] != '\0') {
         base = std::filesystem::path(home) / fallback;
       }
-      return base.empty() ? std::filesystem::path{} : base / "hyprbar";
+      // Legacy (pre-rebrand) config dir: the read-only import source.
+      return base.empty() ? std::filesystem::path{} : base / "noctalia";
     }
 
     bool isWithin(const std::filesystem::path& child, const std::filesystem::path& parent) {
@@ -707,9 +708,9 @@ namespace noctalia::config {
       return true;
     }
 
-    int runImportNoctalia(int argc, char* argv[]) {
+    int runImportLegacy(int argc, char* argv[]) {
       auto parsed = cli::parseOrReport(
-          cli::kConfigImportNoctaliaCmd, "hyprbar config import-noctalia",
+          cli::kConfigImportLegacyCmd, "hyprbar config import-legacy",
           std::span<char* const>{argv + 3, static_cast<std::size_t>(argc - 3)}
       );
       if (!parsed) {
@@ -720,15 +721,15 @@ namespace noctalia::config {
       }
 
       auto sourceConfig = absolutePath(
-          parsed->value("--config-dir").empty() ? defaultNoctaliaDir("XDG_CONFIG_HOME", ".config")
+          parsed->value("--config-dir").empty() ? defaultLegacyImportDir("XDG_CONFIG_HOME", ".config")
                                                 : std::filesystem::path(parsed->value("--config-dir"))
       );
       auto sourceState = absolutePath(
-          parsed->value("--state-dir").empty() ? defaultNoctaliaDir("XDG_STATE_HOME", ".local/state")
+          parsed->value("--state-dir").empty() ? defaultLegacyImportDir("XDG_STATE_HOME", ".local/state")
                                                : std::filesystem::path(parsed->value("--state-dir"))
       );
       auto sourceData = absolutePath(
-          parsed->value("--data-dir").empty() ? defaultNoctaliaDir("XDG_DATA_HOME", ".local/share")
+          parsed->value("--data-dir").empty() ? defaultLegacyImportDir("XDG_DATA_HOME", ".local/share")
                                               : std::filesystem::path(parsed->value("--data-dir"))
       );
       auto targetConfig = absolutePath(FileUtils::configDir());
@@ -926,8 +927,8 @@ namespace noctalia::config {
     if (std::strcmp(argv[2], "validate") == 0) {
       return runValidate(argc, argv);
     }
-    if (std::strcmp(argv[2], "import-noctalia") == 0) {
-      return runImportNoctalia(argc, argv);
+    if (std::strcmp(argv[2], "import-legacy") == 0) {
+      return runImportLegacy(argc, argv);
     }
     if (std::strcmp(argv[2], "export") == 0) {
       return runExport(argc, argv);
@@ -960,4 +961,4 @@ namespace noctalia::config {
     return 1;
   }
 
-} // namespace noctalia::config
+} // namespace hyprbar::config

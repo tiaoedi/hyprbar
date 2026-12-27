@@ -71,9 +71,9 @@ namespace settings::registry {
         tr("settings.schema.shell.osd-hide-delay.description"), {"osd", "hide_delay_ms"},
         StepperSetting{
             .value = static_cast<int>(cfg.osd.hideDelayMs),
-            .minValue = static_cast<int>(noctalia::config::schema::kOsdHideDelayMsRange.min.value()),
-            .maxValue = static_cast<int>(noctalia::config::schema::kOsdHideDelayMsRange.max.value()),
-            .step = static_cast<int>(noctalia::config::schema::kOsdHideDelayMsRange.step.value()),
+            .minValue = static_cast<int>(hyprbar::config::schema::kOsdHideDelayMsRange.min.value()),
+            .maxValue = static_cast<int>(hyprbar::config::schema::kOsdHideDelayMsRange.max.value()),
+            .step = static_cast<int>(hyprbar::config::schema::kOsdHideDelayMsRange.step.value()),
             .valueSuffix = "ms",
         },
         "hud overlay popup timeout duration visible"
@@ -81,7 +81,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Osd, "osd", tr("settings.schema.shell.osd-scale.label"),
         tr("settings.schema.shell.osd-scale.description"), {"osd", "scale"},
-        sliderFor(cfg.osd.scale, noctalia::config::schema::kScaleRange, false),
+        sliderFor(cfg.osd.scale, hyprbar::config::schema::kScaleRange, false),
         "hud overlay volume brightness size scale multiplier"
     ));
     entries.push_back(makeEntry(
@@ -99,7 +99,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Osd, "osd", tr("settings.schema.shell.osd-background-opacity.label"),
         tr("settings.schema.shell.osd-background-opacity.description"), {"osd", "background_opacity"},
-        sliderFor(cfg.osd.backgroundOpacity, noctalia::config::schema::kUnitRange, false),
+        sliderFor(cfg.osd.backgroundOpacity, hyprbar::config::schema::kUnitRange, false),
         "hud overlay popup alpha transparency translucent opacity"
     ));
     entries.push_back(makeEntry(
@@ -115,7 +115,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Osd, "osd", tr("settings.schema.shell.osd-border-width.label"),
         tr("settings.schema.shell.osd-border-width.description"), {"osd", "border_width"},
-        sliderFor(cfg.osd.borderWidth, noctalia::config::schema::kOsdBorderWidthRange, false),
+        sliderFor(cfg.osd.borderWidth, hyprbar::config::schema::kOsdBorderWidthRange, false),
         "outline border width thickness"
     ));
     entries.push_back(makeEntry(
@@ -300,10 +300,10 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Notifications, "toasts", tr("settings.schema.notifications.scale.label"),
         tr("settings.schema.notifications.scale.description"), {"notification", "scale"},
-        sliderFor(cfg.notification.scale, noctalia::config::schema::kScaleRange, false), "toast size scale"
+        sliderFor(cfg.notification.scale, hyprbar::config::schema::kScaleRange, false), "toast size scale"
     ));
     {
-      SliderSetting width = sliderFor(cfg.notification.width, noctalia::config::schema::kNotificationWidthRange, true);
+      SliderSetting width = sliderFor(cfg.notification.width, hyprbar::config::schema::kNotificationWidthRange, true);
       width.valueSuffix = "px";
       entries.push_back(makeEntry(
           SettingsSection::Notifications, "toasts", tr("settings.schema.notifications.width.label"),
@@ -338,7 +338,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Notifications, "toasts", tr("settings.schema.notifications.toast-opacity.label"),
         tr("settings.schema.notifications.toast-opacity.description"), {"notification", "background_opacity"},
-        sliderFor(cfg.notification.backgroundOpacity, noctalia::config::schema::kUnitRange, false),
+        sliderFor(cfg.notification.backgroundOpacity, hyprbar::config::schema::kUnitRange, false),
         "popup alpha transparency translucent opacity"
     ));
     entries.push_back(makeEntry(
@@ -354,7 +354,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Notifications, "toasts", tr("settings.schema.notifications.border-width.label"),
         tr("settings.schema.notifications.border-width.description"), {"notification", "border_width"},
-        sliderFor(cfg.notification.borderWidth, noctalia::config::schema::kNotificationToastBorderWidthRange, false),
+        sliderFor(cfg.notification.borderWidth, hyprbar::config::schema::kNotificationToastBorderWidthRange, false),
         "outline border width thickness"
     ));
     entries.push_back(makeEntry(

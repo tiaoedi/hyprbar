@@ -34,14 +34,14 @@ namespace {
 
 int main() {
   Config base;
-  noctalia::config::seedBuiltinWidgets(base);
+  hyprbar::config::seedBuiltinWidgets(base);
 
   const auto parsed = toml::parse("[widget.temp]\nshow_label = false\n");
   const auto* widgetRoot = parsed["widget"].as_table();
   const auto* tempTable = widgetRoot != nullptr ? (*widgetRoot)["temp"].as_table() : nullptr;
   TEST_CHECK(tempTable != nullptr);
 
-  const WidgetConfig temp = noctalia::config::readBarWidgetConfig("temp", *tempTable, base);
+  const WidgetConfig temp = hyprbar::config::readBarWidgetConfig("temp", *tempTable, base);
   TEST_CHECK(temp.type == "sysmon");
   checkStringSetting(temp, "stat", "cpu_temp");
   checkBoolSetting(temp, "show_label", false);
@@ -51,7 +51,7 @@ int main() {
   const auto* customTable = customRoot != nullptr ? (*customRoot)["my_clock"].as_table() : nullptr;
   TEST_CHECK(customTable != nullptr);
 
-  const WidgetConfig custom = noctalia::config::readBarWidgetConfig("my_clock", *customTable, base);
+  const WidgetConfig custom = hyprbar::config::readBarWidgetConfig("my_clock", *customTable, base);
   // Unknown widget name resolves to its own type.
   TEST_CHECK(custom.type == "my_clock");
   checkStringSetting(custom, "format", "{:%H:%M}");
@@ -66,7 +66,7 @@ int main() {
   const auto* layoutTable = layoutRoot != nullptr ? (*layoutRoot)["keyboard_layout"].as_table() : nullptr;
   TEST_CHECK(layoutTable != nullptr);
 
-  const WidgetConfig layout = noctalia::config::readBarWidgetConfig("keyboard_layout", *layoutTable, base);
+  const WidgetConfig layout = hyprbar::config::readBarWidgetConfig("keyboard_layout", *layoutTable, base);
   TEST_CHECK(layout.type == "keyboard_layout");
   checkBoolSetting(layout, "hide_when_single_layout", false);
   checkStringMapEntry(layout, "custom_labels", "English (US)", "EN");
@@ -74,7 +74,7 @@ int main() {
   const auto mapValueParsed = toml::parse("[output_glyphs]\n\"eDP-1\" = \"laptop\"\n\"DP-1\" = \"monitor\"\n");
   const auto* mapValueNode = mapValueParsed.get("output_glyphs");
   TEST_CHECK(mapValueNode != nullptr);
-  const auto mapValue = noctalia::config::readWidgetSettingValue(*mapValueNode);
+  const auto mapValue = hyprbar::config::readWidgetSettingValue(*mapValueNode);
   TEST_CHECK(mapValue.has_value());
   const auto* values = std::get_if<WidgetSettingStringMap>(&*mapValue);
   TEST_CHECK(values != nullptr);
@@ -85,7 +85,7 @@ int main() {
   const auto invalidMapValueParsed = toml::parse("[output_glyphs]\n\"eDP-1\" = 1\n");
   const auto* invalidMapValueNode = invalidMapValueParsed.get("output_glyphs");
   TEST_CHECK(invalidMapValueNode != nullptr);
-  TEST_CHECK(!noctalia::config::readWidgetSettingValue(*invalidMapValueNode).has_value());
+  TEST_CHECK(!hyprbar::config::readWidgetSettingValue(*invalidMapValueNode).has_value());
 
   BarConfig bar;
   bar.widgetCapsuleRadius = 12.0;

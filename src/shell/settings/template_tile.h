@@ -12,7 +12,7 @@ class InputArea;
 class Label;
 struct TooltipAnchorInsets;
 
-namespace noctalia::theme {
+namespace hyprbar::theme {
   struct AvailableTemplate;
 }
 
@@ -26,7 +26,7 @@ namespace settings {
     // Standalone card for a plain layout: it owns pointer, Tab focus and Enter, and its readme
     // button is a real button. Without it, the tile is passive and a VirtualGridView drives it.
     [[nodiscard]] static std::unique_ptr<TemplateTile> card(
-        float scale, const noctalia::theme::AvailableTemplate& entry, bool enabled, std::string_view readmeTooltip,
+        float scale, const hyprbar::theme::AvailableTemplate& entry, bool enabled, std::string_view readmeTooltip,
         std::function<void(bool enabled)> onToggle, std::function<void()> onOpenReadme
     );
 

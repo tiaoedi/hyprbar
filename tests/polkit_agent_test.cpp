@@ -55,7 +55,7 @@ namespace {
     auto* identity = polkit_unix_user_new(static_cast<gint>(getuid()));
     GList* identities = g_list_append(nullptr, identity);
     polkit_agent_listener_initiate_authentication(
-        gListener, "org.noctalia.test", "Authenticate", "", nullptr, "test-cookie", identities, cancellable,
+        gListener, "org.hyprbar.test", "Authenticate", "", nullptr, "test-cookie", identities, cancellable,
         requestFinished, &outcome
     );
     g_list_free(identities);

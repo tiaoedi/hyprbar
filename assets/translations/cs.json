@@ -992,12 +992,12 @@
       "greeter-sync-pending": "Synchronizuji vzhled s přihlašovací obrazovkou. Pokud se zobrazí žádost o oprávnění správce, potvrďte ji. Autorizace bez hesla se řídí systémovými zásadami.",
       "greeter-sync-pending-console": "Synchronizuji vzhled s přihlašovací obrazovkou. Pokud je vyžadováno oprávnění, potvrďte autorizační dialog Polkit v Hyprbar, na TTY nebo v konzoli.",
       "greeter-sync-pending-legacy": "Synchronizace prostřednictvím ověřeného staršího pomocného nástroje. Je vyžadováno schválení správcem.",
-      "greeter-sync-pending-manual": "Soubory jsou připraveny k ověřené synchronizaci pomocí starší metody. Spusťte v terminálu pomocný skript pro aplikaci změn s pozičními argumenty. Pokud používáte vlastní cestu, zachovejte proměnnou NOCTALIA_GREETER_STATE_DIR. Případně nastavte shell.greeter_sync.privilege_command a synchronizaci spusťte znovu.",
-      "greeter-sync-pending-manual-pkexec": "Synchronizace vzhledu s přihlašovací obrazovkou. Pokud je vyžadováno ověření správce a nezobrazí se žádná výzva, spusťte v terminálu: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\".",
+      "greeter-sync-pending-manual": "Soubory jsou připraveny k ověřené synchronizaci pomocí starší metody. Spusťte v terminálu pomocný skript pro aplikaci změn s pozičními argumenty. Pokud používáte vlastní cestu, zachovejte proměnnou HYPRBAR_GREETER_STATE_DIR. Případně nastavte shell.greeter_sync.privilege_command a synchronizaci spusťte znovu.",
+      "greeter-sync-pending-manual-pkexec": "Synchronizace vzhledu s přihlašovací obrazovkou. Pokud je vyžadováno ověření správce a nezobrazí se žádná výzva, spusťte v terminálu: pkexec hyprbar-greeter-apply-appearance --sync \"/run/user/$(id -u)/hyprbar-greeter-sync\".",
       "greeter-sync-success": "Vzhled synchronizován. Změny se projeví při příští přihlašovací obrazovce.",
       "greeter-sync-timeout": "Synchronizace přihlašovací obrazovky stále čeká na autorizaci. Zkontrolujte, zda se na TTY nebo v konzoli nezobrazuje autorizační dialog Polkit, povolte agenta Polkit v nastavení zabezpečení nebo spusťte pkexec ručně.",
-      "greeter-sync-timeout-manual": "Ověřená synchronizace pomocí starší metody stále vyžaduje oprávnění správce. Spusťte v terminálu pomocný skript pro aplikaci změn s pozičními argumenty. Pokud používáte vlastní cestu, zachovejte proměnnou NOCTALIA_GREETER_STATE_DIR.",
-      "greeter-sync-timeout-manual-pkexec": "Synchronizace přihlašovací obrazovky stále vyžaduje ověření. Spusťte v terminálu: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
+      "greeter-sync-timeout-manual": "Ověřená synchronizace pomocí starší metody stále vyžaduje oprávnění správce. Spusťte v terminálu pomocný skript pro aplikaci změn s pozičními argumenty. Pokud používáte vlastní cestu, zachovejte proměnnou HYPRBAR_GREETER_STATE_DIR.",
+      "greeter-sync-timeout-manual-pkexec": "Synchronizace přihlašovací obrazovky stále vyžaduje ověření. Spusťte v terminálu: pkexec hyprbar-greeter-apply-appearance --sync \"/run/user/$(id -u)/hyprbar-greeter-sync\"",
       "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Tato zkratka přijímá pouze jednu klávesu bez modifikátorů.",
       "keybind-invalid-printable": "Tisknutelné klávesy (písmena, čísla, symboly) vyžadují modifikátor jako Ctrl nebo Alt.",
@@ -1390,8 +1390,8 @@
       "support-report": "Nepodařilo se uložit zprávu pro podporu.",
       "sync-greeter": "Nepodařilo se synchronizovat vzhled s Greeter.",
       "sync-greeter-timeout": "Synchronizace přihlašovací obrazovky stále čeká na autorizaci. Zkontrolujte, zda se na TTY nebo v konzoli nezobrazuje výzva Polkit, povolte agenta Polkit v nastavení zabezpečení nebo spusťte pkexec ručně.",
-      "sync-greeter-timeout-manual": "Ověřená synchronizace pomocí starší metody stále vyžaduje oprávnění správce. Spusťte v terminálu pomocný skript pro aplikaci změn s pozičními argumenty. Pokud používáte vlastní cestu, zachovejte proměnnou NOCTALIA_GREETER_STATE_DIR.",
-      "sync-greeter-timeout-manual-pkexec": "Synchronizace přihlašovací obrazovky stále vyžaduje ověření. Spusťte v terminálu: pkexec noctalia-greeter-apply-appearance --sync \"/run/user/$(id -u)/noctalia-greeter-sync\"",
+      "sync-greeter-timeout-manual": "Ověřená synchronizace pomocí starší metody stále vyžaduje oprávnění správce. Spusťte v terminálu pomocný skript pro aplikaci změn s pozičními argumenty. Pokud používáte vlastní cestu, zachovejte proměnnou HYPRBAR_GREETER_STATE_DIR.",
+      "sync-greeter-timeout-manual-pkexec": "Synchronizace přihlašovací obrazovky stále vyžaduje ověření. Spusťte v terminálu: pkexec hyprbar-greeter-apply-appearance --sync \"/run/user/$(id -u)/hyprbar-greeter-sync\"",
       "widget": {
         "rename": "Nepodařilo se přejmenovat pojmenovaný widget."
       },
@@ -2547,7 +2547,7 @@
             "label": "Při změně režimu motivu"
           },
           "wallpaper-changed": {
-            "description": "Příkaz spuštěný při změně tapety; poskytuje NOCTALIA_WALLPAPER_PATH a NOCTALIA_WALLPAPER_CONNECTOR",
+            "description": "Příkaz spuštěný při změně tapety; poskytuje HYPRBAR_WALLPAPER_PATH a HYPRBAR_WALLPAPER_CONNECTOR",
             "label": "Při změně tapety"
           },
           "wifi-disabled": {
@@ -4399,7 +4399,7 @@
             "label": "Otevřít nastavení"
           },
           "settings-open-plugin": {
-            "description": "Otevřít okno nastavení na kartě zásuvného modulu (např. noctalia/notes)",
+            "description": "Otevřít okno nastavení na kartě zásuvného modulu (např. hyprbar/notes)",
             "label": "Otevřít nastavení modulu"
           },
           "settings-open-widget": {

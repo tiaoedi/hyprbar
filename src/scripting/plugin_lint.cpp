@@ -366,9 +366,9 @@ namespace scripting {
     // The manifest keeps gesture bindings as raw strings; the bar parses them when it builds the widget.
     for (const auto& entry : manifest->entries) {
       for (const auto& [gesture, action] : entry.widgetActions) {
-        if (!noctalia::bar::parseGestureKey(gesture).has_value()) {
+        if (!hyprbar::bar::parseGestureKey(gesture).has_value()) {
           addManifestProblem(std::format("widget entry '{}': actions.{} is not a gesture", entry.id, gesture));
-        } else if (const auto parsed = noctalia::bar::parseWidgetAction(action); !parsed.has_value()) {
+        } else if (const auto parsed = hyprbar::bar::parseWidgetAction(action); !parsed.has_value()) {
           addManifestProblem(std::format("widget entry '{}': actions.{}: {}", entry.id, gesture, parsed.error()));
         }
       }
@@ -545,7 +545,7 @@ namespace scripting {
 
 } // namespace scripting
 
-namespace noctalia::plugins {
+namespace hyprbar::plugins {
   namespace {
 
     // Resolve a CLI path argument to the plugin directories it covers: the path
@@ -700,4 +700,4 @@ namespace noctalia::plugins {
     return 1;
   }
 
-} // namespace noctalia::plugins
+} // namespace hyprbar::plugins

@@ -14,7 +14,7 @@
 #include <unistd.h>
 #include <utility>
 
-namespace noctalia::system::cpu_freq {
+namespace hyprbar::system::cpu_freq {
 
   namespace {
 
@@ -132,4 +132,4 @@ namespace noctalia::system::cpu_freq {
     return freqs;
   }
 
-} // namespace noctalia::system::cpu_freq
+} // namespace hyprbar::system::cpu_freq

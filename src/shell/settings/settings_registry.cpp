@@ -221,7 +221,7 @@ namespace settings {
         verified = true;
         const Logger log("settings");
         const auto verify = [&](const std::vector<std::string>& path, std::string_view what) {
-          if (!path.empty() && !noctalia::config::schema::isKnownConfigPath(path)) {
+          if (!path.empty() && !hyprbar::config::schema::isKnownConfigPath(path)) {
             std::string dotted;
             for (const auto& seg : path) {
               dotted += (dotted.empty() ? "" : ".") + seg;

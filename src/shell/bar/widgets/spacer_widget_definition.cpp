@@ -1,10 +1,10 @@
 #include "shell/bar/widgets/spacer_widget_definition.h"
 
-const noctalia::bar::WidgetDefinition<SpacerWidget::Options>& spacerWidgetDefinition() {
-  using noctalia::bar::field;
+const hyprbar::bar::WidgetDefinition<SpacerWidget::Options>& spacerWidgetDefinition() {
+  using hyprbar::bar::field;
   using Options = SpacerWidget::Options;
 
-  static const noctalia::bar::WidgetDefinition<Options> definition{
+  static const hyprbar::bar::WidgetDefinition<Options> definition{
       .type = "spacer",
       .fields =
           {

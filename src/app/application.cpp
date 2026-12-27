@@ -64,12 +64,12 @@
 #include <chrono>
 #include <cstring>
 #include <malloc.h>
-#ifdef NOCTALIA_USE_JEMALLOC
+#ifdef HYPRBAR_USE_JEMALLOC
 #include <jemalloc/jemalloc.h>
 #endif
 #include <string_view>
 
-#ifdef NOCTALIA_USE_JEMALLOC
+#ifdef HYPRBAR_USE_JEMALLOC
 #define HYPRBAR_STRINGIFY_HELPER(x) #x
 #define HYPRBAR_STRINGIFY(x) HYPRBAR_STRINGIFY_HELPER(x)
 #endif
@@ -144,7 +144,7 @@ Application::~Application() {
   SearchPickerDialog::setPopup(nullptr);
   m_settingsWindow.shutdownDialogPresenter();
   // m_systemMonitor is declared after the plugin hosts, so it is destroyed first; drop the script
-  // API's pointer to it here, while both are still alive, or a plugin that used noctalia.cpuCores
+  // API's pointer to it here, while both are still alive, or a plugin that used hyprbar.cpuCores
   // releases its reference through a dangling pointer as its host is torn down.
   m_scriptApi.setSystemMonitor(nullptr);
   TooltipManager::instance().shutdown();
@@ -159,7 +159,7 @@ Application::~Application() {
 void Application::run(const std::function<void()>& startupReadyCallback) {
   initLogFile();
   initLogLevelFromEnvironment();
-  kLog.info("hyprbar {}", noctalia::build_info::displayVersion());
+  kLog.info("hyprbar {}", hyprbar::build_info::displayVersion());
   // Claim the tray watcher name first. The tray UI itself is wired up later.
   // Item callbacks run from deferred work on the main loop, after the shell
   // is initialized.
@@ -179,7 +179,7 @@ void Application::run(const std::function<void()>& startupReadyCallback) {
   runStartupPhase("initUi", [this] { initUi(); });
   runStartupPhase("initPluginServices", [this] {
     // Outputs are enumerated by now (wallpaper created its surfaces in initUi); refresh
-    // the script-visible output snapshot before any service/panel reads noctalia.outputs().
+    // the script-visible output snapshot before any service/panel reads hyprbar.outputs().
     if (m_syncScriptApiOutputs) {
       m_syncScriptApiOutputs();
     }
@@ -228,7 +228,7 @@ void Application::run(const std::function<void()>& startupReadyCallback) {
 
 #ifdef __GLIBC__
   runStartupPhase("allocator_trim", [] {
-#ifdef NOCTALIA_USE_JEMALLOC
+#ifdef HYPRBAR_USE_JEMALLOC
     // jemalloc exports no malloc_trim; purge unused pages in every arena.
     const int purgeResult =
         mallctl("arena." HYPRBAR_STRINGIFY(MALLCTL_ARENAS_ALL) ".purge", nullptr, nullptr, nullptr, 0);

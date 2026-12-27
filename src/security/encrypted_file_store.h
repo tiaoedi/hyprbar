@@ -12,8 +12,12 @@
 
 namespace security {
 
-  // V1 envelope: "NOCTALIAENC1" | version | algorithm | nonce | ciphertext and tag.
-  inline constexpr std::array<std::uint8_t, 12> EncryptedFileMagic = {
+  // V1 envelope: "HYPRBARENC1" | version | algorithm | nonce | ciphertext and tag.
+  inline constexpr std::array<std::uint8_t, 11> EncryptedFileMagic = {
+      'H', 'Y', 'P', 'R', 'B', 'A', 'R', 'E', 'N', 'C', '1',
+  };
+  // Legacy magic written before the rebrand; still accepted when reading.
+  inline constexpr std::array<std::uint8_t, 12> LegacyEncryptedFileMagic = {
       'N', 'O', 'C', 'T', 'A', 'L', 'I', 'A', 'E', 'N', 'C', '1',
   };
   inline constexpr std::uint8_t EncryptedFileFormatVersion = 1;
@@ -21,6 +25,8 @@ namespace security {
   inline constexpr std::size_t EncryptedFileNonceSize = 24;
   inline constexpr std::size_t EncryptedFileTagSize = 16;
   inline constexpr std::size_t EncryptedFileHeaderSize = EncryptedFileMagic.size() + 2 + EncryptedFileNonceSize;
+  inline constexpr std::size_t LegacyEncryptedFileHeaderSize =
+      LegacyEncryptedFileMagic.size() + 2 + EncryptedFileNonceSize;
 
   struct EncryptionContext {
     std::string purpose;

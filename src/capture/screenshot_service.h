@@ -30,9 +30,9 @@ struct KeyboardEvent;
 struct PointerEvent;
 struct wl_output;
 
-namespace noctalia::cli {
+namespace hyprbar::cli {
   struct Command;
-} // namespace noctalia::cli
+} // namespace hyprbar::cli
 
 class ScreenshotService {
 public:
@@ -256,6 +256,6 @@ struct ScreenshotIpcRequest {
 // Applies `hyprbar msg <command>` flags on top of `base` (the [shell.screenshot] snapshot).
 // The error string is the complete IPC response: an "error: ...\n" line, or the help text.
 std::expected<ScreenshotIpcRequest, std::string> parseScreenshotIpcRequest(
-    const noctalia::cli::Command& command, std::string_view args, ScreenshotService::OutputOptions base,
+    const hyprbar::cli::Command& command, std::string_view args, ScreenshotService::OutputOptions base,
     std::optional<std::string_view> callerCwd
 );

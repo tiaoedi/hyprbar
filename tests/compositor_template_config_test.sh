@@ -75,7 +75,7 @@ configure_case() {
       compositor=hyprland
       export TEST_HYPRLAND_MODE=lua
       primary_relative=hypr/hyprland.lua
-      theme_relative=hypr/noctalia.lua
+      theme_relative=hypr/hyprbar.lua
       integration='require("hyprbar").apply_theme()'
       manual_directive=$integration
       ;;

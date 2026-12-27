@@ -53,9 +53,9 @@ namespace {
     writeText(zone / "temp", std::to_string(raw));
   }
 
-  noctalia::system::cpu_temp::ProbeResult
+  hyprbar::system::cpu_temp::ProbeResult
   readFixture(const std::filesystem::path& root, const std::string& configuredPath = "") {
-    return noctalia::system::cpu_temp::read(root / "hwmon", root / "thermal", configuredPath);
+    return hyprbar::system::cpu_temp::read(root / "hwmon", root / "thermal", configuredPath);
   }
 
   void checkAmdPrefersTctl() {

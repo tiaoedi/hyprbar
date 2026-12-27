@@ -3,13 +3,15 @@
 #include <fstream>
 #include <nlohmann/json.hpp>
 
-namespace noctalia::theme::firefox_theme::manifest {
+namespace hyprbar::theme::firefox_theme::manifest {
   namespace {
 
     constexpr std::string_view kLegacyDescription = "Hyprbar Pywalfox native messaging host";
+    // Description written by pre-rebrand upstream installs.
+    constexpr std::string_view kUpstreamDescription = "Noctalia Pywalfox native messaging host";
 
     bool isHyprbarDescription(std::string_view description) {
-      return description == kDescription || description == kLegacyDescription;
+      return description == kDescription || description == kLegacyDescription || description == kUpstreamDescription;
     }
 
   } // namespace
@@ -84,4 +86,4 @@ namespace noctalia::theme::firefox_theme::manifest {
     return true;
   }
 
-} // namespace noctalia::theme::firefox_theme::manifest
+} // namespace hyprbar::theme::firefox_theme::manifest

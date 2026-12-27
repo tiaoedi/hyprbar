@@ -771,10 +771,10 @@
       "greeter-sync": "מקבל הפנים של",
       "greeter-sync-pending": "ממתין לאישור מנהל כדי לכתוב ל-greeter.",
       "greeter-sync-pending-console": "ממתין לאישור מנהל. יש לאשר את בקשת ה־polkit ב־Hyprbar, ב־TTY או במסוף, או להריץ את pkexec באופן ידני.",
-      "greeter-sync-pending-manual": "הקבצים מוכנים. הריצו במסוף: pkexec noctalia-greeter-apply-appearance \"$XDG_RUNTIME_DIR/noctalia-greeter-sync\". או הגדירו את shell.greeter_sync.privilege_command (לדוגמה ghostty -e pkexec) וסנכרנו שוב.",
+      "greeter-sync-pending-manual": "הקבצים מוכנים. הריצו במסוף: pkexec hyprbar-greeter-apply-appearance \"$XDG_RUNTIME_DIR/hyprbar-greeter-sync\". או הגדירו את shell.greeter_sync.privilege_command (לדוגמה ghostty -e pkexec) וסנכרנו שוב.",
       "greeter-sync-success": "המראה סונכרן. השינויים יחולו במסך הכניסה הבא.",
       "greeter-sync-timeout": "סנכרון ה-Greeter עדיין ממתין לאישור מנהל. בדוק ב-TTY או בקונסולה להנחיית polkit, הפעל את סוכן ה-polkit ב'הגדרות אבטחה', או הרץ את pkexec באופן ידני.",
-      "greeter-sync-timeout-manual": "סנכרון ה-Greeter עדיין דורש אישור מנהל. הרץ בטרמינל: pkexec noctalia-greeter-apply-appearance \"$XDG_RUNTIME_DIR/noctalia-greeter-sync\"",
+      "greeter-sync-timeout-manual": "סנכרון ה-Greeter עדיין דורש אישור מנהל. הרץ בטרמינל: pkexec hyprbar-greeter-apply-appearance \"$XDG_RUNTIME_DIR/hyprbar-greeter-sync\"",
       "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "קיצור דרך זה מקבל מקש בודד ללא מקשי צירוף.",
       "keybind-invalid-printable": "מקשים הניתנים להדפסה (אותיות, מספרים, סמלים) דורשים מקש שינוי כגון Ctrl או Alt.",
@@ -1134,7 +1134,7 @@
       "support-report": "שמירת דוח התמיכה נכשלה.",
       "sync-greeter": "לא ניתן היה לסנכרן את המראה עם Greeter.",
       "sync-greeter-timeout": "סנכרון Greeter עדיין ממתין לאישור מנהל. יש לבדוק ב־TTY או בקונסולה אם מופיעה בקשת polkit, להפעיל את סוכן ה־polkit בהגדרות האבטחה, או להריץ את pkexec באופן ידני.",
-      "sync-greeter-timeout-manual": "סנכרון ה-Greeter עדיין דורש אישור מנהל. יש להריץ בטרמינל: pkexec noctalia-greeter-apply-appearance \"$XDG_RUNTIME_DIR/noctalia-greeter-sync\"",
+      "sync-greeter-timeout-manual": "סנכרון ה-Greeter עדיין דורש אישור מנהל. יש להריץ בטרמינל: pkexec hyprbar-greeter-apply-appearance \"$XDG_RUNTIME_DIR/hyprbar-greeter-sync\"",
       "widget": {
         "rename": "לא ניתן היה לשנות את שם הווידג'ט."
       },
@@ -2092,7 +2092,7 @@
             "label": "בעת שינוי מצב העיצוב"
           },
           "wallpaper-changed": {
-            "description": "פקודה להרצה בעת שינוי הרקע; מספקת את המשתנים NOCTALIA_WALLPAPER_PATH ו־NOCTALIA_WALLPAPER_CONNECTOR",
+            "description": "פקודה להרצה בעת שינוי הרקע; מספקת את המשתנים HYPRBAR_WALLPAPER_PATH ו־HYPRBAR_WALLPAPER_CONNECTOR",
             "label": "בעת שינוי טפט"
           },
           "wifi-disabled": {

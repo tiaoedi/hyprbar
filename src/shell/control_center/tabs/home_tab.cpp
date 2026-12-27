@@ -121,7 +121,7 @@ namespace {
 
   std::string userHostLine() { return std::format("{}@{}", sessionUserName(), hostName()); }
 
-  std::string hyprbarVersionLine() { return std::format("Hyprbar {}", noctalia::build_info::displayVersion()); }
+  std::string hyprbarVersionLine() { return std::format("Hyprbar {}", hyprbar::build_info::displayVersion()); }
 
   // The compositor's own version line already names it; fall back to the detected name.
   std::string compositorLine(const std::optional<std::string>& versionLine) {

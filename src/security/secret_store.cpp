@@ -119,6 +119,28 @@ namespace security {
       return value;
     }
 
+    const SecretSchema& legacySchema() {
+      static const SecretSchema value = {
+          LegacySecretStoreSchemaName.data(),
+          SECRET_SCHEMA_NONE,
+          {
+              {"application", SECRET_SCHEMA_ATTRIBUTE_STRING},
+              {"scope", SECRET_SCHEMA_ATTRIBUTE_STRING},
+              {"owner", SECRET_SCHEMA_ATTRIBUTE_STRING},
+              {"name", SECRET_SCHEMA_ATTRIBUTE_STRING},
+              {"version", SECRET_SCHEMA_ATTRIBUTE_STRING},
+              {nullptr, SECRET_SCHEMA_ATTRIBUTE_STRING},
+          },
+      };
+      return value;
+    }
+
+    SecretStoreAttributes legacyAttributes(const SecretStoreAttributes& attributes) {
+      SecretStoreAttributes legacy = attributes;
+      legacy.application = "noctalia";
+      return legacy;
+    }
+
     using HashTablePtr = std::unique_ptr<GHashTable, decltype(&g_hash_table_unref)>;
     using SecretValuePtr = std::unique_ptr<SecretValue, decltype(&secret_value_unref)>;
     using ErrorPtr = std::unique_ptr<GError, decltype(&g_error_free)>;
@@ -327,7 +349,18 @@ namespace security {
 
       SecretStoreBackendResult
       lookup(const SecretStoreAttributes& attributes, SecretStoreCancellation& cancellation) override {
-        return withCancellable(cancellation, [&attributes](GCancellable* cancellable) {
+        auto result = lookupWithSchema(schema(), attributes, cancellation);
+        if (result.status != SecretStoreStatus::NotFound) {
+          return result;
+        }
+        // Pre-rebrand secrets live under the legacy schema/application pair.
+        return lookupWithSchema(legacySchema(), legacyAttributes(attributes), cancellation);
+      }
+
+      SecretStoreBackendResult lookupWithSchema(
+          const SecretSchema& schemaRef, const SecretStoreAttributes& attributes, SecretStoreCancellation& cancellation
+      ) {
+        return withCancellable(cancellation, [&attributes, &schemaRef](GCancellable* cancellable) {
           auto table = makeAttributes(attributes);
           // KWallet's ksecretd answers GetSecret on a wallet it has not opened yet with an empty secret
           // instead of an error, and counts each such request toward its "repeated failed attempts"
@@ -400,7 +433,7 @@ namespace security {
           rawError = nullptr;
           const auto inspectFlags = static_cast<SecretSearchFlags>(SECRET_SEARCH_ALL);
           SecretItemListPtr items(
-              secret_service_search_sync(service.get(), &schema(), table.get(), inspectFlags, cancellable, &rawError)
+              secret_service_search_sync(service.get(), &schemaRef, table.get(), inspectFlags, cancellable, &rawError)
           );
           error.reset(rawError);
           if (error != nullptr) {
@@ -439,7 +472,7 @@ namespace security {
           rawError = nullptr;
           const auto unlockFlags = static_cast<SecretSearchFlags>(SECRET_SEARCH_ALL | SECRET_SEARCH_UNLOCK);
           SecretItemListPtr unlockedItems(
-              secret_service_search_sync(service.get(), &schema(), table.get(), unlockFlags, cancellable, &rawError)
+              secret_service_search_sync(service.get(), &schemaRef, table.get(), unlockFlags, cancellable, &rawError)
           );
           error.reset(rawError);
           if (error == nullptr) {
@@ -506,10 +539,21 @@ namespace security {
 
       SecretStoreBackendResult
       erase(const SecretStoreAttributes& attributes, SecretStoreCancellation& cancellation) override {
-        return withCancellable(cancellation, [&attributes](GCancellable* cancellable) {
+        auto result = eraseWithSchema(schema(), attributes, cancellation);
+        if (result.status == SecretStoreStatus::Success) {
+          // Also clear any pre-rebrand copy so no orphaned legacy secret remains.
+          (void)eraseWithSchema(legacySchema(), legacyAttributes(attributes), cancellation);
+        }
+        return result;
+      }
+
+      SecretStoreBackendResult eraseWithSchema(
+          const SecretSchema& schemaRef, const SecretStoreAttributes& attributes, SecretStoreCancellation& cancellation
+      ) {
+        return withCancellable(cancellation, [&attributes, &schemaRef](GCancellable* cancellable) {
           auto table = makeAttributes(attributes);
           GError* rawError = nullptr;
-          const gboolean erased = secret_password_clearv_sync(&schema(), table.get(), cancellable, &rawError);
+          const gboolean erased = secret_password_clearv_sync(&schemaRef, table.get(), cancellable, &rawError);
           ErrorPtr error(rawError, &g_error_free);
           if (erased != 0) {
             return SecretStoreBackendResult{
@@ -533,7 +577,7 @@ namespace security {
 
   SecretStoreAttributes secretStoreAttributes(const SecretId& id) {
     return {
-        .application = "noctalia",
+        .application = "hyprbar",
         .scope = id.scope,
         .owner = id.owner,
         .name = id.name,

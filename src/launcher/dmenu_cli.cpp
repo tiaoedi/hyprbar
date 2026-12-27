@@ -14,7 +14,7 @@
 #include <sys/un.h>
 #include <unistd.h>
 
-namespace noctalia::launcher {
+namespace hyprbar::launcher {
 
   namespace {
 
@@ -124,4 +124,4 @@ namespace noctalia::launcher {
     return 0;
   }
 
-} // namespace noctalia::launcher
+} // namespace hyprbar::launcher

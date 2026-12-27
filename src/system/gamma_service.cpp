@@ -5,6 +5,7 @@
 #include "ipc/ipc_service.h"
 #include "shell/wayland/shell_globals.h"
 #include "system/day_night_schedule.h"
+#include "util/sys_utils.h"
 #include "wayland/wayland_connection.h"
 #include "wlr-gamma-control-unstable-v1-client-protocol.h"
 
@@ -37,10 +38,10 @@ namespace {
   constexpr int kTargetStepKelvin = 50;
   constexpr auto kMinTickInterval = std::chrono::seconds(2);
 
-  // NOCTALIA_GAMMA_PROFILE=1 times each upload against an empty roundtrip, isolating what set_gamma
+  // HYPRBAR_GAMMA_PROFILE=1 times each upload against an empty roundtrip, isolating what set_gamma
   // costs the compositor. It adds two blocking roundtrips per upload, so it is diagnostics only.
   bool gammaProfiling() {
-    static const bool enabled = std::getenv("NOCTALIA_GAMMA_PROFILE") != nullptr;
+    static const bool enabled = SysUtils::getenvCompat("HYPRBAR_GAMMA_PROFILE") != nullptr;
     return enabled;
   }
 
@@ -638,29 +639,29 @@ void GammaService::apply() {
 }
 
 void GammaService::registerIpc(IpcService& ipc) {
-  ipc.bind(noctalia::cli::msg::nightlightEnable, [this](const std::string&) -> std::string {
+  ipc.bind(hyprbar::cli::msg::nightlightEnable, [this](const std::string&) -> std::string {
     setEnabled(true);
     return "ok\n";
   });
 
-  ipc.bind(noctalia::cli::msg::nightlightDisable, [this](const std::string&) -> std::string {
+  ipc.bind(hyprbar::cli::msg::nightlightDisable, [this](const std::string&) -> std::string {
     setEnabled(false);
     return "ok\n";
   });
 
-  ipc.bind(noctalia::cli::msg::nightlightToggle, [this](const std::string&) -> std::string {
+  ipc.bind(hyprbar::cli::msg::nightlightToggle, [this](const std::string&) -> std::string {
     toggleEnabled();
     return "ok\n";
   });
 
-  ipc.bind(noctalia::cli::msg::nightlightForceToggle, [this](const std::string&) -> std::string {
+  ipc.bind(hyprbar::cli::msg::nightlightForceToggle, [this](const std::string&) -> std::string {
     toggleForceEnabled();
     return "ok\n";
   });
 
-  ipc.bind(noctalia::cli::msg::nightlightTemperatureSet, [this](const std::string& args) -> std::string {
+  ipc.bind(hyprbar::cli::msg::nightlightTemperatureSet, [this](const std::string& args) -> std::string {
     constexpr std::string_view kUsage = "error: nightlight-temperature-set requires <kelvin> between 1000 and 10000\n";
-    const auto parts = noctalia::ipc::splitWords(args);
+    const auto parts = hyprbar::ipc::splitWords(args);
     if (parts.size() != 1) {
       return std::string(kUsage);
     }
@@ -678,7 +679,7 @@ void GammaService::registerIpc(IpcService& ipc) {
     return "ok\n";
   });
 
-  ipc.bind(noctalia::cli::msg::nightlightTemperatureClear, [this](const std::string&) -> std::string {
+  ipc.bind(hyprbar::cli::msg::nightlightTemperatureClear, [this](const std::string&) -> std::string {
     setTemperatureOverride(std::nullopt, std::nullopt);
     return "ok\n";
   });

@@ -2,15 +2,15 @@
 
 #include "shell/bar/glyph_value_definition.h"
 
-const noctalia::bar::WidgetDefinition<BrightnessWidget::Options>& brightnessWidgetDefinition() {
-  using noctalia::bar::field;
-  using noctalia::bar::glyphPositionField;
-  using noctalia::bar::peekDelayField;
-  using noctalia::bar::peekField;
-  using noctalia::bar::whenAllTrue;
+const hyprbar::bar::WidgetDefinition<BrightnessWidget::Options>& brightnessWidgetDefinition() {
+  using hyprbar::bar::field;
+  using hyprbar::bar::glyphPositionField;
+  using hyprbar::bar::peekDelayField;
+  using hyprbar::bar::peekField;
+  using hyprbar::bar::whenAllTrue;
   using Options = BrightnessWidget::Options;
 
-  static const noctalia::bar::WidgetDefinition<Options> definition{
+  static const hyprbar::bar::WidgetDefinition<Options> definition{
       .type = "brightness",
       .fields =
           {

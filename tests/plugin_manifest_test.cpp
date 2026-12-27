@@ -1371,7 +1371,7 @@ int main() {
       "description_key = \"settings.missing\"\n"
       "default = 1\n"
   ));
-  TEST_CHECK(writeText(lintDir / "w.luau", "return noctalia.getConfig(\"size\")\n"));
+  TEST_CHECK(writeText(lintDir / "w.luau", "return hyprbar.getConfig(\"size\")\n"));
   TEST_CHECK(writeText(lintDir / "translations" / "en.json", R"({"settings": {"size": "Size"}})"));
   const auto report = scripting::lintPluginDir(lintDir);
   TEST_CHECK(report.error.empty());

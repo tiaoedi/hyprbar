@@ -27,8 +27,8 @@
 
 namespace {
 
-  constexpr std::size_t kMinHistoryMaxEntries = static_cast<std::size_t>(noctalia::config::kClipboardHistoryMinEntries);
-  constexpr std::size_t kMaxHistoryMaxEntries = static_cast<std::size_t>(noctalia::config::kClipboardHistoryMaxEntries);
+  constexpr std::size_t kMinHistoryMaxEntries = static_cast<std::size_t>(hyprbar::config::kClipboardHistoryMinEntries);
+  constexpr std::size_t kMaxHistoryMaxEntries = static_cast<std::size_t>(hyprbar::config::kClipboardHistoryMaxEntries);
   // Sized against the per-entry image limit rather than against text: at 64 MiB,
   // two full-screen screenshots filled the entire budget and evicted every text
   // entry behind them.

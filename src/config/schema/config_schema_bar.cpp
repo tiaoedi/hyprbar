@@ -13,7 +13,7 @@
 #include <utility>
 #include <vector>
 
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   namespace {
     // Clamp ranges shared by the concrete BarConfig fields and the parallel
@@ -326,4 +326,4 @@ namespace noctalia::config::schema {
     return s;
   }
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

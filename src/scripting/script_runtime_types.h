@@ -56,7 +56,7 @@ namespace scripting {
     ScriptPointerContext pointer;
   };
 
-  // Buttons requested through noctalia.notify/notifyError's options table. Empty `actions` means a
+  // Buttons requested through hyprbar.notify/notifyError's options table. Empty `actions` means a
   // plain notification.
   struct ScriptNotifyActions {
     std::vector<std::string> actions; // pairs: id, label
@@ -282,7 +282,7 @@ namespace scripting {
     std::string focusedOutputName;
     std::optional<ScriptPointerContext> pointerContext;
     // Set for notification action callbacks: the click's XDG activation token, forwarded by
-    // noctalia.openPath/revealPath.
+    // hyprbar.openPath/revealPath.
     std::string activationToken;
   };
 

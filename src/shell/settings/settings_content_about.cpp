@@ -62,7 +62,7 @@ namespace settings {
     );
     section->addChild(
         ui::label({
-            .text = i18n::tr("settings.about.version", "version", noctalia::build_info::displayVersion()),
+            .text = i18n::tr("settings.about.version", "version", hyprbar::build_info::displayVersion()),
             .fontSize = Style::fontSizeBody * scale,
             .color = colorSpecFromRole(ColorRole::OnSurfaceVariant),
         })

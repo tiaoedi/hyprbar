@@ -31,7 +31,7 @@ namespace scripting {
     // Host-originated callbacks (watches, async results, streams) carry no snapshot of
     // their own; they keep the owner's context from its latest call, minus the per-event
     // pointer and activation token, which belong to that call alone. focusedOutputName is
-    // cleared so noctalia.focusedOutputName() reads the latest published copy instead.
+    // cleared so hyprbar.focusedOutputName() reads the latest published copy instead.
     void beginCallback() {
       snapshot.focusedOutputName.clear();
       snapshot.pointerContext.reset();
@@ -49,7 +49,7 @@ namespace scripting {
 
   void registerPluginBindings(lua_State* L, PluginBindingContext* context);
 
-  // noctalia.getConfig(key) binding — reads the runtime's seeded settings for every
+  // hyprbar.getConfig(key) binding — reads the runtime's seeded settings for every
   // entry kind (widget/shortcut/service/etc.).
   int luau_getConfig(lua_State* L);
 

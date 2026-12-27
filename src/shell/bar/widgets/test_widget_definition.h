@@ -4,4 +4,4 @@
 
 #include <variant>
 
-const noctalia::bar::WidgetDefinition<std::monostate>& testWidgetDefinition();
+const hyprbar::bar::WidgetDefinition<std::monostate>& testWidgetDefinition();

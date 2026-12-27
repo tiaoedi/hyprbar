@@ -15,8 +15,8 @@
 
 namespace {
 
-  using noctalia::theme::HookRunner;
-  using noctalia::theme::TemplateEngine;
+  using hyprbar::theme::HookRunner;
+  using hyprbar::theme::TemplateEngine;
 
   const std::filesystem::path kRoot = std::filesystem::temp_directory_path() / "hyprbar_hook_async_test";
 

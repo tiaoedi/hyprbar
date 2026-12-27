@@ -61,17 +61,31 @@ namespace paths {
       }
     }
 
+    // Tries <envPrefix>_<suffix> first, then the legacy NOCTALIA_<suffix> name
+    // accepted before the rebrand. Invalid overrides are logged and skipped.
+    std::optional<std::filesystem::path> envOverridePath(
+        std::string_view suffix, bool (*isValidRoot)(const std::filesystem::path&), std::string_view bundleKind
+    ) {
+      const std::string modernName = applicationEnvVar(suffix);
+      const std::string legacyName = "NOCTALIA_" + std::string(suffix);
+      for (const std::string& envName : {modernName, legacyName}) {
+        if (const char* env = std::getenv(envName.c_str()); env != nullptr && env[0] != '\0') {
+          std::filesystem::path overridePath(env);
+          if (isValidRoot(overridePath)) {
+            return overridePath;
+          }
+          kLog.warn("{} is not a valid {}: {}", envName, bundleKind, overridePath.string());
+        }
+      }
+      return std::nullopt;
+    }
+
     std::vector<std::filesystem::path> assetCandidates() {
       std::vector<std::filesystem::path> candidates;
 
-      const std::string envName = applicationEnvVar("APP_ASSETS_DIR");
-      if (const char* env = std::getenv(envName.c_str()); env != nullptr && env[0] != '\0') {
-        const std::filesystem::path overridePath(env);
-        if (isAssetRoot(overridePath)) {
-          candidates.push_back(overridePath);
-          return candidates;
-        }
-        kLog.warn("{} is not a valid asset bundle: {}", envName, overridePath.string());
+      if (const auto overridePath = envOverridePath("APP_ASSETS_DIR", isAssetRoot, "asset bundle")) {
+        candidates.push_back(*overridePath);
+        return candidates;
       }
 
       if (auto exe = executablePath()) {
@@ -112,14 +126,9 @@ namespace paths {
     }
 
     std::filesystem::path resolveLibraryAssetsRoot() {
-      const std::string envName = applicationEnvVar("LIBRARY_ASSETS_DIR");
-      if (const char* env = std::getenv(envName.c_str()); env != nullptr && env[0] != '\0') {
-        const std::filesystem::path overridePath(env);
-        if (isLibraryAssetRoot(overridePath)) {
-          kLog.debug("using library assets from {}", overridePath.string());
-          return overridePath;
-        }
-        kLog.warn("{} is not a valid library asset bundle: {}", envName, overridePath.string());
+      if (const auto overridePath = envOverridePath("LIBRARY_ASSETS_DIR", isLibraryAssetRoot, "library asset bundle")) {
+        kLog.debug("using library assets from {}", overridePath->string());
+        return *overridePath;
       }
 
       // Installed: the application installs lib/assets into its own asset directory.

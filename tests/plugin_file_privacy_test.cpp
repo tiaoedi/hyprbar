@@ -48,9 +48,9 @@ int main() {
   LuauHost host(api, "test/plugin:service");
 
   const std::string source = R"(
-local dir = assert(noctalia.pluginDataDir())
-assert(noctalia.writeFile(dir .. "/history.json", "private"))
-assert(noctalia.writeFile(")"
+local dir = assert(hyprbar.pluginDataDir())
+assert(hyprbar.writeFile(dir .. "/history.json", "private"))
+assert(hyprbar.writeFile(")"
       + shared.string()
       + R"(", "shared"))
 )";

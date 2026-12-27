@@ -30,8 +30,8 @@ namespace settings::registry {
 
     SelectSetting builtinPaletteSelect(std::string_view selected, ThemeMode mode) {
       std::vector<SelectOption> opts;
-      opts.reserve(noctalia::theme::builtinPalettes().size());
-      for (const auto& palette : noctalia::theme::builtinPalettes()) {
+      opts.reserve(hyprbar::theme::builtinPalettes().size());
+      for (const auto& palette : hyprbar::theme::builtinPalettes()) {
         opts.push_back(
             SelectOption{
                 .value = std::string(palette.name),
@@ -197,7 +197,7 @@ namespace settings::registry {
       // Preview while dragging; the config write still happens once on release, so open
       // surfaces rescale in place instead of rebuilding per tick.
       SliderSetting slider =
-          sliderFor(cfg.shell.cornerRadiusScale, noctalia::config::schema::kCornerRadiusScaleRange, false);
+          sliderFor(cfg.shell.cornerRadiusScale, hyprbar::config::schema::kCornerRadiusScaleRange, false);
       slider.preview = [](double value) { Style::setCornerRadiusScale(static_cast<float>(value)); };
       entries.push_back(makeEntry(
           SettingsSection::Appearance, "interface", tr("settings.schema.appearance.corner-roundness.label"),
@@ -228,12 +228,12 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "accessibility", tr("settings.schema.appearance.ui-scale.label"),
         tr("settings.schema.appearance.ui-scale.description"), {"accessibility", "ui_scale"},
-        sliderFor(cfg.accessibility.uiScale, noctalia::config::schema::kScaleRange, false), "size scale text panels"
+        sliderFor(cfg.accessibility.uiScale, hyprbar::config::schema::kScaleRange, false), "size scale text panels"
     ));
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "accessibility", tr("settings.schema.appearance.font-scale.label"),
         tr("settings.schema.appearance.font-scale.description"), {"accessibility", "font_scale"},
-        sliderFor(cfg.accessibility.fontScale, noctalia::config::schema::kScaleRange, false),
+        sliderFor(cfg.accessibility.fontScale, hyprbar::config::schema::kScaleRange, false),
         "font text size larger smaller"
     ));
     entries.push_back(makeEntry(
@@ -249,7 +249,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "motion", tr("settings.schema.appearance.animation-speed.label"),
         tr("settings.schema.appearance.animation-speed.description"), {"shell", "animation", "speed"},
-        sliderFor(cfg.shell.animation.speed, noctalia::config::schema::kAnimationSpeedRange, false), "motion"
+        sliderFor(cfg.shell.animation.speed, hyprbar::config::schema::kAnimationSpeedRange, false), "motion"
     ));
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "borders", tr("settings.schema.appearance.button-borders.label"),
@@ -279,7 +279,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "effects", tr("settings.schema.shared.shadow-alpha.label"),
         tr("settings.schema.appearance.global-shadow-alpha.description"), {"shell", "shadow", "alpha"},
-        sliderFor(cfg.shell.shadow.alpha, noctalia::config::schema::kUnitRange, false), "shadow opacity", true
+        sliderFor(cfg.shell.shadow.alpha, hyprbar::config::schema::kUnitRange, false), "shadow opacity", true
     ));
     entries.push_back(makeEntry(
         SettingsSection::Appearance, "effects", tr("settings.schema.appearance.popup-shadows.label"),
@@ -438,15 +438,13 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Wallpaper, "transition", tr("settings.schema.wallpaper.transition-duration.label"),
         tr("settings.schema.wallpaper.transition-duration.description"), {"wallpaper", "transition_duration"},
-        sliderFor(
-            cfg.wallpaper.transitionDurationMs, noctalia::config::schema::kWallpaperTransitionDurationRange, true
-        ),
+        sliderFor(cfg.wallpaper.transitionDurationMs, hyprbar::config::schema::kWallpaperTransitionDurationRange, true),
         "fade animation"
     ));
     entries.push_back(makeEntry(
         SettingsSection::Wallpaper, "transition", tr("settings.schema.wallpaper.edge-smoothness.label"),
         tr("settings.schema.wallpaper.edge-smoothness.description"), {"wallpaper", "edge_smoothness"},
-        sliderFor(cfg.wallpaper.edgeSmoothness, noctalia::config::schema::kUnitRange, false), "transition feathering",
+        sliderFor(cfg.wallpaper.edgeSmoothness, hyprbar::config::schema::kUnitRange, false), "transition feathering",
         true
     ));
     entries.push_back(makeEntry(
@@ -470,9 +468,9 @@ namespace settings::registry {
         {"wallpaper", "automation", "interval_seconds"},
         StepperSetting{
             .value = cfg.wallpaper.automation.intervalSeconds,
-            .minValue = static_cast<int>(noctalia::config::schema::kWallpaperAutomationIntervalRange.min.value()),
-            .maxValue = static_cast<int>(noctalia::config::schema::kWallpaperAutomationIntervalRange.max.value()),
-            .step = static_cast<int>(noctalia::config::schema::kWallpaperAutomationIntervalRange.step.value()),
+            .minValue = static_cast<int>(hyprbar::config::schema::kWallpaperAutomationIntervalRange.min.value()),
+            .maxValue = static_cast<int>(hyprbar::config::schema::kWallpaperAutomationIntervalRange.max.value()),
+            .step = static_cast<int>(hyprbar::config::schema::kWallpaperAutomationIntervalRange.step.value()),
             .valueSuffix = "s",
         },
         "rotate slideshow"
@@ -511,7 +509,7 @@ namespace settings::registry {
           SettingsSection::Templates, "built-in", tr("settings.schema.templates.builtin-ids.label"),
           tr("settings.schema.templates.builtin-ids.description"), {"theme", "templates", "builtin_ids"},
           TemplateGridSetting{
-              .options = noctalia::theme::availableTemplates(),
+              .options = hyprbar::theme::availableTemplates(),
               .selectedValues = cfg.theme.templates.builtinIds,
               .emptyText = tr("settings.schema.templates.builtin-ids.empty"),
           },

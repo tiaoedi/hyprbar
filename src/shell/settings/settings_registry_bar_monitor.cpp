@@ -57,9 +57,9 @@ namespace settings::registry {
               tr("settings.schema.bar.auto-hide-delay.description"), monitorPath("auto_hide_delay_ms"),
               StepperSetting{
                   .value = ovr.autoHideDelayMs.value_or(bar.autoHideDelayMs),
-                  .minValue = static_cast<int>(noctalia::config::schema::kBarAutoHideDelayMsRange.min.value()),
-                  .maxValue = static_cast<int>(noctalia::config::schema::kBarAutoHideDelayMsRange.max.value()),
-                  .step = static_cast<int>(noctalia::config::schema::kBarAutoHideDelayMsRange.step.value()),
+                  .minValue = static_cast<int>(hyprbar::config::schema::kBarAutoHideDelayMsRange.min.value()),
+                  .maxValue = static_cast<int>(hyprbar::config::schema::kBarAutoHideDelayMsRange.max.value()),
+                  .step = static_cast<int>(hyprbar::config::schema::kBarAutoHideDelayMsRange.step.value()),
                   .valueSuffix = "ms",
               },
               "autohide delay wait"
@@ -265,7 +265,7 @@ namespace settings::registry {
         entries.push_back(makeEntry(
             section, "widgets", tr("settings.schema.bar.font-scale.label"),
             tr("settings.schema.bar.font-scale.description"), monitorPath("font_scale"),
-            sliderFor(ovr.fontScale.value_or(bar.fontScale), noctalia::config::schema::kBarFontScaleRange, false),
+            sliderFor(ovr.fontScale.value_or(bar.fontScale), hyprbar::config::schema::kBarFontScaleRange, false),
             "text zoom size"
         ));
         entries.push_back(makeEntry(
@@ -351,7 +351,7 @@ namespace settings::registry {
               tr("settings.schema.bar.capsule-border-width.description"), monitorPath("capsule_border_width"),
               sliderFor(
                   ovr.widgetCapsuleBorderWidth.value_or(bar.widgetCapsuleBorderWidth),
-                  noctalia::config::schema::kBarCapsuleBorderWidthRange, false
+                  hyprbar::config::schema::kBarCapsuleBorderWidthRange, false
               ),
               "pill outline width", true
           );
@@ -406,8 +406,8 @@ namespace settings::registry {
           e.visibleWhen = [monitorAutoHideOn](const Config& c) { return !monitorAutoHideOn(c); };
           entries.push_back(std::move(e));
         }
-        for (const auto gesture : noctalia::bar::allGestures()) {
-          const std::string key(noctalia::bar::gestureConfigKey(gesture));
+        for (const auto gesture : hyprbar::bar::allGestures()) {
+          const std::string key(hyprbar::bar::gestureConfigKey(gesture));
           std::vector<std::string> gesturePath = root;
           gesturePath.emplace_back("dead_zone");
           gesturePath.emplace_back("actions");
@@ -423,7 +423,7 @@ namespace settings::registry {
           }
           const auto inherited = bar.deadZone.actions.find(key);
           entries.push_back(makeEntry(
-              section, "dead-zone", tr(noctalia::bar::gestureLabelKey(gesture)),
+              section, "dead-zone", tr(hyprbar::bar::gestureLabelKey(gesture)),
               tr("settings.schema.bar.dead-zone-action.description"), std::move(gesturePath),
               GestureActionSetting{
                   .gestureKey = key,

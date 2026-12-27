@@ -682,7 +682,7 @@ void Application::initStyleThemeAndWayland() {
     m_scriptApi.setDateFormat(m_configService.config().shell.dateFormat);
   };
 
-  // Publish the connected outputs to plugin scripts (noctalia.outputs()), refreshed on every
+  // Publish the connected outputs to plugin scripts (hyprbar.outputs()), refreshed on every
   // output change so the worker-thread binding reads a race-free copy.
   m_syncScriptApiOutputs = [this] {
     std::vector<scripting::ScriptOutputInfo> infos;
@@ -792,9 +792,9 @@ void Application::initStyleThemeAndWayland() {
   });
 
   m_themeService.setResolvedCallback([this, lastResolvedThemeMode = std::optional<std::string>{},
-                                      lastGeneratedPalette = std::optional<noctalia::theme::GeneratedPalette>{},
+                                      lastGeneratedPalette = std::optional<hyprbar::theme::GeneratedPalette>{},
                                       syncScriptApiWallpaperDirectory](
-                                         const noctalia::theme::GeneratedPalette& generated, std::string_view mode
+                                         const hyprbar::theme::GeneratedPalette& generated, std::string_view mode
                                      ) mutable {
     const std::string resolvedMode(mode);
     const std::string configuredMode(enumToKey(kThemeModes, m_themeService.configuredMode()));
@@ -803,14 +803,18 @@ void Application::initStyleThemeAndWayland() {
     const std::optional<std::string> previousMode = lastResolvedThemeMode;
     lastResolvedThemeMode = resolvedMode;
     const bool colorsChanged =
-        noctalia::theme::appColorsChanged(lastGeneratedPalette, generated, previousMode, resolvedMode);
+        hyprbar::theme::appColorsChanged(lastGeneratedPalette, generated, previousMode, resolvedMode);
     lastGeneratedPalette = generated;
     m_settingsWindow.setResolvedPalette(generated, mode);
     m_templateApplyService.apply(generated, mode, /*force=*/false, /*paletteChanged=*/colorsChanged);
     if (previousMode.has_value() && *previousMode != resolvedMode) {
       m_hookManager.fire(
           HookKind::ThemeModeChanged,
-          {{"NOCTALIA_THEME_MODE", resolvedMode},
+          {{"HYPRBAR_THEME_MODE", resolvedMode},
+           {"HYPRBAR_THEME_MODE_PREVIOUS", *previousMode},
+           {"HYPRBAR_THEME_MODE_CONFIGURED", configuredMode},
+           // Legacy aliases for pre-rebrand hook scripts.
+           {"NOCTALIA_THEME_MODE", resolvedMode},
            {"NOCTALIA_THEME_MODE_PREVIOUS", *previousMode},
            {"NOCTALIA_THEME_MODE_CONFIGURED", configuredMode}}
       );
@@ -1127,7 +1131,12 @@ void Application::initAuxServicesAndHooks() {
     scheduleGreeterAutoSync();
     const auto fireWallpaperChangedHook = [this](const std::string& path, const std::string& connector) {
       m_hookManager.fire(
-          HookKind::WallpaperChanged, {{"NOCTALIA_WALLPAPER_PATH", path}, {"NOCTALIA_WALLPAPER_CONNECTOR", connector}}
+          HookKind::WallpaperChanged,
+          {{"HYPRBAR_WALLPAPER_PATH", path},
+           {"HYPRBAR_WALLPAPER_CONNECTOR", connector},
+           // Legacy aliases for pre-rebrand hook scripts.
+           {"NOCTALIA_WALLPAPER_PATH", path},
+           {"NOCTALIA_WALLPAPER_CONNECTOR", connector}}
       );
     };
     if (wallpaperChanges.empty()) {
@@ -1800,7 +1809,7 @@ void Application::initSessionBusServices() {
       };
       applyMprisConfig();
       m_configService.addReloadCallback(applyMprisConfig);
-      // Mirror the active player into the script API for noctalia.mediaPlayer(), like the calendar
+      // Mirror the active player into the script API for hyprbar.mediaPlayer(), like the calendar
       // mirror below. The snapshot is stamped with the steady-clock time it was projected to, and the
       // binding projects from there, so it is refreshed on every position sample as well.
       auto pushMediaPlayer = [this] {
@@ -1866,7 +1875,7 @@ void Application::initSessionBusServices() {
   m_weatherService.initialize();
 
   // Mirror the calendar snapshot into the script API so plugins can read it through
-  // noctalia.calendarEvents(). Same pattern as the clipboard text mirror: converted once per sync on
+  // hyprbar.calendarEvents(). Same pattern as the clipboard text mirror: converted once per sync on
   // the main thread, then read race-free from plugin states. Registered before initialize() so the
   // first sync is not missed.
   auto pushCalendar = [this] {

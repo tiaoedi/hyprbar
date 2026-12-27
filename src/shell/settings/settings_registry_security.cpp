@@ -177,7 +177,7 @@ namespace settings::registry {
       auto e = makeEntry(
           SettingsSection::LockScreen, "background", tr("settings.schema.lockscreen.blur-intensity.label"),
           tr("settings.schema.lockscreen.blur-intensity.description"), {"lockscreen", "blur_intensity"},
-          sliderFor(cfg.lockscreen.blurIntensity, noctalia::config::schema::kUnitRange, false), "lock screen blur"
+          sliderFor(cfg.lockscreen.blurIntensity, hyprbar::config::schema::kUnitRange, false), "lock screen blur"
       );
       e.visibleWhen = lockscreenOn;
       entries.push_back(std::move(e));
@@ -186,7 +186,7 @@ namespace settings::registry {
       auto e = makeEntry(
           SettingsSection::LockScreen, "background", tr("settings.schema.lockscreen.tint-intensity.label"),
           tr("settings.schema.lockscreen.tint-intensity.description"), {"lockscreen", "tint_intensity"},
-          sliderFor(cfg.lockscreen.tintIntensity, noctalia::config::schema::kUnitRange, false), "lock screen tint"
+          sliderFor(cfg.lockscreen.tintIntensity, hyprbar::config::schema::kUnitRange, false), "lock screen tint"
       );
       e.visibleWhen = lockscreenOn;
       entries.push_back(std::move(e));
@@ -222,7 +222,7 @@ namespace settings::registry {
           SettingsSection::LockScreen, "transition", tr("settings.schema.lockscreen.transition-duration.label"),
           tr("settings.schema.lockscreen.transition-duration.description"), {"lockscreen", "transition_duration"},
           sliderFor(
-              cfg.lockscreen.transitionDurationMs, noctalia::config::schema::kLockscreenTransitionDurationRange, true
+              cfg.lockscreen.transitionDurationMs, hyprbar::config::schema::kLockscreenTransitionDurationRange, true
           ),
           "lock screen transition animation duration"
       );
@@ -232,7 +232,7 @@ namespace settings::registry {
       auto edgeSmoothness = makeEntry(
           SettingsSection::LockScreen, "transition", tr("settings.schema.lockscreen.edge-smoothness.label"),
           tr("settings.schema.lockscreen.edge-smoothness.description"), {"lockscreen", "edge_smoothness"},
-          sliderFor(cfg.lockscreen.edgeSmoothness, noctalia::config::schema::kUnitRange, false),
+          sliderFor(cfg.lockscreen.edgeSmoothness, hyprbar::config::schema::kUnitRange, false),
           "lock screen transition feathering", true
       );
       edgeSmoothness.visibleWhen = lockscreenOn;

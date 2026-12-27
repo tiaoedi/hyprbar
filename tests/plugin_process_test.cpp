@@ -39,26 +39,26 @@ int main() {
   });
 
   constexpr auto source = R"(
-assert(not noctalia.runAsync(""))
-assert(noctalia.runAsync(
+assert(not hyprbar.runAsync(""))
+assert(hyprbar.runAsync(
   { "printf", "%s", "owner/repo; printf injected" },
   function(_) end,
   5000
 ))
-assert(noctalia.getSetting("shell.offline_mode"))
-assert(noctalia.wallpaperPath("DP-1") == "/tmp/wallpaper.png")
-assert(noctalia.wallpaperPath("missing") == nil)
-assert(type(noctalia.getColor("primary")) == "string")
-assert(string.len(noctalia.getColor("primary")) == 7)
-assert(string.sub(noctalia.getColor("primary"), 1, 1) == "#")
-assert(noctalia.getColor("surface") ~= nil)
-assert(noctalia.getColor("on_surface") ~= nil)
-assert(noctalia.getColor("missing_role") == nil)
-noctalia.setWallpaperMask("DP-1", {
+assert(hyprbar.getSetting("shell.offline_mode"))
+assert(hyprbar.wallpaperPath("DP-1") == "/tmp/wallpaper.png")
+assert(hyprbar.wallpaperPath("missing") == nil)
+assert(type(hyprbar.getColor("primary")) == "string")
+assert(string.len(hyprbar.getColor("primary")) == 7)
+assert(string.sub(hyprbar.getColor("primary"), 1, 1) == "#")
+assert(hyprbar.getColor("surface") ~= nil)
+assert(hyprbar.getColor("on_surface") ~= nil)
+assert(hyprbar.getColor("missing_role") == nil)
+hyprbar.setWallpaperMask("DP-1", {
   path = "/tmp/mask.png",
   wallpaperPath = "/tmp/wallpaper.png",
 })
-noctalia.setWallpaperMask("DP-1", nil)
+hyprbar.setWallpaperMask("DP-1", nil)
 )";
   TEST_CHECK(host.exec("=direct-argv", source));
 
@@ -80,12 +80,12 @@ noctalia.setWallpaperMask("DP-1", nil)
   Palette testPalette = originalPalette;
   testPalette.primary = rgba(1.0F, 0.0F, 0.0F, 1.0F);
   setPalette(testPalette);
-  TEST_CHECK(host.exec("=get-color", "assert(noctalia.getColor('primary') == '#FF0000')\n"));
+  TEST_CHECK(host.exec("=get-color", "assert(hyprbar.getColor('primary') == '#FF0000')\n"));
   setPalette(originalPalette);
   TEST_CHECK(host.exec(
       "=get-color-restored",
-      "assert(noctalia.getColor('primary') ~= '#FF0000')\n"
-      "assert(noctalia.getColor('invalid_role') == nil)\n"
+      "assert(hyprbar.getColor('primary') ~= '#FF0000')\n"
+      "assert(hyprbar.getColor('invalid_role') == nil)\n"
   ));
 
   api.setNightLightState({
@@ -102,7 +102,7 @@ noctalia.setWallpaperMask("DP-1", nil)
   });
   TEST_CHECK(host.exec(
       "=nightlight-state",
-      "local s = noctalia.nightlight.state()\n"
+      "local s = hyprbar.nightlight.state()\n"
       "assert(s.enabled == true and s.force == false and s.active == true)\n"
       "assert(s.transitioning == true and s.phase == 'night')\n"
       "assert(s.currentTemperature == 4200 and s.targetTemperature == 4000)\n"
@@ -113,10 +113,10 @@ noctalia.setWallpaperMask("DP-1", nil)
   bindingContext.beginCall({});
   TEST_CHECK(host.exec(
       "=nightlight-actions",
-      "noctalia.nightlight.setEnabled(false)\n"
-      "noctalia.nightlight.toggle()\n"
-      "noctalia.nightlight.setForce(true)\n"
-      "noctalia.nightlight.toggleForce()\n"
+      "hyprbar.nightlight.setEnabled(false)\n"
+      "hyprbar.nightlight.toggle()\n"
+      "hyprbar.nightlight.setForce(true)\n"
+      "hyprbar.nightlight.toggleForce()\n"
   ));
   TEST_CHECK(bindingContext.sideEffects.size() == 4);
   TEST_CHECK(
@@ -134,10 +134,10 @@ noctalia.setWallpaperMask("DP-1", nil)
   bindingContext.beginCall({});
   TEST_CHECK(host.exec(
       "=nightlight-temperature",
-      "noctalia.nightlight.setTemperature(1000)\n"
-      "noctalia.nightlight.setTemperature(nil)\n"
+      "hyprbar.nightlight.setTemperature(1000)\n"
+      "hyprbar.nightlight.setTemperature(nil)\n"
       "for _, bad in { 999, 10001, 4500.5, 0 / 0, '4500', true } do\n"
-      "  assert(not pcall(noctalia.nightlight.setTemperature, bad))\n"
+      "  assert(not pcall(hyprbar.nightlight.setTemperature, bad))\n"
       "end\n"
   ));
   TEST_CHECK(bindingContext.sideEffects.size() == 2);
@@ -155,7 +155,7 @@ noctalia.setWallpaperMask("DP-1", nil)
   TEST_CHECK(host.exec(
       "=nightlight-watch",
       "watched = nil\n"
-      "nightlightWatchId = noctalia.nightlight.watch(function(state) watched = state end)\n"
+      "nightlightWatchId = hyprbar.nightlight.watch(function(state) watched = state end)\n"
   ));
   TEST_CHECK(
       bindingContext.sideEffects.size() == 1
@@ -168,7 +168,7 @@ noctalia.setWallpaperMask("DP-1", nil)
       "=nightlight-watched", "assert(watched ~= nil and watched.enabled == true and watched.phase == 'night')\n"
   ));
   bindingContext.beginCall({});
-  TEST_CHECK(host.exec("=nightlight-unwatch", "assert(noctalia.nightlight.unwatch(nightlightWatchId) == true)\n"));
+  TEST_CHECK(host.exec("=nightlight-unwatch", "assert(hyprbar.nightlight.unwatch(nightlightWatchId) == true)\n"));
   TEST_CHECK(!host.hasNightLightWatchCallback(watchId));
 
   return 0;

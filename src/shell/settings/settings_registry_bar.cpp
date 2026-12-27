@@ -47,9 +47,9 @@ namespace settings::registry {
             tr("settings.schema.bar.auto-hide-delay.description"), path("auto_hide_delay_ms"),
             StepperSetting{
                 .value = bar.autoHideDelayMs,
-                .minValue = static_cast<int>(noctalia::config::schema::kBarAutoHideDelayMsRange.min.value()),
-                .maxValue = static_cast<int>(noctalia::config::schema::kBarAutoHideDelayMsRange.max.value()),
-                .step = static_cast<int>(noctalia::config::schema::kBarAutoHideDelayMsRange.step.value()),
+                .minValue = static_cast<int>(hyprbar::config::schema::kBarAutoHideDelayMsRange.min.value()),
+                .maxValue = static_cast<int>(hyprbar::config::schema::kBarAutoHideDelayMsRange.max.value()),
+                .step = static_cast<int>(hyprbar::config::schema::kBarAutoHideDelayMsRange.step.value()),
                 .valueSuffix = "ms",
             },
             "autohide delay wait"
@@ -244,7 +244,7 @@ namespace settings::registry {
       entries.push_back(makeEntry(
           section, "widgets", tr("settings.schema.bar.font-scale.label"),
           tr("settings.schema.bar.font-scale.description"), path("font_scale"),
-          sliderFor(bar.fontScale, noctalia::config::schema::kBarFontScaleRange, false), "text zoom size"
+          sliderFor(bar.fontScale, hyprbar::config::schema::kBarFontScaleRange, false), "text zoom size"
       ));
       entries.push_back(makeEntry(
           section, "widgets", tr("settings.schema.bar.widget-spacing.label"),
@@ -330,7 +330,7 @@ namespace settings::registry {
         auto e = makeEntry(
             section, "capsules", tr("settings.schema.bar.capsule-border-width.label"),
             tr("settings.schema.bar.capsule-border-width.description"), path("capsule_border_width"),
-            sliderFor(bar.widgetCapsuleBorderWidth, noctalia::config::schema::kBarCapsuleBorderWidthRange, false),
+            sliderFor(bar.widgetCapsuleBorderWidth, hyprbar::config::schema::kBarCapsuleBorderWidthRange, false),
             "pill outline width", true
         );
         e.visibleWhen = capsuleOn;
@@ -380,11 +380,11 @@ namespace settings::registry {
       }
       // One row per gesture, from the same closed set widget actions use. An unset row shows the
       // built-in default as its placeholder, so "empty" never reads as "does nothing".
-      for (const auto gesture : noctalia::bar::allGestures()) {
-        const std::string key(noctalia::bar::gestureConfigKey(gesture));
+      for (const auto gesture : hyprbar::bar::allGestures()) {
+        const std::string key(hyprbar::bar::gestureConfigKey(gesture));
         const auto configured = bar.deadZone.actions.find(key);
         entries.push_back(makeEntry(
-            section, "dead-zone", tr(noctalia::bar::gestureLabelKey(gesture)),
+            section, "dead-zone", tr(hyprbar::bar::gestureLabelKey(gesture)),
             tr("settings.schema.bar.dead-zone-action.description"),
             std::vector<std::string>{"bar", bar.name, "dead_zone", "actions", key},
             GestureActionSetting{

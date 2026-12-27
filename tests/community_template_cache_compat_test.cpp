@@ -44,7 +44,7 @@ int main() {
   const fs::path cache = root / "state" / "hyprbar" / "community-templates";
   const fs::path templateDir = cache / "example";
   const fs::path templateFile = templateDir / "theme.css";
-  const fs::path legacyMetadata = templateDir / ".noctalia-cache.json";
+  const fs::path legacyMetadata = templateDir / ".hyprbar-cache.json";
   const fs::path currentMetadata = templateDir / ".hyprbar-cache.json";
 
   bool ok = true;
@@ -66,7 +66,7 @@ int main() {
   {
     HttpClient http;
     http.setOfflineMode(true);
-    noctalia::theme::CommunityTemplateService service(http);
+    hyprbar::theme::CommunityTemplateService service(http);
     ThemeConfig::TemplatesConfig config;
     config.enableCommunityTemplates = true;
     config.communityIds = {"example"};

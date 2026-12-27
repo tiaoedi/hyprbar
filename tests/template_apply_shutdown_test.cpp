@@ -23,8 +23,8 @@
 namespace {
 
   using Clock = std::chrono::steady_clock;
-  using noctalia::theme::GeneratedPalette;
-  using noctalia::theme::TemplateApplyService;
+  using hyprbar::theme::GeneratedPalette;
+  using hyprbar::theme::TemplateApplyService;
 
   // Hooks ignore SIGTERM, so any grace exercises the SIGKILL path; keep it short so the test is fast.
   constexpr std::chrono::milliseconds kGrace{250};

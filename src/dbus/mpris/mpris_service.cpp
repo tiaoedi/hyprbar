@@ -739,8 +739,8 @@ void MprisService::refreshPlayers() {
 }
 
 void MprisService::registerIpc(IpcService& ipc) {
-  ipc.bindCycle(noctalia::cli::msg::media, [this](const std::string& args) -> std::string {
-    const auto parts = noctalia::ipc::splitWords(args);
+  ipc.bindCycle(hyprbar::cli::msg::media, [this](const std::string& args) -> std::string {
+    const auto parts = hyprbar::ipc::splitWords(args);
     if (parts.empty() || parts.size() > 2) {
       return "error: media requires an action "
              "<next|previous|toggle|play|pause|stop|next-player|previous-player|volume-up|volume-down|volume-set>\n";
@@ -751,7 +751,7 @@ void MprisService::registerIpc(IpcService& ipc) {
       if (parts.size() != 2) {
         return "error: media volume-set requires <value>\n";
       }
-      const auto amount = noctalia::ipc::parseNormalizedOrPercent(parts[1]);
+      const auto amount = hyprbar::ipc::parseNormalizedOrPercent(parts[1]);
       if (!amount.has_value()) {
         return kMediaVolumeValueError;
       }
@@ -759,7 +759,7 @@ void MprisService::registerIpc(IpcService& ipc) {
     }
     if (action == "volume-up" || action == "volume-down") {
       const auto step = parts.size() == 1 ? std::optional<float>(kMediaVolumeStepDefault)
-                                          : noctalia::ipc::parseNormalizedOrPercent(parts[1]);
+                                          : hyprbar::ipc::parseNormalizedOrPercent(parts[1]);
       if (!step.has_value()) {
         return kMediaVolumeStepError;
       }

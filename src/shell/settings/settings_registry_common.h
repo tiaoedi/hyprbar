@@ -29,7 +29,7 @@ namespace settings::registry {
   // one source. `integerValue` (write as int64) stays explicit: it is a UI/write
   // choice, not implied by the range's numeric type (e.g. transition_duration).
   template <typename V, typename T>
-  SliderSetting sliderFor(V value, const noctalia::config::schema::Range<T>& range, bool integerValue) {
+  SliderSetting sliderFor(V value, const hyprbar::config::schema::Range<T>& range, bool integerValue) {
     return SliderSetting{
         static_cast<double>(value), static_cast<double>(range.min.value()), static_cast<double>(range.max.value()),
         static_cast<double>(range.step.value()), integerValue
@@ -69,7 +69,7 @@ namespace settings::registry {
   SelectSetting autoHideModeSelect(std::string_view mode, std::vector<std::string> smartPath);
   // What the dead zone does for a gesture nobody has bound, shown as the row's placeholder so an
   // empty field never reads as "does nothing".
-  std::string deadZoneDefault(noctalia::bar::Gesture gesture);
+  std::string deadZoneDefault(hyprbar::bar::Gesture gesture);
 
   ColorSpecPickerSetting
   colorSpecPicker(const std::optional<ColorSpec>& selected, bool allowNone, std::string noneLabel = {});

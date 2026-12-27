@@ -78,7 +78,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Panels, "effects", tr("settings.schema.panels.border-width.label"),
         tr("settings.schema.panels.border-width.description"), {"shell", "panel", "border_width"},
-        sliderFor(cfg.shell.panel.borderWidth, noctalia::config::schema::kPanelBorderWidthRange, false),
+        sliderFor(cfg.shell.panel.borderWidth, hyprbar::config::schema::kPanelBorderWidthRange, false),
         "outline border width thickness"
     ));
     entries.push_back(makeEntry(
@@ -175,8 +175,7 @@ namespace settings::registry {
         &ShellConfig::PanelConfig::controlCenterPlacement, &ShellConfig::PanelConfig::controlCenterPosition
     ));
     {
-      SliderSetting width =
-          sliderFor(cfg.controlCenter.width, noctalia::config::schema::kControlCenterWidthRange, true);
+      SliderSetting width = sliderFor(cfg.controlCenter.width, hyprbar::config::schema::kControlCenterWidthRange, true);
       width.valueSuffix = "px";
       entries.push_back(makeEntry(
           SettingsSection::ControlCenter, "layout", tr("settings.schema.panels.control-center-width.label"),

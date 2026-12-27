@@ -123,9 +123,9 @@ namespace settings::registry {
           {"shell", "clipboard_history_max_entries"},
           StepperSetting{
               .value = cfg.shell.clipboardHistoryMaxEntries,
-              .minValue = static_cast<int>(noctalia::config::schema::kClipboardHistoryMaxEntriesRange.min.value()),
-              .maxValue = static_cast<int>(noctalia::config::schema::kClipboardHistoryMaxEntriesRange.max.value()),
-              .step = static_cast<int>(noctalia::config::schema::kClipboardHistoryMaxEntriesRange.step.value())
+              .minValue = static_cast<int>(hyprbar::config::schema::kClipboardHistoryMaxEntriesRange.min.value()),
+              .maxValue = static_cast<int>(hyprbar::config::schema::kClipboardHistoryMaxEntriesRange.max.value()),
+              .step = static_cast<int>(hyprbar::config::schema::kClipboardHistoryMaxEntriesRange.step.value())
           },
           "clipboard history limit entries"
       );
@@ -204,7 +204,7 @@ namespace settings::registry {
         tr("settings.schema.shell.screenshot-region-border-width.description"),
         {"shell", "screenshot", "region_border_width"},
         sliderFor(
-            cfg.shell.screenshot.regionBorderWidth, noctalia::config::schema::kScreenshotRegionBorderWidthRange, false
+            cfg.shell.screenshot.regionBorderWidth, hyprbar::config::schema::kScreenshotRegionBorderWidthRange, false
         ),
         "screenshot region border outline width stroke"
     ));
@@ -213,7 +213,7 @@ namespace settings::registry {
         tr("settings.schema.shell.screenshot-region-dim-opacity.label"),
         tr("settings.schema.shell.screenshot-region-dim-opacity.description"),
         {"shell", "screenshot", "region_dim_opacity"},
-        sliderFor(cfg.shell.screenshot.regionDimOpacity, noctalia::config::schema::kUnitRange, false),
+        sliderFor(cfg.shell.screenshot.regionDimOpacity, hyprbar::config::schema::kUnitRange, false),
         "screenshot region dim opacity darkness overlay"
     ));
     entries.push_back(makeEntry(
@@ -310,7 +310,7 @@ namespace settings::registry {
       auto e = makeEntry(
           SettingsSection::Screenshot, "screenshot-output", tr("settings.schema.shell.screenshot-quality.label"),
           tr("settings.schema.shell.screenshot-quality.description"), {"shell", "screenshot", "quality"},
-          sliderFor(cfg.shell.screenshot.quality, noctalia::config::schema::kScreenshotQualityRange, true),
+          sliderFor(cfg.shell.screenshot.quality, hyprbar::config::schema::kScreenshotQualityRange, true),
           "screenshot capture save file quality compression lossless jpeg webp jxl"
       );
       e.visibleWhen = [](const Config& c) { return c.shell.screenshot.format != ScreenshotFormat::Png; };

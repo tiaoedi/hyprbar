@@ -32,11 +32,11 @@ namespace {
 
 } // namespace
 
-const noctalia::bar::WidgetDefinition<WorkspacesWidget::Options>& workspacesWidgetDefinition() {
-  using noctalia::bar::field;
+const hyprbar::bar::WidgetDefinition<WorkspacesWidget::Options>& workspacesWidgetDefinition() {
+  using hyprbar::bar::field;
   using Options = WorkspacesWidget::Options;
 
-  static const noctalia::bar::WidgetDefinition<Options> definition{
+  static const hyprbar::bar::WidgetDefinition<Options> definition{
       .type = "workspaces",
       .fields =
           {

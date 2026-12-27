@@ -88,7 +88,10 @@ std::vector<BatteryHookState::Event> BatteryHookState::update(const UPowerState&
   if (m_lastPercent.has_value() && *m_lastPercent != percent) {
     events.push_back(
         {HookKind::BatteryPercentageChanged,
-         {{"NOCTALIA_BATTERY_STATE", std::string(batteryStateHookValue(state.state))},
+         {{"HYPRBAR_BATTERY_STATE", std::string(batteryStateHookValue(state.state))},
+          {"HYPRBAR_BATTERY_PERCENT", std::to_string(percent)},
+          // Legacy aliases for pre-rebrand hook scripts.
+          {"NOCTALIA_BATTERY_STATE", std::string(batteryStateHookValue(state.state))},
           {"NOCTALIA_BATTERY_PERCENT", std::to_string(percent)}}}
     );
   }

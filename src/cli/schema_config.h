@@ -5,7 +5,7 @@
 #include <array>
 #include <string_view>
 
-namespace noctalia::cli {
+namespace hyprbar::cli {
 
   inline constexpr std::array kConfigValidatePositionals{
       Positional{"path", "Config file or directory; defaults to the active config", {}, false, false, false},
@@ -78,7 +78,7 @@ namespace noctalia::cli {
       false,
   };
 
-  inline constexpr std::array kConfigImportNoctaliaFlags{
+  inline constexpr std::array kConfigImportHyprbarFlags{
       Flag{"--config-dir", {}, "<dir>", "Legacy configuration source directory", {}, {}, false, false},
       Flag{"--state-dir", {}, "<dir>", "Legacy state source directory", {}, {}, false, false},
       Flag{"--data-dir", {}, "<dir>", "Legacy data source directory", {}, {}, false, false},
@@ -104,8 +104,8 @@ namespace noctalia::cli {
           false
       },
   };
-  inline constexpr Command kConfigImportNoctaliaCmd{
-      "import-noctalia",
+  inline constexpr Command kConfigImportLegacyCmd{
+      "import-legacy",
       "Import existing configuration",
       "Previews the files to import by default. Pass --apply to write them. Existing target files are never "
       "overwritten.\n"
@@ -115,7 +115,7 @@ namespace noctalia::cli {
       "--include flags are passed. Imported plugin settings may activate remote plugins on startup; review the files "
       "before launching Hyprbar.",
       {},
-      kConfigImportNoctaliaFlags,
+      kConfigImportHyprbarFlags,
       {},
       {},
       false,
@@ -142,10 +142,10 @@ namespace noctalia::cli {
   };
 
   inline constexpr std::array kConfigSubcommands{
-      kConfigExportCmd, kConfigImportNoctaliaCmd, kConfigReplayReportCmd, kConfigSettingsCountCmd, kConfigValidateCmd,
+      kConfigExportCmd, kConfigImportLegacyCmd, kConfigReplayReportCmd, kConfigSettingsCountCmd, kConfigValidateCmd,
   };
   inline constexpr Command kConfigCmd{
       "config", "Validate, export, and import configuration", {}, {}, {}, {}, kConfigSubcommands, false,
   };
 
-} // namespace noctalia::cli
+} // namespace hyprbar::cli

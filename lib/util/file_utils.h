@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/application_identity.h"
+#include "util/sys_utils.h"
 
 #include <algorithm>
 #include <array>
@@ -385,7 +386,7 @@ namespace FileUtils {
   inline std::string applicationXdgDir(std::string_view overrideSuffix, const char* xdgVar, const char* homeFallback) {
     const ApplicationIdentity& identity = applicationIdentity();
     const std::string overrideVar = applicationEnvVar(overrideSuffix);
-    const char* overrideHome = std::getenv(overrideVar.c_str());
+    const char* overrideHome = SysUtils::getenvCompat(overrideVar.c_str());
     if (overrideHome != nullptr && overrideHome[0] != '\0') {
       return std::string(overrideHome) + "/" + identity.name;
     }

@@ -9,7 +9,7 @@
 #include <string>
 #include <string_view>
 
-namespace noctalia::theme {
+namespace hyprbar::theme {
 
   // Palette JSON (community, custom, and `hyprbar theme --theme-json` files) states its format in a top-level
   // integer "version"; a file without one is version 1. Version 2 names every key after the color role it feeds
@@ -34,4 +34,4 @@ namespace noctalia::theme {
   // Loads a community or custom palette file. Missing colors read as transparent black, as before.
   std::optional<ParsedPaletteFile> parsePaletteFile(const std::filesystem::path& path);
 
-} // namespace noctalia::theme
+} // namespace hyprbar::theme

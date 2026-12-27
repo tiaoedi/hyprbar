@@ -5,7 +5,7 @@
 #include <utility>
 #include <vector>
 
-namespace noctalia::cli {
+namespace hyprbar::cli {
 
   namespace {
 
@@ -226,4 +226,4 @@ namespace noctalia::cli {
     return output;
   }
 
-} // namespace noctalia::cli
+} // namespace hyprbar::cli

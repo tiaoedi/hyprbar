@@ -15,7 +15,7 @@
 
 namespace {
 
-  namespace cpu_stat = noctalia::system::cpu_stat;
+  namespace cpu_stat = hyprbar::system::cpu_stat;
   using cpu_stat::Totals;
 
   std::filesystem::path makeTempDir() {

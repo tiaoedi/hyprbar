@@ -2,7 +2,7 @@
 
 #include "hyprbar_git_revision.h"
 
-namespace noctalia::build_info {
+namespace hyprbar::build_info {
 
   std::string_view version() noexcept { return HYPRBAR_VERSION; }
 
@@ -22,4 +22,4 @@ namespace noctalia::build_info {
     return label;
   }
 
-} // namespace noctalia::build_info
+} // namespace hyprbar::build_info

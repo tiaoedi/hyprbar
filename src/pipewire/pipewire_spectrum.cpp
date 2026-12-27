@@ -2,6 +2,7 @@
 
 #include "core/log.h"
 #include "pipewire/pipewire_service.h"
+#include "util/sys_utils.h"
 
 #include <algorithm>
 #include <array>
@@ -353,7 +354,7 @@ void PipeWireSpectrum::Stream::handleProcess() {
 }
 
 PipeWireSpectrum::PipeWireSpectrum(PipeWireService& service) : m_service(service) {
-  m_diagEnabled = std::getenv("NOCTALIA_SPECTRUM_DEBUG") != nullptr;
+  m_diagEnabled = SysUtils::getenvCompat("HYPRBAR_SPECTRUM_DEBUG") != nullptr;
   initProcessing();
 }
 

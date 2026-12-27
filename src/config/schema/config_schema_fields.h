@@ -15,7 +15,7 @@
 #include <string_view>
 #include <vector>
 
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   // Concrete ColorSpec stored as a config string; always emitted. A present
   // non-string value is a hard error (mirrors colorStringValue).
@@ -283,4 +283,4 @@ namespace noctalia::config::schema {
     );
   }
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

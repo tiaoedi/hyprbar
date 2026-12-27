@@ -12,7 +12,7 @@
 
 namespace {
 
-  using noctalia::theme::parsePaletteFile;
+  using hyprbar::theme::parsePaletteFile;
 
   class TempDir {
   public:
@@ -90,7 +90,7 @@ namespace {
     };
   }
 
-  void checkSharedColors(const noctalia::theme::FixedPaletteMode& mode) {
+  void checkSharedColors(const hyprbar::theme::FixedPaletteMode& mode) {
     TEST_CHECK(mode.palette.primary == hex("#010101"));
     TEST_CHECK(mode.palette.onPrimary == hex("#020202"));
     TEST_CHECK(mode.palette.onSurfaceVariant == hex("#0b0b0b"));
