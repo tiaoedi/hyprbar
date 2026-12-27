@@ -299,7 +299,7 @@ Common failures:
 1. In Settings, choose **Google** and press **Save and Connect**. For manual TOML, add a table with `type = "google"`, enable the calendar, then edit the account in **Settings → Calendar → Accounts** and press **Save and Connect**.
 2. Approve Google's consent screen in the browser tab; the tab confirms completion.
 
-Tokens come from the Hyprbar OAuth broker (`api.noctalia.dev`), so you need no Google Cloud project or client secret. Access is `calendar.readonly`.
+Tokens come from the Hyprbar OAuth broker (`api.hyprbar.dev`), so you need no Google Cloud project or client secret. Access is `calendar.readonly`.
 
 :::note
 The account id is the last segment of the table name: `[calendar.account.work_google]` has id `work_google`. It must **not** be your Google email; the Google account is chosen during browser authorization.

@@ -68,10 +68,7 @@ CPP_STRING = re.compile(
 CPP_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
 
 
-FORK_ORIGIN_DESCRIPTIONS = {
-    "CREDITS.md": "Hyprbar is an independent fork based on the Noctalia v5.8.0 source project",
-    "UPSTREAM.md": "O Hyprbar é um fork independente do Noctalia",
-}
+FORK_ORIGIN_DESCRIPTIONS = {}
 
 
 def documentation_prose(text: str) -> str:

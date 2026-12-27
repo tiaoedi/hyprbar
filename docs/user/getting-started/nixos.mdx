@@ -388,8 +388,8 @@ You can add the cache either to your flake, nixos configuration, or `/etc/nix/ni
   <TabItem label="configuration.nix">
     ```nix
     nix.settings = {
-      extra-substituters = [ "https://noctalia.cachix.org" ];
-      extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+      extra-substituters = [ "https://hyprbar.cachix.org" ];
+      extra-trusted-public-keys = [ "hyprbar.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
     };
     ```
   </TabItem>
@@ -397,16 +397,16 @@ You can add the cache either to your flake, nixos configuration, or `/etc/nix/ni
   <TabItem label="flake.nix">
     ```nix
     nixConfig = {
-      extra-substituters = [ "https://noctalia.cachix.org" ];
-      extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+      extra-substituters = [ "https://hyprbar.cachix.org" ];
+      extra-trusted-public-keys = [ "hyprbar.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
     };
     ```
   </TabItem>
 
   <TabItem label="nix.conf">
     ```properties
-    extra-substituters = https://noctalia.cachix.org
-    extra-trusted-public-keys = noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
+    extra-substituters = https://hyprbar.cachix.org
+    extra-trusted-public-keys = hyprbar.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
     ```
   </TabItem>
 </Tabs>

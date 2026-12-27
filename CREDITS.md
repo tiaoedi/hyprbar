@@ -1,6 +1,6 @@
 # Credits
 
-Hyprbar is an independent fork based on the Noctalia v5.8.0 source project, commit [`102ad37c506cfa11607b041bb1f32e9c1cac1b36`](https://github.com/noctalia-dev/noctalia/commit/102ad37c506cfa11607b041bb1f32e9c1cac1b36). Upstream source and contributor credits are preserved below; see `LICENSE` for the upstream license.
+Hyprbar is an independent Wayland desktop shell. Source and contributor credits are preserved below; see `LICENSE` for the license terms.
 
 ## Hyprbar design & branding
 
