@@ -61,7 +61,7 @@
 namespace {
 
   constexpr Logger kLog("screenshot");
-  constexpr const char* kScreenshotPathEnv = "NOCTALIA_SCREENSHOT_PATH";
+  constexpr const char* kScreenshotPathEnv = "HYPRBAR_SCREENSHOT_PATH";
   constexpr const char* kStateOwner = "screenshot";
   constexpr const char* kLastRegionKey = "last_region";
   constexpr const char* kAnnotateStateOwner = "annotate";
@@ -127,7 +127,7 @@ namespace {
     std::int32_t value = 0;
     const auto* end = text.data() + text.size();
     const auto result = std::from_chars(text.data(), end, value);
-    const auto& range = noctalia::config::schema::kScreenshotQualityRange;
+    const auto& range = hyprbar::config::schema::kScreenshotQualityRange;
     if (result.ec != std::errc{} || result.ptr != end || value < *range.min || value > *range.max) {
       return std::nullopt;
     }
@@ -345,7 +345,11 @@ namespace {
         attachStdioToDevNull();
         if (screenshotPathString.empty()) {
           ::unsetenv(kScreenshotPathEnv);
-        } else if (::setenv(kScreenshotPathEnv, screenshotPathString.c_str(), 1) != 0) {
+          ::unsetenv("NOCTALIA_SCREENSHOT_PATH");
+        } else if (
+            ::setenv(kScreenshotPathEnv, screenshotPathString.c_str(), 1) != 0
+            || ::setenv("NOCTALIA_SCREENSHOT_PATH", screenshotPathString.c_str(), 1) != 0
+        ) {
           ::_exit(126);
         }
         // Restore default SIGPIPE handling for the spawned command.
@@ -758,7 +762,7 @@ namespace {
 } // namespace
 
 std::expected<ScreenshotIpcRequest, std::string> parseScreenshotIpcRequest(
-    const noctalia::cli::Command& command, std::string_view args, ScreenshotService::OutputOptions base,
+    const hyprbar::cli::Command& command, std::string_view args, ScreenshotService::OutputOptions base,
     std::optional<std::string_view> callerCwd
 ) {
   auto tokens = StringUtils::splitShellWords(args);
@@ -771,12 +775,12 @@ std::expected<ScreenshotIpcRequest, std::string> parseScreenshotIpcRequest(
   for (std::string& token : *tokens) {
     pointers.push_back(token.data());
   }
-  const auto parsed = noctalia::cli::parseArgs(command, pointers);
+  const auto parsed = hyprbar::cli::parseArgs(command, pointers);
   if (!parsed) {
     return std::unexpected(parsed.error() + "\n");
   }
   if (parsed->helpRequested) {
-    return std::unexpected(noctalia::cli::renderHelp(command, "hyprbar msg " + std::string(command.name)));
+    return std::unexpected(hyprbar::cli::renderHelp(command, "hyprbar msg " + std::string(command.name)));
   }
 
   for (const ScreenshotBoolFlag& flag : kScreenshotBoolFlags) {
@@ -944,9 +948,9 @@ ScreenshotService::OutputOptions ScreenshotService::outputOptionsFromConfig(cons
 }
 
 void ScreenshotService::registerIpc(IpcService& ipc, const ConfigService& configService) {
-  ipc.bind(noctalia::cli::msg::screenshotRegion, [this, &ipc, &configService](const std::string& args) -> std::string {
+  ipc.bind(hyprbar::cli::msg::screenshotRegion, [this, &ipc, &configService](const std::string& args) -> std::string {
     auto request = parseScreenshotIpcRequest(
-        noctalia::cli::msg::screenshotRegion, args, outputOptionsFromConfig(configService.config()), callerCwdOf(ipc)
+        hyprbar::cli::msg::screenshotRegion, args, outputOptionsFromConfig(configService.config()), callerCwdOf(ipc)
     );
     if (!request) {
       return request.error();
@@ -966,9 +970,9 @@ void ScreenshotService::registerIpc(IpcService& ipc, const ConfigService& config
   });
 
   ipc.bind(
-      noctalia::cli::msg::screenshotFullscreen, [this, &ipc, &configService](const std::string& args) -> std::string {
+      hyprbar::cli::msg::screenshotFullscreen, [this, &ipc, &configService](const std::string& args) -> std::string {
         auto request = parseScreenshotIpcRequest(
-            noctalia::cli::msg::screenshotFullscreen, args, outputOptionsFromConfig(configService.config()),
+            hyprbar::cli::msg::screenshotFullscreen, args, outputOptionsFromConfig(configService.config()),
             callerCwdOf(ipc)
         );
         if (!request) {
@@ -1013,33 +1017,30 @@ void ScreenshotService::registerIpc(IpcService& ipc, const ConfigService& config
       }
   );
 
-  ipc.bind(
-      noctalia::cli::msg::screenshotAnnotate, [this, &ipc, &configService](const std::string& args) -> std::string {
-        auto request = parseScreenshotIpcRequest(
-            noctalia::cli::msg::screenshotAnnotate, args, outputOptionsFromConfig(configService.config()),
-            callerCwdOf(ipc)
-        );
-        if (!request) {
-          return request.error();
-        }
-        if (!available()) {
-          return "error: screen capture is not available on this compositor\n";
-        }
-        if (overlayBusy()) {
-          return "error: a screenshot overlay is already active\n";
-        }
-        auto* renderContext = PanelManager::instance().renderContext();
-        if (renderContext == nullptr) {
-          return "error: render context unavailable\n";
-        }
-        beginAnnotation(*renderContext, request->options, true);
-        return "ok\n";
-      }
-  );
-
-  ipc.bind(noctalia::cli::msg::screenshotWindow, [this, &ipc, &configService](const std::string& args) -> std::string {
+  ipc.bind(hyprbar::cli::msg::screenshotAnnotate, [this, &ipc, &configService](const std::string& args) -> std::string {
     auto request = parseScreenshotIpcRequest(
-        noctalia::cli::msg::screenshotWindow, args, outputOptionsFromConfig(configService.config()), callerCwdOf(ipc)
+        hyprbar::cli::msg::screenshotAnnotate, args, outputOptionsFromConfig(configService.config()), callerCwdOf(ipc)
+    );
+    if (!request) {
+      return request.error();
+    }
+    if (!available()) {
+      return "error: screen capture is not available on this compositor\n";
+    }
+    if (overlayBusy()) {
+      return "error: a screenshot overlay is already active\n";
+    }
+    auto* renderContext = PanelManager::instance().renderContext();
+    if (renderContext == nullptr) {
+      return "error: render context unavailable\n";
+    }
+    beginAnnotation(*renderContext, request->options, true);
+    return "ok\n";
+  });
+
+  ipc.bind(hyprbar::cli::msg::screenshotWindow, [this, &ipc, &configService](const std::string& args) -> std::string {
+    auto request = parseScreenshotIpcRequest(
+        hyprbar::cli::msg::screenshotWindow, args, outputOptionsFromConfig(configService.config()), callerCwdOf(ipc)
     );
     if (!request) {
       return request.error();
@@ -1068,9 +1069,9 @@ void ScreenshotService::registerIpc(IpcService& ipc, const ConfigService& config
 
   // The live annotator draws over running apps, so it opens without screencopy;
   // only its Freeze action needs capture support. With a path it edits that image instead.
-  ipc.bind(noctalia::cli::msg::annotate, [this, &ipc, &configService](const std::string& args) -> std::string {
+  ipc.bind(hyprbar::cli::msg::annotate, [this, &ipc, &configService](const std::string& args) -> std::string {
     auto request = parseScreenshotIpcRequest(
-        noctalia::cli::msg::annotate, args, outputOptionsFromConfig(configService.config()), callerCwdOf(ipc)
+        hyprbar::cli::msg::annotate, args, outputOptionsFromConfig(configService.config()), callerCwdOf(ipc)
     );
     if (!request) {
       return request.error();
@@ -1095,8 +1096,8 @@ void ScreenshotService::registerIpc(IpcService& ipc, const ConfigService& config
     return "ok\n";
   });
 
-  ipc.bind(noctalia::cli::msg::colorPick, [this](const std::string& args) -> std::string {
-    if (!noctalia::ipc::splitWords(args).empty()) {
+  ipc.bind(hyprbar::cli::msg::colorPick, [this](const std::string& args) -> std::string {
+    if (!hyprbar::ipc::splitWords(args).empty()) {
       return "error: color-pick takes no arguments\n";
     }
     if (!available()) {
@@ -2521,7 +2522,7 @@ void ScreenshotService::notifySaved(
                   deleteSavedScreenshot(path, clipboardCopy);
                 }
               },
-          .icon = std::string("noctalia-glyph:screenshot"),
+          .icon = std::string("hyprbar-glyph:screenshot"),
           .actionIcons = true,
           .preview = std::move(preview),
       }

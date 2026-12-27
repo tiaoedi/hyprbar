@@ -70,7 +70,7 @@ namespace {
     }
     const std::string migratedText = readFile(settingsPath);
     const toml::table migrated = toml::parse(migratedText);
-    TEST_CHECK(migrated["config_version"].value<std::int64_t>() == noctalia::config::currentConfigVersion());
+    TEST_CHECK(migrated["config_version"].value<std::int64_t>() == hyprbar::config::currentConfigVersion());
     TEST_CHECK(migrated["shell"]["circular_avatar"].value<bool>() == false);
     TEST_CHECK(!migrated["control_center"]["circular_avatar"]);
     TEST_CHECK(migrated["control_center"]["show_avatar_border"].value<bool>() == false);

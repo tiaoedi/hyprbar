@@ -938,10 +938,10 @@
       "greeter-sync": "Karşılama Ekranı",
       "greeter-sync-pending": "Görünüm karşılama ekranıyla eşitleniyor. Yönetici istemi görünürse onayla; parolasız yetkilendirme sistem ilkesini izler.",
       "greeter-sync-pending-console": "Görünüm karşılama ekranıyla eşitleniyor. Yetkilendirme gerekirse Hyprbar'da, bir TTY'de veya bir konsolda polkit istemini onayla.",
-      "greeter-sync-pending-manual": "Dosyalar kimlik doğrulamalı eski eşitleme için hazırlandı. Özel bir yol kullanıyorsan NOCTALIA_GREETER_STATE_DIR değişkenini koruyarak bir terminalde konumsal uygulama yardımcısını çalıştır veya shell.greeter_sync.privilege_command ayarını yapılandırıp tekrar eşitle.",
+      "greeter-sync-pending-manual": "Dosyalar kimlik doğrulamalı eski eşitleme için hazırlandı. Özel bir yol kullanıyorsan HYPRBAR_GREETER_STATE_DIR değişkenini koruyarak bir terminalde konumsal uygulama yardımcısını çalıştır veya shell.greeter_sync.privilege_command ayarını yapılandırıp tekrar eşitle.",
       "greeter-sync-success": "Görünüm senkronize edildi. Değişiklikler bir sonraki giriş ekranında uygulanacak.",
       "greeter-sync-timeout": "Karşılama ekranı eşitlemesi hâlâ yetkilendirme bekliyor. Bir polkit istemi için TTY veya konsolu kontrol et, Güvenlik ayarlarında polkit aracısını etkinleştir veya pkexec komutunu elle çalıştır.",
-      "greeter-sync-timeout-manual": "Kimlik doğrulamalı eski eşitleme hâlâ yönetici onayı gerektiriyor. Bir terminalde konumsal uygulama yardımcısını çalıştır ve özel bir yol kullanıyorsan NOCTALIA_GREETER_STATE_DIR değişkenini koru.",
+      "greeter-sync-timeout-manual": "Kimlik doğrulamalı eski eşitleme hâlâ yönetici onayı gerektiriyor. Bir terminalde konumsal uygulama yardımcısını çalıştır ve özel bir yol kullanıyorsan HYPRBAR_GREETER_STATE_DIR değişkenini koru.",
       "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Bu kısayol, değiştirici olmadan yalnızca tek bir tuş kabul eder.",
       "keybind-invalid-printable": "Yazdırılabilir tuşlar (harfler, sayılar, semboller) Ctrl veya Alt gibi bir değiştirici tuş gerektirir.",
@@ -1301,7 +1301,7 @@
       "support-report": "Destek raporu kaydedilemedi.",
       "sync-greeter": "Görünüm, Karşılama Ekranı ile senkronize edilemedi.",
       "sync-greeter-timeout": "Karşılama ekranı eşitlemesi hâlâ yetkilendirme bekliyor. Bir polkit istemi için TTY veya konsolu kontrol et, Güvenlik ayarlarında polkit aracısını etkinleştir veya pkexec komutunu elle çalıştır.",
-      "sync-greeter-timeout-manual": "Kimlik doğrulamalı eski eşitleme hâlâ yönetici onayı gerektiriyor. Bir terminalde konumsal uygulama yardımcısını çalıştır ve özel bir yol kullanıyorsan NOCTALIA_GREETER_STATE_DIR değişkenini koru.",
+      "sync-greeter-timeout-manual": "Kimlik doğrulamalı eski eşitleme hâlâ yönetici onayı gerektiriyor. Bir terminalde konumsal uygulama yardımcısını çalıştır ve özel bir yol kullanıyorsan HYPRBAR_GREETER_STATE_DIR değişkenini koru.",
       "widget": {
         "rename": "İsimlendirilmiş araç yeniden adlandırılamadı."
       },
@@ -2285,7 +2285,7 @@
             "label": "Tema Modu Değiştiğinde"
           },
           "wallpaper-changed": {
-            "description": "Duvar kağıdı değiştiğinde çalıştırılacak komut; ortam değişkeni olarak NOCTALIA_WALLPAPER_PATH ve NOCTALIA_WALLPAPER_CONNECTOR sağlar",
+            "description": "Duvar kağıdı değiştiğinde çalıştırılacak komut; ortam değişkeni olarak HYPRBAR_WALLPAPER_PATH ve HYPRBAR_WALLPAPER_CONNECTOR sağlar",
             "label": "Duvar Kağıdı Değiştiğinde"
           },
           "wifi-disabled": {

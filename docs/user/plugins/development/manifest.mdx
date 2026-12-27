@@ -126,19 +126,19 @@ keyboard = "exclusive"
 
 Invalid values fail with `layer entry '<id>': <message>`, for example `layer must be "background", "bottom", "top", or "overlay"` or `exclusive_zone must be "auto" or an integer >= -1`.
 
-The surface namespace is fixed to `hyprbar-plugin:<author>/<plugin>:<entry>`, so compositor layer rules can match it; it is not configurable. Values changed at runtime with [`noctalia.layer.configure`](/hyprbar/plugins/development/runtime-api/#layers) persist until the plugin reloads (a settings change or update), then return to the manifest values.
+The surface namespace is fixed to `hyprbar-plugin:<author>/<plugin>:<entry>`, so compositor layer rules can match it; it is not configurable. Values changed at runtime with [`hyprbar.layer.configure`](/hyprbar/plugins/development/runtime-api/#layers) persist until the plugin reloads (a settings change or update), then return to the manifest values.
 
 Layers do not support entry-level settings (`[[layer.setting]]`); use plugin-level `[[setting]]` instead.
 
 ## Settings schema
 
-A setting becomes a typed control in the settings GUI and is read back via `noctalia.getConfig(key)`. Only declared keys resolve - reading an undeclared key logs a loud warning and returns `nil` (no silent fallbacks).
+A setting becomes a typed control in the settings GUI and is read back via `hyprbar.getConfig(key)`. Only declared keys resolve - reading an undeclared key logs a loud warning and returns `nil` (no silent fallbacks).
 
 Settings come in two scopes:
 
 - **Plugin-level** - a `[[setting]]` block at the **manifest root**. One shared set for the whole plugin, edited under **Settings → Plugins** (the gear on the plugin's row), and seeded into **every** entry - widget, shortcut, panel, and service. Use this for configuration the service or panel needs.
 - **Widget entry settings** - a `[[<entry>.setting]]` block under a `[[widget]]`. These are edited with the bar widget's own settings. Use this for widget presentation tweaks; they are not a second enabled plugin instance.
-- **Panel entry settings** - a `[[panel.setting]]` block under a `[[panel]]`. These also appear in **Settings → Plugins** (the gear on the plugin row) and are read with `noctalia.getConfig(key)` in the panel script.
+- **Panel entry settings** - a `[[panel.setting]]` block under a `[[panel]]`. These also appear in **Settings → Plugins** (the gear on the plugin row) and are read with `hyprbar.getConfig(key)` in the panel script.
 
 When both declare the same key, the widget entry value wins for that widget. Both scopes use the same field schema:
 
@@ -184,7 +184,7 @@ The manifest only declares an entry's settings schema. Named widget instances, t
 
 Set `secret = true` <PluginApiBadge feature="secret-setting" /> on a `string`, `string_list`, or `string_map` setting that holds an API key, token, or password. `hyprbar config export --credentials omit` then leaves the value out of the exported config and `--credentials blank` empties it, so users can publish their config without the credential. Any other type with `secret = true` fails the manifest.
 
-`string_map` requires <PluginApiBadge feature="string-map-setting" />. It stores string keys associated with string values and is returned from `noctalia.getConfig()` as an associative Luau table. Its default is a TOML table:
+`string_map` requires <PluginApiBadge feature="string-map-setting" />. It stores string keys associated with string values and is returned from `hyprbar.getConfig()` as an associative Luau table. Its default is a TOML table:
 
 ```toml
 plugin_api = 6

@@ -9,7 +9,7 @@
 #include <string>
 #include <string_view>
 
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   namespace {
     const Schema<ShortcutConfig>& shortcutSchema() {
@@ -235,4 +235,4 @@ namespace noctalia::config::schema {
     return s;
   }
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

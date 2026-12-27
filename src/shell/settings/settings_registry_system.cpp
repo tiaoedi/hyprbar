@@ -25,7 +25,7 @@ namespace settings::registry {
         entries.push_back(makeEntry(
             SettingsSection::System, "battery", tr("settings.schema.system.battery-warning-threshold.label"),
             tr("settings.schema.system.battery-warning-threshold.description"), {"battery", "warning_threshold"},
-            sliderFor(cfg.battery.warningThreshold, noctalia::config::schema::kBatteryWarningThresholdRange, true),
+            sliderFor(cfg.battery.warningThreshold, hyprbar::config::schema::kBatteryWarningThresholdRange, true),
             "battery low warning threshold notification"
         ));
       }
@@ -106,7 +106,7 @@ namespace settings::registry {
 
       // One dual-thumb range row per metric: low thumb = activity threshold, high thumb = critical.
       auto addThresholdPair = [&](std::string_view baseKey, std::string_view statLabelKey, double activityValue,
-                                  double criticalValue, noctalia::sysmon::ThresholdProfile profile, bool integerValue,
+                                  double criticalValue, hyprbar::sysmon::ThresholdProfile profile, bool integerValue,
                                   std::string valueSuffix) {
         const std::vector<std::string> activityPath = {
             "system", "monitor", std::string(baseKey) + "_activity_threshold"
@@ -136,64 +136,64 @@ namespace settings::registry {
         entries.push_back(std::move(entry));
       };
 
-      using noctalia::sysmon::Stat;
+      using hyprbar::sysmon::Stat;
       addThresholdPair(
           "cpu_usage", "settings.schema.services.system-monitor.stats.cpu-usage", mon.cpuUsageActivityThreshold,
-          mon.cpuUsageCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::CpuUsage), true, "%"
+          mon.cpuUsageCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::CpuUsage), true, "%"
       );
       addThresholdPair(
           "cpu_temp", "settings.schema.services.system-monitor.stats.cpu-temp", mon.cpuTempActivityThreshold,
-          mon.cpuTempCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::CpuTemp), true, "°C"
+          mon.cpuTempCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::CpuTemp), true, "°C"
       );
       addThresholdPair(
           "cpu_freq", "settings.schema.services.system-monitor.stats.cpu-freq", mon.cpuFreqActivityThreshold,
-          mon.cpuFreqCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::CpuFreq), false, "GHz"
+          mon.cpuFreqCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::CpuFreq), false, "GHz"
       );
       addThresholdPair(
           "gpu_usage", "settings.schema.services.system-monitor.stats.gpu-usage", mon.gpuUsageActivityThreshold,
-          mon.gpuUsageCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::GpuUsage), true, "%"
+          mon.gpuUsageCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::GpuUsage), true, "%"
       );
       addThresholdPair(
           "gpu_temp", "settings.schema.services.system-monitor.stats.gpu-temp", mon.gpuTempActivityThreshold,
-          mon.gpuTempCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::GpuTemp), true, "°C"
+          mon.gpuTempCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::GpuTemp), true, "°C"
       );
       addThresholdPair(
           "gpu_vram", "settings.schema.services.system-monitor.stats.gpu-vram", mon.gpuVramActivityThreshold,
-          mon.gpuVramCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::GpuVram), true, "%"
+          mon.gpuVramCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::GpuVram), true, "%"
       );
       addThresholdPair(
           "ram_pct", "settings.schema.services.system-monitor.stats.ram-usage", mon.ramPctActivityThreshold,
-          mon.ramPctCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::RamPct), true, "%"
+          mon.ramPctCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::RamPct), true, "%"
       );
       addThresholdPair(
           "swap_pct", "settings.schema.services.system-monitor.stats.swap-usage", mon.swapPctActivityThreshold,
-          mon.swapPctCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::SwapPct), true, "%"
+          mon.swapPctCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::SwapPct), true, "%"
       );
       addThresholdPair(
           "disk_used_pct", "settings.schema.services.system-monitor.stats.disk-used-pct",
           mon.diskUsedPctActivityThreshold, mon.diskUsedPctCriticalThreshold,
-          noctalia::sysmon::thresholdProfile(Stat::DiskUsedPct), true, "%"
+          hyprbar::sysmon::thresholdProfile(Stat::DiskUsedPct), true, "%"
       );
       addThresholdPair(
           "disk_used", "settings.schema.services.system-monitor.stats.disk-used", mon.diskUsedActivityThreshold,
-          mon.diskUsedCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::DiskUsed), true, "%"
+          mon.diskUsedCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::DiskUsed), true, "%"
       );
       addThresholdPair(
           "disk_free_pct", "settings.schema.services.system-monitor.stats.disk-free-pct",
           mon.diskFreePctActivityThreshold, mon.diskFreePctCriticalThreshold,
-          noctalia::sysmon::thresholdProfile(Stat::DiskFreePct), true, "%"
+          hyprbar::sysmon::thresholdProfile(Stat::DiskFreePct), true, "%"
       );
       addThresholdPair(
           "disk_free", "settings.schema.services.system-monitor.stats.disk-free", mon.diskFreeActivityThreshold,
-          mon.diskFreeCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::DiskFree), true, "%"
+          mon.diskFreeCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::DiskFree), true, "%"
       );
       addThresholdPair(
           "net_rx", "settings.schema.services.system-monitor.stats.network-rx", mon.netRxActivityThreshold,
-          mon.netRxCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::NetRx), false, "MB/s"
+          mon.netRxCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::NetRx), false, "MB/s"
       );
       addThresholdPair(
           "net_tx", "settings.schema.services.system-monitor.stats.network-tx", mon.netTxActivityThreshold,
-          mon.netTxCriticalThreshold, noctalia::sysmon::thresholdProfile(Stat::NetTx), false, "MB/s"
+          mon.netTxCriticalThreshold, hyprbar::sysmon::thresholdProfile(Stat::NetTx), false, "MB/s"
       );
     }
   }

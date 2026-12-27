@@ -25,8 +25,8 @@
 
 namespace {
 
-  using noctalia::theme::GeneratedPalette;
-  using noctalia::theme::TemplateApplyService;
+  using hyprbar::theme::GeneratedPalette;
+  using hyprbar::theme::TemplateApplyService;
 
   GeneratedPalette paletteWith(std::uint32_t surface) {
     GeneratedPalette palette;
@@ -413,7 +413,7 @@ int main() {
       }
     });
     const auto resolve = [&](std::string_view mode) {
-      const bool colorsChanged = noctalia::theme::appColorsChanged(previousPalette, palette, previousMode, mode);
+      const bool colorsChanged = hyprbar::theme::appColorsChanged(previousPalette, palette, previousMode, mode);
       if (previousMode.has_value() && *previousMode != mode) {
         ++modeChanges;
       }

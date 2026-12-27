@@ -6,7 +6,7 @@
 #include <string>
 #include <string_view>
 
-namespace noctalia::theme {
+namespace hyprbar::theme {
 
   // Whether app-facing colors_changed consumers need a notification after templates apply.
   [[nodiscard]] inline bool appColorsChanged(
@@ -18,4 +18,4 @@ namespace noctalia::theme {
         || (previousMode.has_value() && *previousMode != mode);
   }
 
-} // namespace noctalia::theme
+} // namespace hyprbar::theme

@@ -8,7 +8,7 @@
 #include <unordered_set>
 #include <vector>
 
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   namespace {
     // Run collectUnknownKeys for `section`'s schema; false if the section name is
@@ -114,4 +114,4 @@ namespace noctalia::config::schema {
     return unknown.empty();
   }
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

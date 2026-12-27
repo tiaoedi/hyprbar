@@ -20,7 +20,7 @@
 #include <system_error>
 #include <utility>
 
-namespace noctalia::theme {
+namespace hyprbar::theme {
 
   namespace {
 
@@ -179,4 +179,4 @@ namespace noctalia::theme {
     return std::format("{}/{}?version={}", kPaletteUrlBase, StringUtils::urlEncode(name), kPaletteFormatVersion);
   }
 
-} // namespace noctalia::theme
+} // namespace hyprbar::theme

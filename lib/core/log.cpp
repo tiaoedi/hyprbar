@@ -1,6 +1,7 @@
 #include "core/log.h"
 
 #include "core/application_identity.h"
+#include "util/sys_utils.h"
 
 #include <algorithm>
 #include <chrono>
@@ -362,7 +363,7 @@ void setLogLevel(LogLevel level) {
 
 void initLogLevelFromEnvironment() {
   const std::string envName = applicationEnvVar("LOG_LEVEL");
-  const char* value = std::getenv(envName.c_str());
+  const char* value = SysUtils::getenvCompat(envName.c_str());
   if (value == nullptr) {
     return;
   }

@@ -14,15 +14,15 @@ namespace {
 
 } // namespace
 
-const noctalia::bar::WidgetDefinition<BluetoothWidget::Options>& bluetoothWidgetDefinition() {
-  using noctalia::bar::field;
-  using noctalia::bar::glyphPositionField;
-  using noctalia::bar::peekDelayField;
-  using noctalia::bar::peekField;
-  using noctalia::bar::whenAllTrue;
+const hyprbar::bar::WidgetDefinition<BluetoothWidget::Options>& bluetoothWidgetDefinition() {
+  using hyprbar::bar::field;
+  using hyprbar::bar::glyphPositionField;
+  using hyprbar::bar::peekDelayField;
+  using hyprbar::bar::peekField;
+  using hyprbar::bar::whenAllTrue;
   using Options = BluetoothWidget::Options;
 
-  static const noctalia::bar::WidgetDefinition<Options> definition{
+  static const hyprbar::bar::WidgetDefinition<Options> definition{
       .type = "bluetooth",
       .fields = {
           field<&Options::showLabel>({

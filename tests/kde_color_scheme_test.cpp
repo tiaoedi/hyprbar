@@ -77,7 +77,7 @@ namespace {
       const TempDir root = makeTempDir();
       TEST_CHECK(!root.path.empty());
 
-      const auto scheme = root.path / "noctalia.colors";
+      const auto scheme = root.path / "hyprbar.colors";
       const auto globals = root.path / "kdeglobals";
       wroteGlobals = writeFile(
           globals,
@@ -114,7 +114,7 @@ namespace {
       setPermissions = !permissionsError;
 
       std::string error;
-      merged = noctalia::theme::mergeKdeColorScheme(scheme, globals, &error);
+      merged = hyprbar::theme::mergeKdeColorScheme(scheme, globals, &error);
       existingKey = keyValue(globals, "General", "ExistingKey");
       colorScheme = keyValue(globals, "General", "ColorScheme");
       buttonForeground = keyValue(globals, "Colors:Button", "ForegroundNormal");
@@ -162,7 +162,7 @@ namespace {
       const auto globals = root.path / "kdeglobals";
       wroteScheme = writeFile(scheme, "not a key file\n");
       wroteGlobals = writeFile(globals, original);
-      merged = noctalia::theme::mergeKdeColorScheme(scheme, globals, &error);
+      merged = hyprbar::theme::mergeKdeColorScheme(scheme, globals, &error);
       globalsContent = readFile(globals);
     }
 
@@ -182,7 +182,7 @@ namespace {
       const TempDir root = makeTempDir();
       TEST_CHECK(!root.path.empty());
 
-      merged = noctalia::theme::mergeKdeColorScheme(root.path / "missing.colors", root.path / "kdeglobals", &error);
+      merged = hyprbar::theme::mergeKdeColorScheme(root.path / "missing.colors", root.path / "kdeglobals", &error);
       globalsExists = std::filesystem::exists(root.path / "kdeglobals");
     }
 
@@ -203,7 +203,7 @@ namespace {
       const auto scheme = root.path / "empty.colors";
       const auto globals = root.path / "kdeglobals";
       wroteScheme = writeFile(scheme, "# no color groups\n");
-      merged = noctalia::theme::mergeKdeColorScheme(scheme, globals, &error);
+      merged = hyprbar::theme::mergeKdeColorScheme(scheme, globals, &error);
       globalsExists = std::filesystem::exists(globals);
     }
 

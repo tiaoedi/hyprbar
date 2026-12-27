@@ -32,7 +32,7 @@ disk_poll_seconds = 10.0
 Settings → Services → Advanced (intervals, in whole-second steps, when the monitor is enabled).
 
 - Intervals are global, not per widget. Non-zero values are clamped to `1` to `120` seconds; `0` disables that metric group entirely.
-- GPU probes run only while a native widget shows a GPU stat or a plugin calls `noctalia.setGpuMonitoring(true)`. Reading `noctalia.systemStats()` alone does not enable them.
+- GPU probes run only while a native widget shows a GPU stat or a plugin calls `hyprbar.setGpuMonitoring(true)`. Reading `hyprbar.systemStats()` alone does not enable them.
 - Aggregate network values count only physical interfaces (those with a `/sys/class/net/<interface>/device` link), so tunnels and bridges are not double counted. Without any, as in some containers, all non-loopback interfaces count.
 - Graphs (widget **graph** mode and the System tab) scroll at the fastest enabled interval. If every interval is `0`, no history is recorded.
 

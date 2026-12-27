@@ -4,7 +4,7 @@
 #include <optional>
 #include <vector>
 
-namespace noctalia::system::cpu_freq {
+namespace hyprbar::system::cpu_freq {
 
   // curMhz: average clock across cores (scaling_cur_freq, kHz; zero reads skipped).
   // maxMhz: highest scaling_max_freq ceiling seen; normalizes graph/gauge values.
@@ -42,4 +42,4 @@ namespace noctalia::system::cpu_freq {
     int m_readsSinceScan = 0;
   };
 
-} // namespace noctalia::system::cpu_freq
+} // namespace hyprbar::system::cpu_freq

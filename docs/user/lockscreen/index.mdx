@@ -83,7 +83,7 @@ The lock screen's power buttons come from the session actions. To run one from t
 
 ## Greeter sync
 
-Hyprbar can copy its appearance, wallpaper and output settings to [Hyprbar Greeter](/greeter/). It needs the greeter, `noctalia-greeter-apply-appearance` and an administrator privilege tool. Without them, auto-sync stays off, the **Greeter** settings are hidden and the `greeter-sync` IPC command is not registered.
+Hyprbar can copy its appearance, wallpaper and output settings to [Hyprbar Greeter](/greeter/). It needs the greeter, `hyprbar-greeter-apply-appearance` and an administrator privilege tool. Without them, auto-sync stays off, the **Greeter** settings are hidden and the `greeter-sync` IPC command is not registered.
 
 :::caution[Passwordless version requirement]
 Passwordless sync requires **Hyprbar Greeter 1.5.0 or newer** together with **the next Hyprbar release after 5.0.1**. Current `-git` packages or manual builds from `main` also work when both are up to date.
@@ -98,19 +98,19 @@ If either is older, Hyprbar keeps the administrator-authenticated sync. It does 
 Enable passwordless sync for your user on a packaged distribution:
 
 ```sh
-sudo noctalia-greeter passwordless-sync enable "$USER"
+sudo hyprbar-greeter passwordless-sync enable "$USER"
 ```
 
 Inspect or undo it:
 
 ```sh
-noctalia-greeter passwordless-sync status "$USER"
-sudo noctalia-greeter passwordless-sync disable "$USER"
+hyprbar-greeter passwordless-sync status "$USER"
+sudo hyprbar-greeter passwordless-sync disable "$USER"
 ```
 
 Run `status` with `sudo` if your distribution restricts reading Polkit rules. Disabling removes only this command's rule; other admin-written rules may still allow the user.
 
-NixOS users configure this declaratively with `programs.noctalia-greeter.passwordless-sync-users` (project module) or a `security.polkit.extraConfig` rule (nixpkgs module). See [Hyprbar Greeter's sync documentation](/greeter/sync/) for every setup, including seatd notes.
+NixOS users configure this declaratively with `programs.hyprbar-greeter.passwordless-sync-users` (project module) or a `security.polkit.extraConfig` rule (nixpkgs module). See [Hyprbar Greeter's sync documentation](/greeter/sync/) for every setup, including seatd notes.
 
 ```toml
 # Sync automatically, wrap pkexec in a terminal

@@ -3,4 +3,4 @@
 #include "shell/bar/widget_definition.h"
 #include "shell/bar/widgets/media_widget.h"
 
-const noctalia::bar::WidgetDefinition<MediaWidget::Options>& mediaWidgetDefinition();
+const hyprbar::bar::WidgetDefinition<MediaWidget::Options>& mediaWidgetDefinition();

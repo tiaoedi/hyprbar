@@ -130,7 +130,7 @@ Note that both the Home Manager and Hjem modules install the package for you, so
     { inputs, pkgs, ... }:
     {
       environment.systemPackages = [
-        inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+        inputs.hyprbar.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
     }
     ```
@@ -143,7 +143,7 @@ Note that both the Home Manager and Hjem modules install the package for you, so
       # see adding the input above
     in {
       environment.systemPackages = [
-        noctalia.package
+        hyprbar.package
       ];
     }
     ```
@@ -161,7 +161,7 @@ The Home Manager module allows you to configure Hyprbar's settings [(that you wo
     {
       home-manager.users.drfoobar = {
         imports = [
-          inputs.noctalia.homeModules.default
+          inputs.hyprbar.homeModules.default
         ];
 
         programs.hyprbar = {
@@ -192,7 +192,7 @@ The Home Manager module allows you to configure Hyprbar's settings [(that you wo
     in {
       home-manager.users.drfoobar = {
         imports = [
-          noctalia.homeModule
+          hyprbar.homeModule
         ];
 
         programs.hyprbar = {
@@ -239,7 +239,7 @@ Use it as a read-only `path` source in the Home Manager module. Plugin versions 
 ```nix
 { inputs, pkgs, ... }:
 {
-  imports = [ inputs.noctalia.homeModules.default ];
+  imports = [ inputs.hyprbar.homeModules.default ];
 
   programs.hyprbar = {
     enable = true;
@@ -268,7 +268,7 @@ Use it as a read-only `path` source in the Home Manager module. Plugin versions 
 
 An explicit `plugins.source` list replaces the default sources. Hyprbar reads path sources directly and never updates their contents. Choose plugin revisions compatible with your Hyprbar version.
 
-The Home Manager module's `programs.noctalia.extraPackages` option adds executables to Hyprbar's `PATH`, including when launched by systemd or through the desktop launcher. It wraps the selected `programs.noctalia.package` without rebuilding Hyprbar and requires that package to be non-null. List the packages required by your plugins; dependencies are not installed automatically from plugin manifests.
+The Home Manager module's `programs.hyprbar.extraPackages` option adds executables to Hyprbar's `PATH`, including when launched by systemd or through the desktop launcher. It wraps the selected `programs.hyprbar.package` without rebuilding Hyprbar and requires that package to be non-null. List the packages required by your plugins; dependencies are not installed automatically from plugin manifests.
 
 Plugin settings use the keys declared in each plugin's `plugin.toml`. Runtime changes in Settings take precedence over the declarative defaults; see [Plugin settings](/hyprbar/plugins/#plugin-settings).
 
@@ -283,7 +283,7 @@ For those using Hjem instead of Home Manager, a Hjem module is also available.
     {
       hjem = {
         extraModules = [
-          inputs.noctalia.hjemModules.default
+          inputs.hyprbar.hjemModules.default
         ];
 
         users.drfoobar = {
@@ -305,7 +305,7 @@ For those using Hjem instead of Home Manager, a Hjem module is also available.
     in {
       hjem = {
         extraModules = [
-          noctalia.hjemModule
+          hyprbar.hjemModule
         ];
 
         users.drfoobar = {
@@ -331,7 +331,7 @@ The NixOS module installs the package system-wide and can enable some recommende
     { inputs, ... }:
     {
       imports = [
-        inputs.noctalia.nixosModules.default
+        inputs.hyprbar.nixosModules.default
       ];
 
       programs.hyprbar = {
@@ -350,7 +350,7 @@ The NixOS module installs the package system-wide and can enable some recommende
       # see adding the input above
     in {
       imports = [
-        noctalia.nixosModule
+        hyprbar.nixosModule
       ];
       
       programs.hyprbar = {
@@ -366,7 +366,7 @@ The NixOS module installs the package system-wide and can enable some recommende
 
 ### Systemd Service {#systemd}
 
-Each of the above modules includes a systemd user service for Hyprbar, which can be enabled by setting `programs.noctalia.systemd.enable = true`.
+Each of the above modules includes a systemd user service for Hyprbar, which can be enabled by setting `programs.hyprbar.systemd.enable = true`.
 
 :::note
 When using the service, it is recommended to enable `launch_apps_as_systemd_services`, otherwise any apps launched by Hyprbar will be terminated when the service restarts.
@@ -420,7 +420,7 @@ To avoid this, the [`cachix`](https://github.com/hyprbar-dev/hyprbar/tree/cachix
 <Tabs>
   <TabItem label="flakes">
     ```nix
-    noctalia.url = "github:hyprbar-dev/hyprbar/cachix";
+    hyprbar.url = "github:hyprbar-dev/hyprbar/cachix";
     ```
   </TabItem>
 

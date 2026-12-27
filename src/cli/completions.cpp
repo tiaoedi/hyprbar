@@ -10,7 +10,7 @@
 #include <string_view>
 #include <vector>
 
-namespace noctalia::cli {
+namespace hyprbar::cli {
 
   namespace {
 
@@ -649,4 +649,4 @@ namespace noctalia::cli {
     return 0;
   }
 
-} // namespace noctalia::cli
+} // namespace hyprbar::cli

@@ -10,15 +10,15 @@ namespace {
 
 } // namespace
 
-const noctalia::bar::WidgetDefinition<KeyboardLayoutWidget::Options>& keyboardLayoutWidgetDefinition() {
-  using noctalia::bar::field;
+const hyprbar::bar::WidgetDefinition<KeyboardLayoutWidget::Options>& keyboardLayoutWidgetDefinition() {
+  using hyprbar::bar::field;
   using Options = KeyboardLayoutWidget::Options;
-  using noctalia::bar::glyphPositionField;
-  using noctalia::bar::peekDelayField;
-  using noctalia::bar::peekField;
-  using noctalia::bar::whenAllTrue;
+  using hyprbar::bar::glyphPositionField;
+  using hyprbar::bar::peekDelayField;
+  using hyprbar::bar::peekField;
+  using hyprbar::bar::whenAllTrue;
 
-  static const noctalia::bar::WidgetDefinition<Options> definition{
+  static const hyprbar::bar::WidgetDefinition<Options> definition{
       .type = "keyboard_layout",
       .fields =
           {

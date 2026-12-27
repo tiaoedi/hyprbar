@@ -6,6 +6,7 @@
 #include "core/poll_source.h"
 #include "core/scoped_timer.h"
 #include "shell/bar/bar.h"
+#include "util/sys_utils.h"
 #include "wayland/surface.h"
 #include "wayland/wayland_connection.h"
 
@@ -81,7 +82,7 @@ namespace {
 
   bool idleProfileEnabled() {
     static const bool enabled = [] {
-      const char* value = std::getenv("NOCTALIA_IDLE_PROFILE");
+      const char* value = SysUtils::getenvCompat("HYPRBAR_IDLE_PROFILE");
       return value != nullptr
           && value[0] != '\0'
           && std::string_view(value) != "0"
@@ -309,7 +310,7 @@ MainLoop::MainLoop(WaylandConnection& wayland, Bar& bar, PollSourcesProvider sou
 void MainLoop::run() {
   if (idleProfileEnabled()) {
     kLog.info(
-        "NOCTALIA_IDLE_PROFILE enabled; logging idle wake/render profile every {}s",
+        "HYPRBAR_IDLE_PROFILE enabled; logging idle wake/render profile every {}s",
         std::chrono::duration_cast<std::chrono::seconds>(kIdleProfileReportInterval).count()
     );
     resetIdleProfile(idleProfile(), std::chrono::steady_clock::now());

@@ -15,7 +15,7 @@
 #include <utility>
 #include <vector>
 
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   const Schema<AudioConfig>& audioSchema() {
     static const Schema<AudioConfig> s = {
@@ -488,4 +488,4 @@ namespace noctalia::config::schema {
     return s;
   }
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

@@ -9,7 +9,7 @@
 #include <string_view>
 #include <unordered_set>
 
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   namespace {
     const Schema<PluginSourceConfig>& pluginSourceSchema() {
@@ -100,4 +100,4 @@ namespace noctalia::config::schema {
     return plugins;
   }
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

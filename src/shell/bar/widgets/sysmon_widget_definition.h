@@ -7,4 +7,4 @@ struct SysmonWidgetDefinitionContext {
   bool verticalBar = false;
 };
 
-const noctalia::bar::WidgetDefinition<SysmonWidget::Options, SysmonWidgetDefinitionContext>& sysmonWidgetDefinition();
+const hyprbar::bar::WidgetDefinition<SysmonWidget::Options, SysmonWidgetDefinitionContext>& sysmonWidgetDefinition();

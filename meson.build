@@ -105,7 +105,7 @@ if is_glibc
   jemalloc_dep = dependency('jemalloc', required: jemalloc_option)
   if jemalloc_dep.found()
     jemalloc_deps += [jemalloc_dep]
-    jemalloc_cpp_args += ['-DNOCTALIA_USE_JEMALLOC=1']
+    jemalloc_cpp_args += ['-DHYPRBAR_USE_JEMALLOC=1']
   endif
 endif
 
@@ -1639,7 +1639,7 @@ if build_tests
   bash_program = find_program('bash')
   test('config_import_hyprbar_cli',
     bash_program,
-    args: ['tests/config_import_noctalia_cli_test.sh', hyprbar_exe.full_path()],
+    args: ['tests/config_import_legacy_cli_test.sh', hyprbar_exe.full_path()],
     depends: hyprbar_exe,
     workdir: meson.current_source_dir(),
   )

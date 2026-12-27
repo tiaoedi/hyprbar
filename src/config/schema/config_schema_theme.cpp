@@ -10,7 +10,7 @@
 #include <utility>
 #include <vector>
 
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   namespace {
     using TemplateColor = ThemeConfig::TemplateColorConfig;
@@ -279,4 +279,4 @@ namespace noctalia::config::schema {
     return s;
   }
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

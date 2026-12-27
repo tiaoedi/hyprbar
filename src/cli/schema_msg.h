@@ -6,7 +6,7 @@
 #include <array>
 #include <string_view>
 
-namespace noctalia::cli {
+namespace hyprbar::cli {
 
   inline constexpr std::array<std::string_view, 10> kBuiltinPaletteNames{
       "Ayu", "Catppuccin", "Dracula", "Eldritch", "Gruvbox", "Kanagawa", "Hyprbar", "Nord", "Rosé Pine", "Tokyo-Night",
@@ -1088,4 +1088,4 @@ namespace noctalia::cli {
     return nullptr;
   }
 
-} // namespace noctalia::cli
+} // namespace hyprbar::cli

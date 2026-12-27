@@ -13,7 +13,7 @@
 #include <utility>
 #include <vector>
 
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   namespace {
     const Schema<OsdKindsConfig>& osdKindsSchema() {
@@ -243,4 +243,4 @@ namespace noctalia::config::schema {
     return s;
   }
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

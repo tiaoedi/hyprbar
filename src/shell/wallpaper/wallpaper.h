@@ -26,7 +26,7 @@ struct PointerEvent;
 struct WaylandOutput;
 struct wl_surface;
 
-namespace noctalia::theme {
+namespace hyprbar::theme {
   class ThemeService;
 }
 
@@ -42,7 +42,7 @@ public:
 
   bool initialize(
       WaylandConnection& wayland, ConfigService* config, RenderContext* renderContext, SharedTextureCache* textureCache,
-      noctalia::theme::ThemeService* themeService = nullptr
+      hyprbar::theme::ThemeService* themeService = nullptr
   );
   void onOutputChange();
   // Mark an output as driven by an external wallpaper source (e.g. an mpvpaper plugin):
@@ -142,7 +142,7 @@ private:
   ConfigService* m_config = nullptr;
   RenderContext* m_renderContext = nullptr;
   SharedTextureCache* m_textureCache = nullptr;
-  noctalia::theme::ThemeService* m_themeService = nullptr;
+  hyprbar::theme::ThemeService* m_themeService = nullptr;
   bool m_wallpaperEnabled = false;
   WallpaperConfig m_lastWallpaperConfig{};
   bool m_syncedPickValid = false;

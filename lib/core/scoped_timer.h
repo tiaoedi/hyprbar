@@ -2,6 +2,7 @@
 
 #include "core/application_identity.h"
 #include "core/log.h"
+#include "util/sys_utils.h"
 
 #include <chrono>
 #include <cstdlib>
@@ -23,14 +24,14 @@ void logSlowOperation(Logger log, float ms, std::format_string<Args...> fmt, Arg
 }
 
 // Lightweight, opt-in wall-clock profiling. Output is gated behind the
-// <envPrefix>_PROFILE env var (NOCTALIA_PROFILE in the shell) so normal runs stay
+// <envPrefix>_PROFILE env var (HYPRBAR_PROFILE in the shell) so normal runs stay
 // silent; set it to any non-empty value to surface timing lines.
-namespace noctalia::profiling {
+namespace hyprbar::profiling {
 
   // Evaluated once on first use.
   inline bool enabled() {
     static const bool value = [] {
-      const char* v = std::getenv(applicationEnvVar("PROFILE").c_str());
+      const char* v = SysUtils::getenvCompat(applicationEnvVar("PROFILE").c_str());
       return v != nullptr && v[0] != '\0';
     }();
     return value;
@@ -70,4 +71,4 @@ namespace noctalia::profiling {
     StopWatch m_watch;
   };
 
-} // namespace noctalia::profiling
+} // namespace hyprbar::profiling

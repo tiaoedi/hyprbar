@@ -221,7 +221,7 @@ Se o lançador informar dependência ausente, resolva a dependência indicada no
 O Hyprbar usa diretórios XDG próprios e não importa a configuração automaticamente. Confira a ajuda e a prévia antes de aplicar:
 
 ```sh
-hyprbar config import-noctalia --help
+hyprbar config import-legacy --help
 ```
 
 A prévia é o comportamento padrão. Use `--apply` somente depois de revisar o que será importado. Consulte também [`docs/user/getting-started/installation.mdx`](docs/user/getting-started/installation.mdx).

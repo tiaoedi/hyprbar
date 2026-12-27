@@ -3,4 +3,4 @@
 #include "shell/bar/widget_definition.h"
 #include "shell/bar/widgets/volume_widget.h"
 
-const noctalia::bar::WidgetDefinition<VolumeWidget::Options>& volumeWidgetDefinition();
+const hyprbar::bar::WidgetDefinition<VolumeWidget::Options>& volumeWidgetDefinition();

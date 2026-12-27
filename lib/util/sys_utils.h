@@ -2,12 +2,28 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <string>
 #include <string_view>
 
 namespace SysUtils {
 
+  // Reads an HYPRBAR_* variable, falling back to the legacy NOCTALIA_* name
+  // used before the rebrand so existing user scripts keep working.
+  inline const char* getenvCompat(const char* name) {
+    if (const char* value = std::getenv(name); value != nullptr) {
+      return value;
+    }
+    constexpr std::string_view kModernPrefix = "HYPRBAR_";
+    const std::string_view sv(name);
+    if (sv.starts_with(kModernPrefix)) {
+      const std::string legacyName = "NOCTALIA_" + std::string(sv.substr(kModernPrefix.size()));
+      return std::getenv(legacyName.c_str());
+    }
+    return nullptr;
+  }
+
   inline bool isEnvFlagOn(const char* name) {
-    const char* s = std::getenv(name);
+    const char* s = getenvCompat(name);
     if (s == nullptr) {
       return false;
     }

@@ -19,7 +19,7 @@
 #include <system_error>
 #include <utility>
 
-namespace noctalia::theme {
+namespace hyprbar::theme {
 
   namespace {
 
@@ -334,4 +334,4 @@ namespace noctalia::theme {
     return true;
   }
 
-} // namespace noctalia::theme
+} // namespace hyprbar::theme

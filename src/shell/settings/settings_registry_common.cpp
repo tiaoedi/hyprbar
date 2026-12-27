@@ -41,8 +41,8 @@ namespace settings::registry {
     return s;
   }
 
-  std::string deadZoneDefault(noctalia::bar::Gesture gesture) {
-    for (const auto& binding : noctalia::bar::deadZoneGestureDefaults()) {
+  std::string deadZoneDefault(hyprbar::bar::Gesture gesture) {
+    for (const auto& binding : hyprbar::bar::deadZoneGestureDefaults()) {
       if (binding.gesture == gesture) {
         return std::string(binding.action);
       }
@@ -73,7 +73,7 @@ namespace settings::registry {
     return LengthSetting{
         .value = value,
         .maxPixels = kBarMarginMax,
-        .maxPercent = static_cast<int>(noctalia::config::schema::kBarMarginEndsPercentRange.max.value()),
+        .maxPercent = static_cast<int>(hyprbar::config::schema::kBarMarginEndsPercentRange.max.value()),
     };
   }
 

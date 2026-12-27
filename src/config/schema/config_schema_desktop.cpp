@@ -8,7 +8,7 @@
 #include <string>
 #include <string_view>
 
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   const Schema<BackdropConfig>& backdropSchema() {
     static const Schema<BackdropConfig> s = {
@@ -160,4 +160,4 @@ namespace noctalia::config::schema {
     return s;
   }
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

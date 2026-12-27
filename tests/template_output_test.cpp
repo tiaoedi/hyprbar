@@ -17,7 +17,7 @@
 
 namespace {
   namespace fs = std::filesystem;
-  using noctalia::theme::TemplateEngine;
+  using hyprbar::theme::TemplateEngine;
 
   constexpr std::string_view kPrevious = "previous output\n";
   constexpr std::string_view kRendered = "surface = #123456\n";

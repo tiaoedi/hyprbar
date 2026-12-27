@@ -33,11 +33,11 @@ namespace {
 
 } // namespace
 
-const noctalia::bar::WidgetDefinition<TaskbarWidgetOptions>& taskbarWidgetDefinition() {
-  using noctalia::bar::field;
+const hyprbar::bar::WidgetDefinition<TaskbarWidgetOptions>& taskbarWidgetDefinition() {
+  using hyprbar::bar::field;
   using Options = TaskbarWidgetOptions;
 
-  static const noctalia::bar::
+  static const hyprbar::bar::
       WidgetDefinition<Options>
           definition{
               .type = "taskbar",

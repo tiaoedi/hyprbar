@@ -29,7 +29,7 @@
 #include <unistd.h>
 #include <vector>
 
-namespace noctalia::theme {
+namespace hyprbar::theme {
   namespace {
 
     namespace css = firefox_theme::css;
@@ -763,4 +763,4 @@ namespace noctalia::theme {
     return 1;
   }
 
-} // namespace noctalia::theme
+} // namespace hyprbar::theme

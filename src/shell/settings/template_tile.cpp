@@ -77,7 +77,7 @@ namespace settings {
   }
 
   std::unique_ptr<TemplateTile> TemplateTile::card(
-      float scale, const noctalia::theme::AvailableTemplate& entry, bool enabled, std::string_view readmeTooltip,
+      float scale, const hyprbar::theme::AvailableTemplate& entry, bool enabled, std::string_view readmeTooltip,
       std::function<void(bool enabled)> onToggle, std::function<void()> onOpenReadme
   ) {
     auto tile = std::make_unique<TemplateTile>(scale);
@@ -98,7 +98,7 @@ namespace settings {
     area->setCursorShape(WP_CURSOR_SHAPE_DEVICE_V1_SHAPE_POINTER);
     area->setFocusable(true);
     area->setTabFocusKey("settings.templates." + entry.id);
-    if (std::string tooltip = noctalia::theme::formatTemplateTooltip(entry); !tooltip.empty()) {
+    if (std::string tooltip = hyprbar::theme::formatTemplateTooltip(entry); !tooltip.empty()) {
       area->setTooltip(std::move(tooltip));
     }
     area->setOnEnter([sync](const InputArea::PointerData& /*data*/) { sync(); });

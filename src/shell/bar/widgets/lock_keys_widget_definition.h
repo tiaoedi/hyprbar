@@ -3,4 +3,4 @@
 #include "shell/bar/widget_definition.h"
 #include "shell/bar/widgets/lock_keys_widget.h"
 
-const noctalia::bar::WidgetDefinition<LockKeysWidget::Options>& lockKeysWidgetDefinition();
+const hyprbar::bar::WidgetDefinition<LockKeysWidget::Options>& lockKeysWidgetDefinition();

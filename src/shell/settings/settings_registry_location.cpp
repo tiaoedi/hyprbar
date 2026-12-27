@@ -137,7 +137,7 @@ namespace settings::registry {
       auto e = makeEntry(
           SettingsSection::Location, "weather", tr("settings.schema.services.weather-refresh-interval.label"),
           tr("settings.schema.services.weather-refresh-interval.description"), {"weather", "refresh_minutes"},
-          sliderFor(cfg.weather.refreshMinutes, noctalia::config::schema::kRefreshMinutesRange, true), "forecast"
+          sliderFor(cfg.weather.refreshMinutes, hyprbar::config::schema::kRefreshMinutesRange, true), "forecast"
       );
       e.visibleWhen = weatherOn;
       entries.push_back(std::move(e));
@@ -258,7 +258,7 @@ namespace settings::registry {
           SettingsSection::Location, "night-light", tr("settings.schema.services.scheduled-day-brightness.label"),
           tr("settings.schema.services.scheduled-day-brightness.description"),
           {"brightness", "scheduled_day_brightness"},
-          sliderFor(cfg.brightness.scheduledDayBrightness, noctalia::config::schema::kUnitRange, false),
+          sliderFor(cfg.brightness.scheduledDayBrightness, hyprbar::config::schema::kUnitRange, false),
           "day brightness scheduled"
       );
       e.visibleWhen = scheduledBrightOn;
@@ -269,7 +269,7 @@ namespace settings::registry {
           SettingsSection::Location, "night-light", tr("settings.schema.services.scheduled-night-brightness.label"),
           tr("settings.schema.services.scheduled-night-brightness.description"),
           {"brightness", "scheduled_night_brightness"},
-          sliderFor(cfg.brightness.scheduledNightBrightness, noctalia::config::schema::kUnitRange, false),
+          sliderFor(cfg.brightness.scheduledNightBrightness, hyprbar::config::schema::kUnitRange, false),
           "night brightness scheduled"
       );
       e.visibleWhen = scheduledBrightOn;
@@ -301,7 +301,7 @@ namespace settings::registry {
             SettingsSection::Location, "monitors", connector,
             tr("settings.schema.services.scheduled-day-brightness.label"),
             {"brightness", "monitor", connector, "scheduled_day_brightness"},
-            sliderFor(dayValue, noctalia::config::schema::kUnitRange, false), "day brightness scheduled monitor", true
+            sliderFor(dayValue, hyprbar::config::schema::kUnitRange, false), "day brightness scheduled monitor", true
         );
         e.visibleWhen = perMonitorScheduledVisible;
         entries.push_back(std::move(e));
@@ -311,7 +311,7 @@ namespace settings::registry {
             SettingsSection::Location, "monitors", connector,
             tr("settings.schema.services.scheduled-night-brightness.label"),
             {"brightness", "monitor", connector, "scheduled_night_brightness"},
-            sliderFor(nightValue, noctalia::config::schema::kUnitRange, false), "night brightness scheduled monitor",
+            sliderFor(nightValue, hyprbar::config::schema::kUnitRange, false), "night brightness scheduled monitor",
             true
         );
         e.visibleWhen = perMonitorScheduledVisible;

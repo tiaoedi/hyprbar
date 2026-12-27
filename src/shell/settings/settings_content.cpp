@@ -387,7 +387,7 @@ namespace settings {
 
       constexpr std::size_t kTemplateCardsPerRow = 4;
       auto selected = std::make_shared<std::vector<std::string>>(setting.selectedValues);
-      const auto options = std::make_shared<std::vector<noctalia::theme::AvailableTemplate>>(setting.options);
+      const auto options = std::make_shared<std::vector<hyprbar::theme::AvailableTemplate>>(setting.options);
       const auto path = entry.path;
 
       auto commit = [setOverride = ctx.setOverride, path, options, selected] {

@@ -7,7 +7,7 @@
 
 #include <string_view>
 
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   namespace {
     const Schema<DockMonitorOverride>& dockMonitorOverrideSchema() {
@@ -169,4 +169,4 @@ namespace noctalia::config::schema {
     return s;
   }
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

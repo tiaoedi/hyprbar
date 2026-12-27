@@ -330,7 +330,7 @@ namespace scripting {
     bool hasUpdateKnown = false;
     bool unhealthy = false;
     int consecutiveTimeouts = 0;
-    // Shell config paths the current load read via noctalia.getSetting. Written on the
+    // Shell config paths the current load read via hyprbar.getSetting. Written on the
     // worker thread, read on the main thread when the config snapshot changes.
     std::unordered_set<std::string> settingDependencies;
     // Last loaded source, so a getSetting dependency change can reload the script in place.

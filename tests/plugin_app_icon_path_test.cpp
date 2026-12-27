@@ -86,17 +86,17 @@ int main() {
           R"(
     local px = "{}"
     -- Raw icon name: must not be token-matched to org.example.HyprbarSample.
-    assert(noctalia.appIconPath("hyprbarsample-insiders") == px .. "hyprbarsample-insiders.png")
+    assert(hyprbar.appIconPath("hyprbarsample-insiders") == px .. "hyprbarsample-insiders.png")
     -- Absolute paths are returned as-is when they exist, nil otherwise.
-    assert(noctalia.appIconPath(px .. "hyprbarsample-insiders.png") == px .. "hyprbarsample-insiders.png")
-    assert(noctalia.appIconPath(px .. "missing-hyprbarsample.png") == nil)
+    assert(hyprbar.appIconPath(px .. "hyprbarsample-insiders.png") == px .. "hyprbarsample-insiders.png")
+    assert(hyprbar.appIconPath(px .. "missing-hyprbarsample.png") == nil)
     -- Exact desktop-entry ids and raw names keep working.
-    assert(noctalia.appIconPath("org.example.HyprbarSampleInsiders") == px .. "hyprbarsample-insiders.png")
-    assert(noctalia.appIconPath("hyprbarsample") == px .. "hyprbarsample.png")
+    assert(hyprbar.appIconPath("org.example.HyprbarSampleInsiders") == px .. "hyprbarsample-insiders.png")
+    assert(hyprbar.appIconPath("hyprbarsample") == px .. "hyprbarsample.png")
     -- Window app ids still reach the taskbar heuristics (#4571).
-    assert(noctalia.appIconPath(".hyprbarwrapped-gui-wrapped") == px .. "org.example.hyprbarwrapped.png")
+    assert(hyprbar.appIconPath(".hyprbarwrapped-gui-wrapped") == px .. "org.example.hyprbarwrapped.png")
     -- No bare "hyprbar" token: an installed dev.hyprbar.Hyprbar entry would token-match it.
-    assert(noctalia.appIconPath("hyprbarmissing-app") == nil)
+    assert(hyprbar.appIconPath("hyprbarmissing-app") == nil)
   )",
           px
       )

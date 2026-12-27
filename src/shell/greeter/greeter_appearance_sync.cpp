@@ -13,6 +13,7 @@
 #include "ui/palette.h"
 #include "util/file_utils.h"
 #include "util/string_utils.h"
+#include "util/sys_utils.h"
 
 #include <algorithm>
 #include <atomic>
@@ -65,15 +66,19 @@ namespace {
     bool m_releaseOnDestruction = true;
   };
 
-  constexpr std::string_view kApplyHelperName = "noctalia-greeter-apply-appearance";
+  constexpr std::string_view kApplyHelperName = "hyprbar-greeter-apply-appearance";
   constexpr std::string_view kPkexecName = "pkexec";
   constexpr std::string_view kSyncArgument = "--sync";
   constexpr std::string_view kCapabilityArgument = "--supports";
   constexpr std::string_view kSecureSyncCapability = "secure-sync-v1";
-  constexpr std::string_view kGreeterName = "noctalia-greeter";
+  constexpr std::string_view kGreeterName = "hyprbar-greeter";
   constexpr std::string_view kGreeterTomlFileName = "greeter.toml";
-  constexpr std::string_view kDefaultGreeterStateDir = "/var/lib/noctalia-greeter";
-  constexpr std::string_view kGreeterStateDirEnv = "NOCTALIA_GREETER_STATE_DIR";
+  constexpr std::string_view kDefaultGreeterStateDir = "/var/lib/hyprbar-greeter";
+  constexpr std::string_view kGreeterStateDirEnv = "HYPRBAR_GREETER_STATE_DIR";
+  // Legacy names used by pre-rebrand greeter installs; still accepted as fallbacks.
+  constexpr std::string_view kLegacyApplyHelperName = "noctalia-greeter-apply-appearance";
+  constexpr std::string_view kLegacyGreeterName = "noctalia-greeter";
+  constexpr std::string_view kLegacyDefaultGreeterStateDir = "/var/lib/noctalia-greeter";
   constexpr std::string_view kStagedOutputLayoutFileName = "output_layout";
   constexpr std::string_view kStagedOutputTransformsFileName = "output_transforms";
   constexpr std::string_view kStagedOutputScalesFileName = "output_scales";
@@ -193,16 +198,28 @@ namespace {
     palette.insert_or_assign(std::string(key), formatRgbHex(color));
   }
 
+  std::filesystem::path defaultGreeterStateDirectory() {
+    std::filesystem::path defaultDir{kDefaultGreeterStateDir};
+    // Pre-rebrand greeter installs keep their state in the legacy directory.
+    std::filesystem::path legacyDir{kLegacyDefaultGreeterStateDir};
+    std::error_code ec;
+    if (!std::filesystem::exists(defaultDir, ec) && std::filesystem::exists(legacyDir, ec)) {
+      return legacyDir;
+    }
+    return defaultDir;
+  }
+
   std::filesystem::path selectedGreeterStateDirectory() {
-    const char* stateDir = std::getenv(kGreeterStateDirEnv.data());
-    if (stateDir != nullptr && stateDir[0] != '\0') {
+    if (const char* stateDir = SysUtils::getenvCompat(kGreeterStateDirEnv.data());
+        stateDir != nullptr && stateDir[0] != '\0') {
       return std::filesystem::path(stateDir).lexically_normal();
     }
-    return std::filesystem::path(kDefaultGreeterStateDir);
+    return defaultGreeterStateDirectory();
   }
 
   bool isDefaultGreeterStateDirectory(const std::filesystem::path& stateDirectory) {
-    return stateDirectory == std::filesystem::path(kDefaultGreeterStateDir).lexically_normal();
+    return stateDirectory == std::filesystem::path(kDefaultGreeterStateDir).lexically_normal()
+        || stateDirectory == std::filesystem::path(kLegacyDefaultGreeterStateDir).lexically_normal();
   }
 
   std::filesystem::path greeterTomlPath() { return selectedGreeterStateDirectory() / kGreeterTomlFileName; }
@@ -310,8 +327,14 @@ namespace {
   std::string findApplyHelper() {
     std::string helper = resolveProgramPath(
         kApplyHelperName,
-        {"/usr/bin/noctalia-greeter-apply-appearance", "/usr/local/bin/noctalia-greeter-apply-appearance"}
+        {"/usr/bin/hyprbar-greeter-apply-appearance", "/usr/local/bin/hyprbar-greeter-apply-appearance"}
     );
+    if (helper.empty()) {
+      helper = resolveProgramPath(
+          kLegacyApplyHelperName,
+          {"/usr/bin/noctalia-greeter-apply-appearance", "/usr/local/bin/noctalia-greeter-apply-appearance"}
+      );
+    }
     if (!helper.empty() && !isTrustedPrivilegeExecutable(helper)) {
       kLog.warn("refusing untrusted greeter sync helper '{}'", helper);
       helper.clear();
@@ -360,7 +383,7 @@ namespace {
       return {};
     }
 
-    auto staging = runtimeDirectory / "noctalia-greeter-sync";
+    auto staging = runtimeDirectory / "hyprbar-greeter-sync";
     std::filesystem::remove_all(staging, ec);
     if (ec) {
       kLog.warn("failed to clear greeter sync staging directory '{}': {}", staging.string(), ec.message());
@@ -521,7 +544,7 @@ namespace {
     if (!secureStagedFile(syncPath)) {
       return false;
     }
-    out << "# noctalia-greeter staged sync.toml (merged into live sync.toml by apply-appearance)\n\n";
+    out << "# hyprbar-greeter staged sync.toml (merged into live sync.toml by apply-appearance)\n\n";
     out << formatToml(root);
     if (!out.good()) {
       kLog.warn("failed to write staged sync.toml '{}'", syncPath.string());
@@ -851,12 +874,16 @@ namespace {
     return {};
   }
 
-  std::optional<std::string>
-  legacyStateEnvironment(const GreeterSyncMode mode, const std::filesystem::path& stateDirectory) {
+  std::optional<std::string> legacyStateEnvironment(
+      const GreeterSyncMode mode, const std::filesystem::path& stateDirectory, std::string_view helper
+  ) {
     if (mode != GreeterSyncMode::LegacyAuthenticated || isDefaultGreeterStateDirectory(stateDirectory)) {
       return std::nullopt;
     }
-    return std::string(kGreeterStateDirEnv) + '=' + stateDirectory.string();
+    // Match the variable name the resolved helper understands.
+    const bool legacyHelper = helper.contains(kLegacyApplyHelperName);
+    const std::string_view envName = legacyHelper ? "NOCTALIA_GREETER_STATE_DIR" : kGreeterStateDirEnv;
+    return std::string(envName) + '=' + stateDirectory.string();
   }
 
   std::string buildPrivilegedApplyCommand(
@@ -882,7 +909,7 @@ namespace {
       const ShellGreeterSyncConfig& greeterSync, std::string_view helper, const std::filesystem::path& staging,
       const std::filesystem::path& stateDirectory, const GreeterSyncMode mode, process::RunCallbacks callbacks
   ) {
-    const auto stateEnvironment = legacyStateEnvironment(mode, stateDirectory);
+    const auto stateEnvironment = legacyStateEnvironment(mode, stateDirectory, helper);
     if (hasPrivilegeCommandOverride(greeterSync)) {
       const std::string command = buildPrivilegedApplyCommand(
           privilegeCommandPrefix(greeterSync), helper, staging.string(), mode, stateEnvironment
@@ -955,7 +982,8 @@ namespace greeter::detail {
 namespace greeter {
 
   bool appearanceSyncAvailable(const ShellGreeterSyncConfig& greeterSync) noexcept {
-    return programExists(kGreeterName, {"/usr/bin/noctalia-greeter", "/usr/local/bin/noctalia-greeter"})
+    return (programExists(kGreeterName, {"/usr/bin/hyprbar-greeter", "/usr/local/bin/hyprbar-greeter"})
+            || programExists(kLegacyGreeterName, {"/usr/bin/noctalia-greeter", "/usr/local/bin/noctalia-greeter"}))
         && !findApplyHelper().empty()
         && (process::resolvePrivilegeEscalator().has_value() || hasPrivilegeCommandOverride(greeterSync));
   }
@@ -992,9 +1020,8 @@ namespace greeter {
       return GreeterSyncLaunch::Failed;
     }
     const GreeterSyncMode mode = chooseSyncMode(protocol);
-    const std::filesystem::path stateDirectory = mode == GreeterSyncMode::Constrained
-        ? std::filesystem::path(kDefaultGreeterStateDir)
-        : selectedGreeterStateDirectory();
+    const std::filesystem::path stateDirectory =
+        mode == GreeterSyncMode::Constrained ? defaultGreeterStateDirectory() : selectedGreeterStateDirectory();
     if (!stateDirectory.is_absolute()) {
       kLog.warn("greeter state directory must be absolute for authenticated legacy sync");
       return GreeterSyncLaunch::Failed;
@@ -1141,7 +1168,7 @@ namespace greeter {
       return;
     }
     ipc.bind(
-        noctalia::cli::msg::greeterSync,
+        hyprbar::cli::msg::greeterSync,
         [&config, resolvedThemeMode = std::move(resolvedThemeMode), platform,
          logindOnSystemBus = std::move(logindOnSystemBus)](const std::string& args) -> std::string {
           if (!StringUtils::trim(args).empty()) {

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 hyprbar_bin=${1:?usage: config_import_hyprbar_cli_test.sh /path/to/hyprbar}
-help_output=$("$hyprbar_bin" config import-noctalia --help 2>&1)
+help_output=$("$hyprbar_bin" config import-legacy --help 2>&1)
 [[ "$help_output" == *"Legacy configuration source directory"* ]]
 [[ "$help_output" == *"--apply"* ]]
 [[ "$help_output" == *"--config-dir"* ]]
@@ -32,14 +32,14 @@ export HYPRBAR_CONFIG_HOME="$tmp/target-config-home"
 export HYPRBAR_STATE_HOME="$tmp/target-state-home"
 export HYPRBAR_DATA_HOME="$tmp/target-data-home"
 
-preview=$("$hyprbar_bin" config import-noctalia \
+preview=$("$hyprbar_bin" config import-legacy \
   --config-dir "$source_config" --state-dir "$source_state" --data-dir "$source_data")
 [[ "$preview" == *"config.toml"* ]]
 [[ "$preview" == *"settings.toml"* ]]
 [[ ! -e "$HYPRBAR_CONFIG_HOME/hyprbar/config.toml" ]]
 [[ ! -e "$HYPRBAR_STATE_HOME/hyprbar/settings.toml" ]]
 
-"$hyprbar_bin" config import-noctalia \
+"$hyprbar_bin" config import-legacy \
   --config-dir "$source_config" --state-dir "$source_state" --data-dir "$source_data" \
   --apply --include-local-plugins >/dev/null
 cmp "$source_config/config.toml" "$HYPRBAR_CONFIG_HOME/hyprbar/config.toml"
@@ -55,7 +55,7 @@ no_plugin_config_home="$tmp/no-plugin-config-home"
 no_plugin_state_home="$tmp/no-plugin-state-home"
 no_plugin_data_home="$tmp/no-plugin-data-home"
 HYPRBAR_CONFIG_HOME="$no_plugin_config_home" HYPRBAR_STATE_HOME="$no_plugin_state_home" \
-  HYPRBAR_DATA_HOME="$no_plugin_data_home" "$hyprbar_bin" config import-noctalia \
+  HYPRBAR_DATA_HOME="$no_plugin_data_home" "$hyprbar_bin" config import-legacy \
   --config-dir "$source_config" --state-dir "$source_state" --data-dir "$source_data" --apply >/dev/null
 [[ -f "$no_plugin_config_home/hyprbar/config.toml" ]]
 [[ ! -e "$no_plugin_data_home/hyprbar/plugins/local-example/main.lua" ]]
@@ -65,7 +65,7 @@ HYPRBAR_CONFIG_HOME="$no_plugin_config_home" HYPRBAR_STATE_HOME="$no_plugin_stat
 plugin_data_config_home="$tmp/plugin-data-config-home"
 plugin_data_state_home="$tmp/plugin-data-state-home"
 HYPRBAR_CONFIG_HOME="$plugin_data_config_home" HYPRBAR_STATE_HOME="$plugin_data_state_home" \
-  HYPRBAR_DATA_HOME="$tmp/plugin-data-data-home" "$hyprbar_bin" config import-noctalia \
+  HYPRBAR_DATA_HOME="$tmp/plugin-data-data-home" "$hyprbar_bin" config import-legacy \
   --config-dir "$source_config" --state-dir "$source_state" --data-dir "$source_data" \
   --apply --include-plugin-data >/dev/null
 cmp "$source_state/plugins/data/author/local-example/preferences.json" \
@@ -77,7 +77,7 @@ collision_state_home="$tmp/collision-state-home"
 mkdir -p "$collision_config_home/hyprbar"
 printf 'keep me\n' > "$collision_config_home/hyprbar/config.toml"
 if HYPRBAR_CONFIG_HOME="$collision_config_home" HYPRBAR_STATE_HOME="$collision_state_home" \
-  "$hyprbar_bin" config import-noctalia \
+  "$hyprbar_bin" config import-legacy \
   --config-dir "$source_config" --state-dir "$source_state" --data-dir "$source_data" --apply; then
   printf 'import unexpectedly overwrote an existing target\n' >&2
   exit 1
@@ -89,7 +89,7 @@ dangling_target_home="$tmp/dangling-target-home"
 mkdir -p "$dangling_target_home/hyprbar"
 ln -s "$tmp/nonexistent-target" "$dangling_target_home/hyprbar/config.toml"
 if dangling_output=$(HYPRBAR_CONFIG_HOME="$dangling_target_home" HYPRBAR_STATE_HOME="$tmp/dangling-target-state" \
-  "$hyprbar_bin" config import-noctalia \
+  "$hyprbar_bin" config import-legacy \
   --config-dir "$source_config" --state-dir "$source_state" --data-dir "$source_data" --apply 2>&1); then
   printf 'import unexpectedly replaced a dangling target symlink\n' >&2
   exit 1
@@ -103,7 +103,7 @@ mkdir -p "$symlink_config"
 printf '[shell]\nautostart = false\n' > "$symlink_config/linked-original.toml"
 ln -s "linked-original.toml" "$symlink_config/linked.toml"
 HYPRBAR_CONFIG_HOME="$tmp/symlink-target-config" HYPRBAR_STATE_HOME="$tmp/symlink-target-state" \
-  "$hyprbar_bin" config import-noctalia \
+  "$hyprbar_bin" config import-legacy \
   --config-dir "$symlink_config" --state-dir "$source_state" --data-dir "$source_data" --apply >/dev/null
 [[ -f "$tmp/symlink-target-config/hyprbar/linked.toml" ]]
 [[ ! -L "$tmp/symlink-target-config/hyprbar/linked.toml" ]]
@@ -116,7 +116,7 @@ printf '[private]\nvalue = "must-not-be-imported"\n' > "$external_secret"
 ln -s "$external_secret" "$external_symlink_config/linked.toml"
 external_target_home="$tmp/external-symlink-target-home"
 if HYPRBAR_CONFIG_HOME="$external_target_home" HYPRBAR_STATE_HOME="$tmp/external-symlink-target-state" \
-  "$hyprbar_bin" config import-noctalia \
+  "$hyprbar_bin" config import-legacy \
   --config-dir "$external_symlink_config" --state-dir "$source_state" --data-dir "$source_data" --apply; then
   printf 'import unexpectedly followed a config symlink outside its source tree\n' >&2
   exit 1
@@ -131,7 +131,7 @@ printf '[private]\nvalue = "must-not-be-imported"\n' > "$external_settings_secre
 ln -s "$external_settings_secret" "$external_settings_state/settings.toml"
 external_settings_target="$tmp/external-settings-target-home"
 if HYPRBAR_CONFIG_HOME="$external_settings_target" HYPRBAR_STATE_HOME="$tmp/external-settings-target-state" \
-  "$hyprbar_bin" config import-noctalia \
+  "$hyprbar_bin" config import-legacy \
   --config-dir "$source_config" --state-dir "$external_settings_state" --data-dir "$source_data" --apply; then
   printf 'import unexpectedly followed a settings symlink outside its source tree\n' >&2
   exit 1
@@ -144,7 +144,7 @@ broken_symlink_config="$tmp/source/broken-symlink-config"
 mkdir -p "$broken_symlink_config"
 ln -s "$tmp/nonexistent-source" "$broken_symlink_config/broken.toml"
 if HYPRBAR_CONFIG_HOME="$tmp/broken-target-config" HYPRBAR_STATE_HOME="$tmp/broken-target-state" \
-  "$hyprbar_bin" config import-noctalia \
+  "$hyprbar_bin" config import-legacy \
   --config-dir "$broken_symlink_config" --state-dir "$source_state" --data-dir "$source_data" --apply; then
   printf 'import unexpectedly accepted a broken config symlink\n' >&2
   exit 1
@@ -158,7 +158,7 @@ mkdir -p "$cross_root/source-config" "$cross_root/target/hyprbar" "$cross_root/d
 printf 'preserve source\n' > "$cross_root/source-config/config.toml"
 printf 'state marker\n' > "$cross_root/target/hyprbar/settings.toml"
 if HYPRBAR_CONFIG_HOME="$cross_root/target" HYPRBAR_STATE_HOME="$tmp/cross-target-state" \
-  "$hyprbar_bin" config import-noctalia --config-dir "$cross_root/source-config" \
+  "$hyprbar_bin" config import-legacy --config-dir "$cross_root/source-config" \
   --state-dir "$cross_root/target/hyprbar" --data-dir "$cross_root/data" --apply >/dev/null 2>&1; then
   printf 'import unexpectedly allowed a cross-category source/target overlap\n' >&2
   exit 1
@@ -175,7 +175,7 @@ printf 'config marker\n' > "$data_overlap/source-config/config.toml"
 printf 'id = "local/example"\n' > "$data_overlap/source-data/plugins/local-example/plugin.toml"
 printf 'return {}\n' > "$data_overlap/source-data/plugins/local-example/main.lua"
 if HYPRBAR_CONFIG_HOME="$data_overlap/safe-config-home" HYPRBAR_STATE_HOME="$data_overlap/safe-state-home" \
-  HYPRBAR_DATA_HOME="$data_overlap/source-config" "$hyprbar_bin" config import-noctalia \
+  HYPRBAR_DATA_HOME="$data_overlap/source-config" "$hyprbar_bin" config import-legacy \
   --config-dir "$data_overlap/source-config" --state-dir "$data_overlap/source-state" \
   --data-dir "$data_overlap/source-data" --include-local-plugins --apply >/dev/null 2>&1; then
   printf 'import unexpectedly allowed a local-plugin target to overlap another source root\n' >&2
@@ -190,7 +190,7 @@ mkdir -p "$symlink_source/config" "$symlink_source/state" "$symlink_source/data"
 printf 'preserve through ancestor symlink\n' > "$symlink_source/config/config.toml"
 ln -s "$symlink_source/config" "$tmp/symlink-target-link"
 if HYPRBAR_CONFIG_HOME="$tmp/symlink-target-link" HYPRBAR_STATE_HOME="$tmp/safe-target-state" \
-  "$hyprbar_bin" config import-noctalia --config-dir "$symlink_source/config" \
+  "$hyprbar_bin" config import-legacy --config-dir "$symlink_source/config" \
   --state-dir "$symlink_source/state" --data-dir "$symlink_source/data" --apply >/dev/null 2>&1; then
   printf 'import unexpectedly allowed target ancestry through a symlink\n' >&2
   exit 1
@@ -207,7 +207,7 @@ printf 'preserve source through parent symlink\n' > "$source_real_root/config/co
 ln -s "$source_real_root" "$source_link_root"
 if HYPRBAR_CONFIG_HOME="$source_real_root/config/target-home" \
   HYPRBAR_STATE_HOME="$tmp/source-parent-target-state" \
-  "$hyprbar_bin" config import-noctalia --config-dir "$source_link_root/config" \
+  "$hyprbar_bin" config import-legacy --config-dir "$source_link_root/config" \
   --state-dir "$source_real_root/state" --data-dir "$source_real_root/data" --apply >/dev/null 2>&1; then
   printf 'import unexpectedly allowed a source root through a symlinked parent to overlap its target\n' >&2
   exit 1
@@ -219,7 +219,7 @@ fi
 inactive_data_config_home="$tmp/inactive-data-config-home"
 inactive_data_state_home="$tmp/inactive-data-state-home"
 HYPRBAR_CONFIG_HOME="$inactive_data_config_home" HYPRBAR_STATE_HOME="$inactive_data_state_home" \
-  HYPRBAR_DATA_HOME="$source_config" "$hyprbar_bin" config import-noctalia \
+  HYPRBAR_DATA_HOME="$source_config" "$hyprbar_bin" config import-legacy \
   --config-dir "$source_config" --state-dir "$source_state" --data-dir "$source_data" --apply >/dev/null
 [[ -f "$inactive_data_config_home/hyprbar/config.toml" ]]
 [[ -f "$inactive_data_state_home/hyprbar/settings.toml" ]]
@@ -237,7 +237,7 @@ if [[ -r "$rollback_source/config/z-unreadable.toml" ]]; then
 else
   if rollback_output=$(HYPRBAR_CONFIG_HOME="$rollback_target_home/config" \
     HYPRBAR_STATE_HOME="$rollback_target_home/state" HYPRBAR_DATA_HOME="$rollback_target_home/data" \
-    "$hyprbar_bin" config import-noctalia --config-dir "$rollback_source/config" \
+    "$hyprbar_bin" config import-legacy --config-dir "$rollback_source/config" \
     --state-dir "$rollback_source/state" --data-dir "$rollback_source/data" --apply 2>&1); then
     printf 'import unexpectedly succeeded with an unreadable source file\n' >&2
     exit 1
@@ -260,7 +260,7 @@ printf '[part]\nvalue = 1\n' > "$nested_source/config/parts/new.toml"
 ln -s "$nested_source/config/other" "$nested_target_home/config/hyprbar/parts"
 if nested_output=$(HYPRBAR_CONFIG_HOME="$nested_target_home/config" \
   HYPRBAR_STATE_HOME="$nested_target_home/state" HYPRBAR_DATA_HOME="$nested_target_home/data" \
-  "$hyprbar_bin" config import-noctalia --config-dir "$nested_source/config" \
+  "$hyprbar_bin" config import-legacy --config-dir "$nested_source/config" \
   --state-dir "$nested_source/state" --data-dir "$nested_source/data" --apply 2>&1); then
   printf 'import unexpectedly succeeded through a target-parent symlink into the source tree\n' >&2
   exit 1

@@ -6,7 +6,7 @@
 #include <optional>
 #include <string_view>
 
-namespace noctalia::config {
+namespace hyprbar::config {
 
   // How `hyprbar config export` writes values that are credentials.
   enum class CredentialExportMode : std::uint8_t {
@@ -22,4 +22,4 @@ namespace noctalia::config {
   // declares with `secret = true` (plugin_settings, bar widgets, desktop and lockscreen widgets).
   void applyCredentialExportMode(toml::table& root, CredentialExportMode mode);
 
-} // namespace noctalia::config
+} // namespace hyprbar::config

@@ -8,17 +8,17 @@ Prebuilt packages and checksums are published on the GitHub Releases page starti
 
 ## Identity
 
-| Field         | Hyprbar value                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------- |
-| Package       | `hyprbar`                                                                                         |
-| Version base  | `5.8.0.1` — upstream version `5.8.0` plus Hyprbar revision `1` (see [`UPSTREAM.md`](UPSTREAM.md)) |
-| Executable    | `hyprbar`                                                                                         |
-| Desktop entry | `dev.hyprbar.Hyprbar.desktop`                                                                     |
-| Icon          | `hyprbar` (original Hyprbar vector artwork)                                                       |
-| Data          | `<prefix>/share/hyprbar/`                                                                         |
-| License       | MIT for the upstream source; bundled components retain their own licenses                         |
+| Field         | Hyprbar value                                                                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Package       | `hyprbar`                                                                                                                                                                 |
+| Version base  | `5.8.0.1` — upstream version `5.8.0` plus Hyprbar revision `1` (see [`UPSTREAM.md`](UPSTREAM.md))                                                                         |
+| Executable    | `hyprbar`                                                                                                                                                                 |
+| Desktop entry | `dev.hyprbar.Hyprbar.desktop`                                                                                                                                             |
+| Icon          | `hyprbar` (original Hyprbar vector artwork)                                                                                                                               |
+| Data          | `<prefix>/share/hyprbar/`                                                                                                                                                 |
+| License       | MIT for the upstream source; bundled components retain their own licenses                                                                                                 |
 | NixOS         | Maintained externally in [`tiaoedi/Meu-Nix`](https://github.com/tiaoedi/Meu-Nix) (`pkgs/hyprbar.nix`, pin `v5.8.0.1`); definitions are not published from this repository |
-| Guix          | Package definitions are not included or verified in this fork                                     |
+| Guix          | Package definitions are not included or verified in this fork                                                                                                             |
 
 ## Build and installed layout
 
@@ -39,6 +39,6 @@ The RPM spec generates Bash, Zsh, and Fish completions from the freshly built ex
 
 Hyprbar is a Wayland shell, not a compositor, login manager, or greeter. It may claim freedesktop notification and StatusNotifier services; avoid running competing hosts for those services in the same session.
 
-Some identifiers intentionally retain historical spelling because they are public integration contracts or persistent formats: plugin API namespace `noctalia.*`, glyph prefix `noctalia-glyph:`, encrypted-store format `NOCTALIAENC1`, and the optional greeter helper interface (`noctalia-greeter`). Preserve these until a versioned migration is designed. Other internal implementation names are not product branding; review behavior, persistence, external consumers, and migration safety before changing them.
+Some identifiers intentionally retain historical spelling because they are public integration contracts or persistent formats: plugin API namespace `hyprbar.*`, glyph prefix `hyprbar-glyph:`, encrypted-store format `HYPRBARENC1`, and the optional greeter helper interface (`hyprbar-greeter`). Preserve these until a versioned migration is designed. Other internal implementation names are not product branding; review behavior, persistence, external consumers, and migration safety before changing them.
 
 Hyprbar configuration, state, data, cache, runtime socket, and desktop identity use Hyprbar-specific names. The legacy configuration importer is an explicit migration path: preview is the default, `--apply` is required to copy, private state is excluded by default, and destination files are not overwritten.

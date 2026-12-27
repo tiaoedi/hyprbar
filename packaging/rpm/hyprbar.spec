@@ -42,7 +42,7 @@ BuildRequires:  stb_image_write-devel
 BuildRequires:  jemalloc-devel
 
 %description
-Hyprbar is an independent Wayland desktop shell fork based on the Noctalia
+Hyprbar is an independent Wayland desktop shell fork based on the Hyprbar
 v5.8.0 source. It provides panels, a launcher, notifications, wallpaper
 controls, settings, and other shell features.
 

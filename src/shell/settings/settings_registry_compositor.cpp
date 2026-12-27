@@ -40,12 +40,12 @@ namespace settings::registry {
         entries.push_back(makeEntry(
             SettingsSection::Niri, "backdrop", tr("settings.schema.backdrop.blur-intensity.label"),
             tr("settings.schema.backdrop.blur-intensity.description"), {"backdrop", "blur_intensity"},
-            sliderFor(cfg.backdrop.blurIntensity, noctalia::config::schema::kUnitRange, false), "wallpaper"
+            sliderFor(cfg.backdrop.blurIntensity, hyprbar::config::schema::kUnitRange, false), "wallpaper"
         ));
         entries.push_back(makeEntry(
             SettingsSection::Niri, "backdrop", tr("settings.schema.backdrop.tint-intensity.label"),
             tr("settings.schema.backdrop.tint-intensity.description"), {"backdrop", "tint_intensity"},
-            sliderFor(cfg.backdrop.tintIntensity, noctalia::config::schema::kUnitRange, false), "wallpaper"
+            sliderFor(cfg.backdrop.tintIntensity, hyprbar::config::schema::kUnitRange, false), "wallpaper"
         ));
       }
     }

@@ -295,9 +295,9 @@ int main() {
       && inputOptions.effectsProfileGlyphs
           == std::unordered_map<std::string, std::string>{{"Noise Canceling", "microphone"}}
   );
-  const auto inputGestures = noctalia::bar::gestureDefaultsForType("volume", &inputVolume);
+  const auto inputGestures = hyprbar::bar::gestureDefaultsForType("volume", &inputVolume);
   const auto inputMute =
-      std::ranges::find(inputGestures, noctalia::bar::Gesture::Right, &noctalia::bar::GestureBinding::gesture);
+      std::ranges::find(inputGestures, hyprbar::bar::Gesture::Right, &hyprbar::bar::GestureBinding::gesture);
   TEST_CHECK(inputMute != inputGestures.end() && inputMute->action == "mic-mute");
 
   Config glyphConfig;
@@ -341,8 +341,8 @@ int main() {
   // common spec so exactly one control exists per key.
   const auto sysmonSpecs = settings::widgetSettingSpecs("sysmon", nullptr, "sans-serif", false);
   for (const auto& [key, expectedType] :
-       {std::pair{"custom_label", noctalia::config::schema::WidgetSettingType::String},
-        std::pair{"show_glyph", noctalia::config::schema::WidgetSettingType::Bool}}) {
+       {std::pair{"custom_label", hyprbar::config::schema::WidgetSettingType::String},
+        std::pair{"show_glyph", hyprbar::config::schema::WidgetSettingType::Bool}}) {
     for (const std::string_view type : {"battery", "clock", "taskbar", "volume"}) {
       const auto spec = settings::findWidgetSettingSpec(type, key);
       if (!spec.has_value() || spec->schema.type != expectedType) {

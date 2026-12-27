@@ -2,12 +2,12 @@
 
 #include "shell/bar/glyph_button_definition.h"
 
-const noctalia::bar::WidgetDefinition<ScreenshotWidget::Options>& screenshotWidgetDefinition() {
+const hyprbar::bar::WidgetDefinition<ScreenshotWidget::Options>& screenshotWidgetDefinition() {
   using Options = ScreenshotWidget::Options;
 
-  static const noctalia::bar::WidgetDefinition<Options> definition{
+  static const hyprbar::bar::WidgetDefinition<Options> definition{
       .type = "screenshot",
-      .fields = noctalia::bar::glyphButtonFields<Options>(),
+      .fields = hyprbar::bar::glyphButtonFields<Options>(),
   };
   return definition;
 }

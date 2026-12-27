@@ -28,7 +28,7 @@
 #include <sstream>
 #include <string>
 
-using namespace noctalia::config::schema;
+using namespace hyprbar::config::schema;
 
 namespace {
 

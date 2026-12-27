@@ -8,7 +8,7 @@
 #include <string>
 #include <string_view>
 
-namespace noctalia::config {
+namespace hyprbar::config {
 
   // Validates an already merged and normalized effective config table. This is the
   // shared, side-effect-free semantic validation pass used by live reload and the CLI.
@@ -29,4 +29,4 @@ namespace noctalia::config {
   // settings.toml override layer is read.
   schema::Diagnostics validateConfigFile(std::string_view path);
 
-} // namespace noctalia::config
+} // namespace hyprbar::config

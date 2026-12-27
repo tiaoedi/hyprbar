@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-using noctalia::config::schema::isKnownConfigPath;
+using hyprbar::config::schema::isKnownConfigPath;
 
 int main() {
   // Real override paths the settings registry emits — leaf, nested sub-table,

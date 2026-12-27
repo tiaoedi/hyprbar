@@ -90,7 +90,7 @@ namespace settings::registry {
           {"control_center", "calendar", "past_events_threshold_minutes"},
           sliderFor(
               cfg.controlCenter.calendarTab.pastEventsThresholdMinutes,
-              noctalia::config::schema::kPastEventsThresholdMinutesRange, true
+              hyprbar::config::schema::kPastEventsThresholdMinutesRange, true
           ),
           "calendar past events threshold minutes hide old finished"
       );
@@ -126,7 +126,7 @@ namespace settings::registry {
           tr("settings.schema.services.calendar-reminder-lead.description"),
           {"calendar", "reminders", "default_lead_minutes"},
           sliderFor(
-              cfg.calendar.reminders.defaultLeadMinutes, noctalia::config::schema::kReminderLeadMinutesRange, true
+              cfg.calendar.reminders.defaultLeadMinutes, hyprbar::config::schema::kReminderLeadMinutesRange, true
           ),
           "calendar reminder lead minutes before default"
       );
@@ -152,7 +152,7 @@ namespace settings::registry {
           SettingsSection::Calendar, "calendar-accounts",
           tr("settings.schema.services.calendar-refresh-interval.label"),
           tr("settings.schema.services.calendar-refresh-interval.description"), {"calendar", "refresh_minutes"},
-          sliderFor(cfg.calendar.refreshMinutes, noctalia::config::schema::kRefreshMinutesRange, true), "calendar sync"
+          sliderFor(cfg.calendar.refreshMinutes, hyprbar::config::schema::kRefreshMinutesRange, true), "calendar sync"
       );
       e.visibleWhen = calendarOn;
       entries.push_back(std::move(e));
@@ -200,7 +200,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Services, "audio", tr("settings.schema.services.sound-volume.label"),
         tr("settings.schema.services.sound-volume.description"), {"audio", "sound_volume"},
-        sliderFor(cfg.audio.soundVolume, noctalia::config::schema::kUnitRange, false), "sound"
+        sliderFor(cfg.audio.soundVolume, hyprbar::config::schema::kUnitRange, false), "sound"
     ));
     std::vector<SelectOption> soundThemeOptions;
     for (const auto& [value, label] : SoundPlayer::availableThemes()) {
@@ -253,7 +253,7 @@ namespace settings::registry {
     entries.push_back(makeEntry(
         SettingsSection::Services, "brightness", tr("settings.schema.services.minimum-brightness.label"),
         tr("settings.schema.services.minimum-brightness.description"), {"brightness", "minimum_brightness"},
-        sliderFor(cfg.brightness.minimumBrightness, noctalia::config::schema::kUnitRange, false), "floor clamp"
+        sliderFor(cfg.brightness.minimumBrightness, hyprbar::config::schema::kUnitRange, false), "floor clamp"
     ));
     entries.push_back(makeEntry(
         SettingsSection::Services, "brightness", tr("settings.schema.services.sync-monitor-brightness.label"),

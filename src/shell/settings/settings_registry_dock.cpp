@@ -55,9 +55,9 @@ namespace settings::registry {
             tr("settings.schema.dock.auto-hide-reveal-delay.description"), path("auto_hide_reveal_delay_ms"),
             StepperSetting{
                 .value = dock.autoHideRevealDelayMs,
-                .minValue = static_cast<int>(noctalia::config::schema::kDockAutoHideRevealDelayMsRange.min.value()),
-                .maxValue = static_cast<int>(noctalia::config::schema::kDockAutoHideRevealDelayMsRange.max.value()),
-                .step = static_cast<int>(noctalia::config::schema::kDockAutoHideRevealDelayMsRange.step.value()),
+                .minValue = static_cast<int>(hyprbar::config::schema::kDockAutoHideRevealDelayMsRange.min.value()),
+                .maxValue = static_cast<int>(hyprbar::config::schema::kDockAutoHideRevealDelayMsRange.max.value()),
+                .step = static_cast<int>(hyprbar::config::schema::kDockAutoHideRevealDelayMsRange.step.value()),
                 .valueSuffix = "ms",
             },
             "autohide reveal delay dwell edge"
@@ -147,57 +147,57 @@ namespace settings::registry {
       entries.push_back(makeEntry(
           SettingsSection::Dock, "layout", tr("settings.schema.dock.icon-size.label"),
           tr("settings.schema.dock.icon-size.description"), path("icon_size"),
-          sliderFor(dock.iconSize, noctalia::config::schema::kDockIconSizeRange, true), "apps"
+          sliderFor(dock.iconSize, hyprbar::config::schema::kDockIconSizeRange, true), "apps"
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "layout", tr("settings.schema.shared.main-axis-padding.label"),
           tr("settings.schema.dock.main-axis-padding.description"), path("main_axis_padding"),
-          sliderFor(dock.mainAxisPadding, noctalia::config::schema::kDockPaddingRange, true), "inset"
+          sliderFor(dock.mainAxisPadding, hyprbar::config::schema::kDockPaddingRange, true), "inset"
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "layout", tr("settings.schema.shared.cross-axis-padding.label"),
           tr("settings.schema.dock.cross-axis-padding.description"), path("cross_axis_padding"),
-          sliderFor(dock.crossAxisPadding, noctalia::config::schema::kDockPaddingRange, true), "inset"
+          sliderFor(dock.crossAxisPadding, hyprbar::config::schema::kDockPaddingRange, true), "inset"
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "layout", tr("settings.schema.dock.item-spacing.label"),
           tr("settings.schema.dock.item-spacing.description"), path("item_spacing"),
-          sliderFor(dock.itemSpacing, noctalia::config::schema::kDockItemSpacingRange, true), "gap"
+          sliderFor(dock.itemSpacing, hyprbar::config::schema::kDockItemSpacingRange, true), "gap"
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "layout", tr("settings.schema.shared.ends-margin.label"),
           tr("settings.schema.dock.ends-margin.description"), path("margin_ends"),
-          sliderFor(dock.marginEnds, noctalia::config::schema::kDockMarginEndsRange, true), "gap inset"
+          sliderFor(dock.marginEnds, hyprbar::config::schema::kDockMarginEndsRange, true), "gap inset"
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "layout", tr("settings.schema.shared.edge-margin.label"),
           tr("settings.schema.dock.edge-margin.description"), path("margin_edge"),
-          sliderFor(dock.marginEdge, noctalia::config::schema::kDockMarginEdgeRange, true), "gap inset"
+          sliderFor(dock.marginEdge, hyprbar::config::schema::kDockMarginEdgeRange, true), "gap inset"
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "shape", tr("settings.schema.shared.corner-radius.label"),
           tr("settings.schema.dock.corner-radius.description"), path("radius"),
-          sliderFor(dock.radius, noctalia::config::schema::kDockRadiusRange, true), "rounded"
+          sliderFor(dock.radius, hyprbar::config::schema::kDockRadiusRange, true), "rounded"
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "shape", tr("settings.schema.shared.corner-top-left.label"),
           tr("settings.schema.dock.corner-top-left.description"), path("radius_top_left"),
-          sliderFor(dock.radiusTopLeft, noctalia::config::schema::kDockRadiusRange, true), "rounded corner", true
+          sliderFor(dock.radiusTopLeft, hyprbar::config::schema::kDockRadiusRange, true), "rounded corner", true
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "shape", tr("settings.schema.shared.corner-top-right.label"),
           tr("settings.schema.dock.corner-top-right.description"), path("radius_top_right"),
-          sliderFor(dock.radiusTopRight, noctalia::config::schema::kDockRadiusRange, true), "rounded corner", true
+          sliderFor(dock.radiusTopRight, hyprbar::config::schema::kDockRadiusRange, true), "rounded corner", true
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "shape", tr("settings.schema.shared.corner-bottom-left.label"),
           tr("settings.schema.dock.corner-bottom-left.description"), path("radius_bottom_left"),
-          sliderFor(dock.radiusBottomLeft, noctalia::config::schema::kDockRadiusRange, true), "rounded corner", true
+          sliderFor(dock.radiusBottomLeft, hyprbar::config::schema::kDockRadiusRange, true), "rounded corner", true
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "shape", tr("settings.schema.shared.corner-bottom-right.label"),
           tr("settings.schema.dock.corner-bottom-right.description"), path("radius_bottom_right"),
-          sliderFor(dock.radiusBottomRight, noctalia::config::schema::kDockRadiusRange, true), "rounded corner", true
+          sliderFor(dock.radiusBottomRight, hyprbar::config::schema::kDockRadiusRange, true), "rounded corner", true
       ));
       {
         auto entry = makeEntry(
@@ -216,12 +216,12 @@ namespace settings::registry {
       entries.push_back(makeEntry(
           SettingsSection::Dock, "shape", tr("settings.schema.dock.border-width.label"),
           tr("settings.schema.dock.border-width.description"), path("border_width"),
-          sliderFor(dock.borderWidth, noctalia::config::schema::kDockBorderWidthRange, false), "outline stroke", true
+          sliderFor(dock.borderWidth, hyprbar::config::schema::kDockBorderWidthRange, false), "outline stroke", true
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "effects", tr("settings.schema.shared.background-opacity.label"),
           tr("settings.schema.dock.background-opacity.description"), path("background_opacity"),
-          sliderFor(dock.backgroundOpacity, noctalia::config::schema::kUnitRange, false),
+          sliderFor(dock.backgroundOpacity, hyprbar::config::schema::kUnitRange, false),
           "alpha transparency translucent opacity"
       ));
       if (env.backgroundEffectBlurSupported) {
@@ -248,8 +248,7 @@ namespace settings::registry {
       entries.push_back(makeEntry(
           SettingsSection::Dock, "effects", tr("settings.schema.dock.icon-saturation.label"),
           tr("settings.schema.dock.icon-saturation.description"), path("icon_saturation"),
-          sliderFor(dock.iconSaturation, noctalia::config::schema::kUnitRange, false), "grayscale desaturate color",
-          true
+          sliderFor(dock.iconSaturation, hyprbar::config::schema::kUnitRange, false), "grayscale desaturate color", true
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "focus-styling", tr("settings.schema.dock.magnification.label"),
@@ -259,28 +258,28 @@ namespace settings::registry {
       entries.push_back(makeEntry(
           SettingsSection::Dock, "focus-styling", tr("settings.schema.dock.magnification-scale.label"),
           tr("settings.schema.dock.magnification-scale.description"), path("magnification_scale"),
-          sliderFor(dock.magnificationScale, noctalia::config::schema::kDockMagnificationScaleRange, false),
+          sliderFor(dock.magnificationScale, hyprbar::config::schema::kDockMagnificationScaleRange, false),
           "magnify zoom"
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "focus-styling", tr("settings.schema.dock.active-icon-scale.label"),
           tr("settings.schema.dock.active-icon-scale.description"), path("active_scale"),
-          sliderFor(dock.activeScale, noctalia::config::schema::kDockActiveScaleRange, false), "focused", true
+          sliderFor(dock.activeScale, hyprbar::config::schema::kDockActiveScaleRange, false), "focused", true
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "focus-styling", tr("settings.schema.dock.inactive-icon-scale.label"),
           tr("settings.schema.dock.inactive-icon-scale.description"), path("inactive_scale"),
-          sliderFor(dock.inactiveScale, noctalia::config::schema::kDockInactiveScaleRange, false), "unfocused", true
+          sliderFor(dock.inactiveScale, hyprbar::config::schema::kDockInactiveScaleRange, false), "unfocused", true
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "focus-styling", tr("settings.schema.dock.active-icon-opacity.label"),
           tr("settings.schema.dock.active-icon-opacity.description"), path("active_opacity"),
-          sliderFor(dock.activeOpacity, noctalia::config::schema::kUnitRange, false), "focused alpha", true
+          sliderFor(dock.activeOpacity, hyprbar::config::schema::kUnitRange, false), "focused alpha", true
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "focus-styling", tr("settings.schema.dock.inactive-icon-opacity.label"),
           tr("settings.schema.dock.inactive-icon-opacity.description"), path("inactive_opacity"),
-          sliderFor(dock.inactiveOpacity, noctalia::config::schema::kUnitRange, false), "unfocused alpha", true
+          sliderFor(dock.inactiveOpacity, hyprbar::config::schema::kUnitRange, false), "unfocused alpha", true
       ));
       entries.push_back(makeEntry(
           SettingsSection::Dock, "pinned-apps", tr("settings.schema.dock.pinned-apps.label"),

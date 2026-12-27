@@ -33,13 +33,13 @@ namespace {
     return rgb;
   }
 
-  uint32_t token(const noctalia::theme::GeneratedPalette& palette, const std::string& name) {
+  uint32_t token(const hyprbar::theme::GeneratedPalette& palette, const std::string& name) {
     const auto it = palette.dark.find(name);
     return it == palette.dark.end() ? 0U : it->second;
   }
 
   double saturation(uint32_t argb) {
-    const auto color = noctalia::theme::Color::fromArgb(argb);
+    const auto color = hyprbar::theme::Color::fromArgb(argb);
     const auto [h, s, l] = color.toHsl();
     (void)h;
     (void)l;
@@ -47,20 +47,20 @@ namespace {
   }
 
   void checkSchemeStrings() {
-    using noctalia::theme::Scheme;
-    const auto parsed = noctalia::theme::schemeFromString("soft");
+    using hyprbar::theme::Scheme;
+    const auto parsed = hyprbar::theme::schemeFromString("soft");
     TEST_CHECK(parsed.has_value() && *parsed == Scheme::Soft);
-    TEST_CHECK(noctalia::theme::schemeToString(Scheme::Soft) == "soft");
-    TEST_CHECK(!noctalia::theme::schemeFromString("softened").has_value());
+    TEST_CHECK(hyprbar::theme::schemeToString(Scheme::Soft) == "soft");
+    TEST_CHECK(!hyprbar::theme::schemeFromString("softened").has_value());
   }
 
   void checkSoftGeneration() {
-    using noctalia::theme::Scheme;
+    using hyprbar::theme::Scheme;
 
     const auto rgb = makeColorfulBuffer();
-    const auto faithful = noctalia::theme::generateCustom(rgb, Scheme::Faithful);
-    const auto soft = noctalia::theme::generateCustom(rgb, Scheme::Soft);
-    const auto muted = noctalia::theme::generateCustom(rgb, Scheme::Muted);
+    const auto faithful = hyprbar::theme::generateCustom(rgb, Scheme::Faithful);
+    const auto soft = hyprbar::theme::generateCustom(rgb, Scheme::Soft);
+    const auto muted = hyprbar::theme::generateCustom(rgb, Scheme::Muted);
 
     const std::string required[] = {
         "source_color", "primary",   "on_primary", "surface",
@@ -88,27 +88,27 @@ namespace {
   void checkContainerSaturationHeadroom() {
     // Fixed palette containers keep the accent's identity: a container sits between the surface and
     // its accent, and its content color stays readable on it.
-    for (const auto& builtin : noctalia::theme::builtinPalettes()) {
-      const auto fixed = noctalia::theme::expandBuiltinPalette(builtin);
+    for (const auto& builtin : hyprbar::theme::builtinPalettes()) {
+      const auto fixed = hyprbar::theme::expandBuiltinPalette(builtin);
       for (const auto* tokens : {&fixed.dark, &fixed.light}) {
         for (const std::string accent : {"primary", "secondary", "tertiary", "error"}) {
           const auto read = [tokens](const std::string& name) {
-            return noctalia::theme::Color::fromArgb(tokens->at(name));
+            return hyprbar::theme::Color::fromArgb(tokens->at(name));
           };
           const auto surface = read("surface");
           const auto accentColor = read(accent);
           const auto container = read(accent + "_container");
           const auto onContainer = read("on_" + accent + "_container");
           TEST_CHECK(
-              noctalia::theme::contrastRatio(surface, container)
-              < noctalia::theme::contrastRatio(surface, accentColor) + 0.01
+              hyprbar::theme::contrastRatio(surface, container)
+              < hyprbar::theme::contrastRatio(surface, accentColor) + 0.01
           );
-          TEST_CHECK(noctalia::theme::contrastRatio(onContainer, container) >= 4.5);
+          TEST_CHECK(hyprbar::theme::contrastRatio(onContainer, container) >= 4.5);
         }
       }
     }
 
-    const auto custom = noctalia::theme::generateCustom(makeColorfulBuffer(), noctalia::theme::Scheme::Faithful);
+    const auto custom = hyprbar::theme::generateCustom(makeColorfulBuffer(), hyprbar::theme::Scheme::Faithful);
     const double customPrimarySaturation = saturation(token(custom, "primary"));
     const double customContainerSaturation = saturation(token(custom, "primary_container"));
     // Custom palette container saturation scales by remaining headroom.
@@ -116,25 +116,25 @@ namespace {
   }
 
   void checkPerceptualContrastAdjustment() {
-    const auto background = noctalia::theme::Color::fromHex("#fbf8ff");
-    const auto paleLavender = noctalia::theme::Color::fromHex("#bdc2ff");
-    const auto adjusted = noctalia::theme::ensureContrast(paleLavender, background, 4.5);
-    TEST_CHECK(noctalia::theme::contrastRatio(adjusted, background) >= 4.5);
+    const auto background = hyprbar::theme::Color::fromHex("#fbf8ff");
+    const auto paleLavender = hyprbar::theme::Color::fromHex("#bdc2ff");
+    const auto adjusted = hyprbar::theme::ensureContrast(paleLavender, background, 4.5);
+    TEST_CHECK(hyprbar::theme::contrastRatio(adjusted, background) >= 4.5);
     // OKLCH adjustment preserves pale lavender character.
     TEST_CHECK(adjusted.toHex() == "#6b6ea6");
 
-    const auto readable = noctalia::theme::Color::fromHex("#5158a1");
-    TEST_CHECK(noctalia::theme::ensureContrast(readable, background, 4.5).toArgb() == readable.toArgb());
+    const auto readable = hyprbar::theme::Color::fromHex("#5158a1");
+    TEST_CHECK(hyprbar::theme::ensureContrast(readable, background, 4.5).toArgb() == readable.toArgb());
 
-    const auto impossibleBackground = noctalia::theme::Color::fromHex("#777777");
-    const auto impossibleForeground = noctalia::theme::Color::fromHex("#888888");
-    const auto bestPossible = noctalia::theme::ensureContrast(impossibleForeground, impossibleBackground, 7.0, 1);
+    const auto impossibleBackground = hyprbar::theme::Color::fromHex("#777777");
+    const auto impossibleForeground = hyprbar::theme::Color::fromHex("#888888");
+    const auto bestPossible = hyprbar::theme::ensureContrast(impossibleForeground, impossibleBackground, 7.0, 1);
     // Impossible target returns the best-contrast endpoint.
     TEST_CHECK(bestPossible.toHex() == "#000000");
   }
 
   void checkTerminalContrast() {
-    using noctalia::theme::Scheme;
+    using hyprbar::theme::Scheme;
 
     constexpr std::array schemes{
         Scheme::TonalSpot, Scheme::Content,  Scheme::FruitSalad, Scheme::Rainbow,       Scheme::Monochrome,
@@ -149,28 +149,28 @@ namespace {
 
     const auto rgb = makeColorfulBuffer();
     for (const Scheme scheme : schemes) {
-      const auto generated = noctalia::theme::generate(rgb, scheme);
+      const auto generated = hyprbar::theme::generate(rgb, scheme);
       TEST_CHECK(generated.has_value());
 
       const auto checkMode = [&](const auto& tokens) {
         const auto backgroundIt = tokens.find("terminal_background");
         TEST_CHECK(backgroundIt != tokens.end());
 
-        const auto background = noctalia::theme::Color::fromArgb(backgroundIt->second);
+        const auto background = hyprbar::theme::Color::fromArgb(backgroundIt->second);
         for (const std::string_view key : colorKeys) {
           const auto colorIt = tokens.find(std::string(key));
           TEST_CHECK(colorIt != tokens.end());
-          const auto color = noctalia::theme::Color::fromArgb(colorIt->second);
-          TEST_CHECK(noctalia::theme::contrastRatio(color, background) >= 4.5);
+          const auto color = hyprbar::theme::Color::fromArgb(colorIt->second);
+          TEST_CHECK(hyprbar::theme::contrastRatio(color, background) >= 4.5);
         }
 
         for (const std::string_view key : accentKeys) {
           const auto backgroundColorIt = tokens.find(std::string(key));
           const auto foregroundColorIt = tokens.find("on_" + std::string(key));
           TEST_CHECK(backgroundColorIt != tokens.end() && foregroundColorIt != tokens.end());
-          const auto backgroundColor = noctalia::theme::Color::fromArgb(backgroundColorIt->second);
-          const auto foregroundColor = noctalia::theme::Color::fromArgb(foregroundColorIt->second);
-          TEST_CHECK(noctalia::theme::contrastRatio(foregroundColor, backgroundColor) >= 4.5);
+          const auto backgroundColor = hyprbar::theme::Color::fromArgb(backgroundColorIt->second);
+          const auto foregroundColor = hyprbar::theme::Color::fromArgb(foregroundColorIt->second);
+          TEST_CHECK(hyprbar::theme::contrastRatio(foregroundColor, backgroundColor) >= 4.5);
         }
       };
 

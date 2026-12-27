@@ -30,7 +30,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace noctalia::theme {
+namespace hyprbar::theme {
 
   namespace {
 
@@ -54,7 +54,7 @@ namespace noctalia::theme {
 
     std::vector<TemplateListEntry> loadBuiltinTemplateList(std::string& err) {
       std::vector<TemplateListEntry> out;
-      const auto builtins = noctalia::theme::loadBuiltinTemplateInfo(&err);
+      const auto builtins = hyprbar::theme::loadBuiltinTemplateInfo(&err);
       out.reserve(builtins.size());
       for (const auto& builtin : builtins) {
         out.push_back(
@@ -531,4 +531,4 @@ namespace noctalia::theme {
     return 0;
   }
 
-} // namespace noctalia::theme
+} // namespace hyprbar::theme

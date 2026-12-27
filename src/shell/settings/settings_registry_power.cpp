@@ -43,9 +43,9 @@ namespace settings::registry {
           tr("settings.schema.power.session-grid-columns.description"), {"shell", "session", "grid_columns"},
           StepperSetting{
               .value = static_cast<int>(cfg.shell.session.gridColumns),
-              .minValue = static_cast<int>(noctalia::config::schema::kSessionGridColumnsRange.min.value()),
-              .maxValue = static_cast<int>(noctalia::config::schema::kSessionGridColumnsRange.max.value()),
-              .step = static_cast<int>(noctalia::config::schema::kSessionGridColumnsRange.step.value()),
+              .minValue = static_cast<int>(hyprbar::config::schema::kSessionGridColumnsRange.min.value()),
+              .maxValue = static_cast<int>(hyprbar::config::schema::kSessionGridColumnsRange.max.value()),
+              .step = static_cast<int>(hyprbar::config::schema::kSessionGridColumnsRange.step.value()),
           },
           "session panel grid columns per row"
       );

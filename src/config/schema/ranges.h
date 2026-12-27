@@ -7,7 +7,7 @@
 // source for both the parser's clamp (the schema `Field`'s `Range`) and the
 // settings GUI slider bounds — so the two can never drift. `min`/`max`/`step` are
 // the curated UI range; the parser ignores `step` (GUI metadata only).
-namespace noctalia::config::schema {
+namespace hyprbar::config::schema {
 
   // Shared ranges for concepts that recur verbatim across many settings.
   inline constexpr Range<float> kUnitRange{0.0F, 1.0F, 0.01F};          // opacities, intensities, 0..1 factors
@@ -26,9 +26,9 @@ namespace noctalia::config::schema {
   inline constexpr Range<std::int64_t> kScreenCornersSizeRange{1, 100, 1};
   inline constexpr Range<std::int64_t> kHotCornersDelayMsRange{0, 2000, 50};
   inline constexpr Range<std::int64_t> kClipboardHistoryMaxEntriesRange{
-      noctalia::config::kClipboardHistoryMinEntries,
-      noctalia::config::kClipboardHistoryMaxEntries,
-      noctalia::config::kClipboardHistoryStepEntries,
+      hyprbar::config::kClipboardHistoryMinEntries,
+      hyprbar::config::kClipboardHistoryMaxEntries,
+      hyprbar::config::kClipboardHistoryStepEntries,
   };
   inline constexpr Range<std::int64_t> kSessionGridColumnsRange{1, 5, 1};
   inline constexpr Range<std::int64_t> kOsdHideDelayMsRange{250, 10000, 50};
@@ -70,4 +70,4 @@ namespace noctalia::config::schema {
   inline constexpr Range<float> kDockInactiveScaleRange{0.1F, 1.0F, 0.05F};
   inline constexpr Range<float> kDockMagnificationScaleRange{1.0F, 2.0F, 0.05F};
 
-} // namespace noctalia::config::schema
+} // namespace hyprbar::config::schema

@@ -690,10 +690,10 @@
       "greeter-sync": "Greeter",
       "greeter-sync-pending": "Agardando pola aprobación do administrador para escribir no Greeter.",
       "greeter-sync-pending-console": "Agardando pola aprobación do administrador. Aproba a solicitude de polkit en Hyprbar, nunha TTY ou consola, ou executa pkexec manualmente.",
-      "greeter-sync-pending-manual": "Os ficheiros están preparados. Executa nun terminal: pkexec noctalia-greeter-apply-appearance \"$XDG_RUNTIME_DIR/noctalia-greeter-sync\". Ou configura shell.greeter_sync.privilege_command (por exemplo ghostty -e pkexec) e sincroniza de novo.",
+      "greeter-sync-pending-manual": "Os ficheiros están preparados. Executa nun terminal: pkexec hyprbar-greeter-apply-appearance \"$XDG_RUNTIME_DIR/hyprbar-greeter-sync\". Ou configura shell.greeter_sync.privilege_command (por exemplo ghostty -e pkexec) e sincroniza de novo.",
       "greeter-sync-success": "A aparencia sincronizouse. Os cambios aplicaranse na próxima pantalla de inicio de sesión.",
       "greeter-sync-timeout": "A sincronización do Greeter segue agardando pola aprobación do administrador. Revisa se hai unha solicitude de polkit nunha TTY ou consola, activa o axente de polkit nos axustes de Seguridade ou executa pkexec manualmente.",
-      "greeter-sync-timeout-manual": "A sincronización do Greeter segue precisando aprobación do administrador. Executa nun terminal: pkexec noctalia-greeter-apply-appearance \"$XDG_RUNTIME_DIR/noctalia-greeter-sync\"",
+      "greeter-sync-timeout-manual": "A sincronización do Greeter segue precisando aprobación do administrador. Executa nun terminal: pkexec hyprbar-greeter-apply-appearance \"$XDG_RUNTIME_DIR/hyprbar-greeter-sync\"",
       "keybind-app": "Hyprbar",
       "keybind-invalid-modifier": "Este atallo acepta unha soa tecla sen modificadores.",
       "keybind-invalid-printable": "As teclas imprimibles (letras, números e símbolos) requiren un modificador como Ctrl ou Alt.",
@@ -1023,7 +1023,7 @@
       "support-report": "Non se puido gardar o informe de asistencia.",
       "sync-greeter": "Non se puido sincronizar a aparencia co Greeter.",
       "sync-greeter-timeout": "A sincronización do Greeter segue agardando pola aprobación do administrador. Revisa se hai unha solicitude de polkit nunha TTY ou consola, activa o axente de polkit nos axustes de Seguridade ou executa pkexec manualmente.",
-      "sync-greeter-timeout-manual": "A sincronización do Greeter segue precisando aprobación do administrador. Executa nun terminal: pkexec noctalia-greeter-apply-appearance \"$XDG_RUNTIME_DIR/noctalia-greeter-sync\"",
+      "sync-greeter-timeout-manual": "A sincronización do Greeter segue precisando aprobación do administrador. Executa nun terminal: pkexec hyprbar-greeter-apply-appearance \"$XDG_RUNTIME_DIR/hyprbar-greeter-sync\"",
       "widget": {
         "rename": "Non se puido renomear o widget con nome."
       },
@@ -1901,7 +1901,7 @@
             "label": "Ao cambiar o modo do tema"
           },
           "wallpaper-changed": {
-            "description": "Comando que se executa cando cambia o fondo de pantalla; fornece NOCTALIA_WALLPAPER_PATH e NOCTALIA_WALLPAPER_CONNECTOR",
+            "description": "Comando que se executa cando cambia o fondo de pantalla; fornece HYPRBAR_WALLPAPER_PATH e HYPRBAR_WALLPAPER_CONNECTOR",
             "label": "Ao cambiar o fondo de pantalla"
           },
           "wifi-disabled": {

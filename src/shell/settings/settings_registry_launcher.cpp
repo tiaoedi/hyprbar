@@ -69,7 +69,7 @@ namespace settings::registry {
         "launcher layout simple full classic minimal compact toolbar tabs"
     ));
     {
-      auto width = sliderFor(cfg.shell.launcher.width, noctalia::config::schema::kLauncherWidthRange, true);
+      auto width = sliderFor(cfg.shell.launcher.width, hyprbar::config::schema::kLauncherWidthRange, true);
       width.valueSuffix = "px";
       auto e = makeEntry(
           SettingsSection::Launcher, "launcher", tr("settings.schema.panels.launcher-width.label"),

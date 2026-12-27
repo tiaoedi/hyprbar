@@ -405,7 +405,7 @@ void SettingsWindow::openConfigExportDialog() {
   m_configExportDialogModal->open(
       settings::ConfigExportDialogRequest{
           .scale = uiScale(),
-          .callback = [this](settings::ConfigExportMode mode, noctalia::config::CredentialExportMode credentials) {
+          .callback = [this](settings::ConfigExportMode mode, hyprbar::config::CredentialExportMode credentials) {
             saveConfigExport(mode, credentials);
           },
       }
@@ -2634,7 +2634,7 @@ void SettingsWindow::openCommunityTemplateStore() {
   }
 
   const float scale = uiScale();
-  auto catalog = noctalia::theme::CommunityTemplateService::availableTemplates();
+  auto catalog = hyprbar::theme::CommunityTemplateService::availableTemplates();
   std::unordered_set<std::string> selectedIds(
       m_config->config().theme.templates.communityIds.begin(), m_config->config().theme.templates.communityIds.end()
   );
@@ -2742,7 +2742,7 @@ void SettingsWindow::saveSupportReport() {
 }
 
 void SettingsWindow::saveConfigExport(
-    settings::ConfigExportMode mode, noctalia::config::CredentialExportMode credentials
+    settings::ConfigExportMode mode, hyprbar::config::CredentialExportMode credentials
 ) {
   if (m_config == nullptr) {
     return;

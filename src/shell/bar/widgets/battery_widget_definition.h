@@ -10,5 +10,4 @@ struct BatteryWidgetDefinitionContext {
   UPowerService* upower = nullptr;
 };
 
-const noctalia::bar::WidgetDefinition<BatteryWidget::Options, BatteryWidgetDefinitionContext>&
-batteryWidgetDefinition();
+const hyprbar::bar::WidgetDefinition<BatteryWidget::Options, BatteryWidgetDefinitionContext>& batteryWidgetDefinition();

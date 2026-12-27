@@ -270,10 +270,10 @@ private:
   ConfigService m_configService;
   HttpClient m_httpClient;
   FileWatcher m_fileWatcher;
-  noctalia::theme::CommunityPaletteService m_communityPaletteService{m_httpClient};
-  noctalia::theme::CommunityTemplateService m_communityTemplateService{m_httpClient};
-  noctalia::theme::ThemeService m_themeService{m_configService, m_httpClient};
-  noctalia::theme::TemplateApplyService m_templateApplyService{m_configService};
+  hyprbar::theme::CommunityPaletteService m_communityPaletteService{m_httpClient};
+  hyprbar::theme::CommunityTemplateService m_communityTemplateService{m_httpClient};
+  hyprbar::theme::ThemeService m_themeService{m_configService, m_httpClient};
+  hyprbar::theme::TemplateApplyService m_templateApplyService{m_configService};
   scripting::ScriptApiContext m_scriptApi;
   std::function<void()> m_syncScriptApiOutputs;
   scripting::PluginManager m_pluginManager{m_configService};

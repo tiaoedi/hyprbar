@@ -39,10 +39,10 @@ namespace security {
       return true;
     }
 
-    std::optional<ByteVector> associatedData(const EncryptionContext& context) {
+    std::optional<ByteVector> associatedData(const EncryptionContext& context, std::span<const std::uint8_t> magic) {
       ByteVector output;
-      output.reserve(EncryptedFileMagic.size() + 2 + 16 + context.purpose.size() + context.objectId.size());
-      output.insert(output.end(), EncryptedFileMagic.begin(), EncryptedFileMagic.end());
+      output.reserve(magic.size() + 2 + 16 + context.purpose.size() + context.objectId.size());
+      output.insert(output.end(), magic.begin(), magic.end());
       output.push_back(EncryptedFileFormatVersion);
       output.push_back(EncryptedFileAlgorithmXChaCha20Poly1305);
       if (!appendField(output, context.purpose) || !appendField(output, context.objectId)) {
@@ -86,7 +86,7 @@ namespace security {
         || plaintext.size() > static_cast<std::size_t>(crypto_aead_xchacha20poly1305_ietf_MESSAGEBYTES_MAX)) {
       return false;
     }
-    const auto aad = associatedData(context);
+    const auto aad = associatedData(context, EncryptedFileMagic);
     if (!aad.has_value()) {
       return false;
     }
@@ -138,30 +138,49 @@ namespace security {
       return {.status = EncryptedReadStatus::Truncated};
     }
 
-    const std::uintmax_t ciphertextSize = fileSize - EncryptedFileHeaderSize;
-    const std::uintmax_t plaintextSize = ciphertextSize - EncryptedFileTagSize;
-    if (plaintextSize > maxPlaintextBytes
-        || ciphertextSize > static_cast<std::uintmax_t>(std::numeric_limits<std::size_t>::max())) {
-      return {.status = EncryptedReadStatus::Oversized};
-    }
-
     std::ifstream input(path, std::ios::binary);
     if (!input.is_open()) {
       return {.status = EncryptedReadStatus::IoError};
     }
 
-    std::array<std::uint8_t, EncryptedFileHeaderSize> header{};
-    if (!readExact(input, header)) {
+    // Files written before the rebrand carry the legacy magic (one byte
+    // longer); accept both and derive the header layout from the match.
+    std::array<std::uint8_t, LegacyEncryptedFileHeaderSize> header{};
+    if (!readExact(input, std::span(header).first(LegacyEncryptedFileMagic.size()))) {
       return {.status = EncryptedReadStatus::Truncated};
     }
-    if (!std::ranges::equal(EncryptedFileMagic, std::span(header).first(EncryptedFileMagic.size()))) {
+    std::span<const std::uint8_t> magic;
+    std::size_t headerSize = 0;
+    if (std::ranges::equal(LegacyEncryptedFileMagic, std::span(header).first(LegacyEncryptedFileMagic.size()))) {
+      magic = LegacyEncryptedFileMagic;
+      headerSize = LegacyEncryptedFileHeaderSize;
+    } else if (std::ranges::equal(EncryptedFileMagic, std::span(header).first(EncryptedFileMagic.size()))) {
+      magic = EncryptedFileMagic;
+      headerSize = EncryptedFileHeaderSize;
+    } else {
       return {.status = EncryptedReadStatus::InvalidHeader};
     }
-    if (header[EncryptedFileMagic.size()] != EncryptedFileFormatVersion) {
+    if (fileSize < headerSize + EncryptedFileTagSize) {
+      return {.status = EncryptedReadStatus::Truncated};
+    }
+    if (!readExact(
+            input,
+            std::span(header).subspan(LegacyEncryptedFileMagic.size(), headerSize - LegacyEncryptedFileMagic.size())
+        )) {
+      return {.status = EncryptedReadStatus::Truncated};
+    }
+    if (header[magic.size()] != EncryptedFileFormatVersion) {
       return {.status = EncryptedReadStatus::UnsupportedVersion};
     }
-    if (header[EncryptedFileMagic.size() + 1] != EncryptedFileAlgorithmXChaCha20Poly1305) {
+    if (header[magic.size() + 1] != EncryptedFileAlgorithmXChaCha20Poly1305) {
       return {.status = EncryptedReadStatus::UnsupportedAlgorithm};
+    }
+
+    const std::uintmax_t ciphertextSize = fileSize - headerSize;
+    const std::uintmax_t plaintextSize = ciphertextSize - EncryptedFileTagSize;
+    if (plaintextSize > maxPlaintextBytes
+        || ciphertextSize > static_cast<std::uintmax_t>(std::numeric_limits<std::size_t>::max())) {
+      return {.status = EncryptedReadStatus::Oversized};
     }
 
     ByteVector ciphertext(static_cast<std::size_t>(ciphertextSize));
@@ -172,14 +191,14 @@ namespace security {
       return {.status = EncryptedReadStatus::IoError};
     }
 
-    const auto aad = associatedData(context);
+    const auto aad = associatedData(context, magic);
     if (!aad.has_value()) {
       return {.status = EncryptedReadStatus::IoError};
     }
 
     ByteVector plaintext(static_cast<std::size_t>(plaintextSize));
     unsigned long long decryptedSize = 0;
-    const auto nonce = std::span(header).subspan(EncryptedFileMagic.size() + 2, EncryptedFileNonceSize);
+    const auto nonce = std::span(header).subspan(magic.size() + 2, EncryptedFileNonceSize);
     const int decrypted = crypto_aead_xchacha20poly1305_ietf_decrypt(
         plaintext.data(), &decryptedSize, nullptr, ciphertext.data(), ciphertext.size(), aad->data(), aad->size(),
         nonce.data(), key.bytes().data()

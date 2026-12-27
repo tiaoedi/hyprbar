@@ -21,7 +21,7 @@ class ConfigService;
 class HttpClient;
 class IpcService;
 
-namespace noctalia::theme {
+namespace hyprbar::theme {
 
   class ThemeService {
   public:
@@ -145,4 +145,4 @@ namespace noctalia::theme {
     Timer m_autoTimer;
   };
 
-} // namespace noctalia::theme
+} // namespace hyprbar::theme

@@ -13,7 +13,9 @@
 
 namespace security {
 
-  inline constexpr std::string_view SecretStoreSchemaName = "dev.noctalia.Secret";
+  inline constexpr std::string_view SecretStoreSchemaName = "dev.hyprbar.Secret";
+  // Pre-rebrand schema name; secrets stored under it remain readable.
+  inline constexpr std::string_view LegacySecretStoreSchemaName = "dev.noctalia.Secret";
 
   struct SecretId {
     std::string scope;
